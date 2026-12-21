@@ -26,7 +26,7 @@
    tradeVolume:0,lastIncident:"None",ai:{policy:i%3===0?"balanced":i%3===1?"industry":"trade",military:45+i*8,threat:0},routes:[]};
  }
  function seedCity(c,i){
-  if(i===0||!Array.isArray(c.buildings)||c.buildings.length)return;
+  if(i===0||c.owned||!Array.isArray(c.buildings)||c.buildings.length)return;
   const roads=[7,8,9,10,11,12,13,14].map(x=>({type:"road",x:x,z:16,level:1,active:true}));
   roads.push({type:"road",x:10,z:12,level:1,active:true},{type:"road",x:10,z:13,level:1,active:true},{type:"road",x:10,z:14,level:1,active:true},{type:"road",x:10,z:15,level:1,active:true});
   const core=[{type:"hq",x:10,z:11,level:1,active:true},{type:"home",x:8,z:15,level:1,active:true},{type:"market",x:9,z:15,level:1,active:true},{type:"home",x:11,z:15,level:1,active:true}];
@@ -97,6 +97,7 @@
   const target=game.cities[to];
   if(!target.owned&&target.region.relation<5)return {ok:false,reason:"Ongeza uhusiano wa kidiplomasia kwanza."};
   const selected=mode||game.cities[from].region.mode;
+  if(!["road","rail","sea"].includes(selected))return {ok:false,reason:"Aina ya njia si sahihi."};
   const cost=selected==="sea"?900:selected==="rail"?700:450;
   if(game.cash<cost)return {ok:false,reason:"Fedha hazitoshi. Gharama: $"+cost};
   game.cash-=cost;
@@ -116,13 +117,16 @@
   if(!a.owned)return {ok:false,reason:"Mji huu hauko chini ya himaya yako."};
   const available=num(game.stock[good])+num(a.region.stock[good]);
   if(available<amount)return {ok:false,reason:"Hifadhi haitoshi. Inapatikana: "+Math.floor(available)};
+  const route=routeBetween(from,to);
+  if(amount>route.capacity)return {ok:false,reason:"Kiasi kinazidi uwezo wa njia hii kwa safari moja: "+route.capacity};
   const total=Math.ceil(amount*PRICES[good]*clamp(1.15-b.region.relation/250,.65,1.3));
+  if(!b.owned&&b.region.treasury<total)return {ok:false,reason:"Hazina ya mji mnunuzi haitoshi kulipia mzigo."};
   if(num(game.stock[good])>=amount)game.stock[good]-=amount;
   else{const left=amount-num(game.stock[good]);game.stock[good]=0;a.region.stock[good]-=left;}
   b.region.stock[good]=num(b.region.stock[good])+amount;
   if(b.owned)game.cash+=total;
   else{b.region.treasury=Math.max(0,b.region.treasury-total);a.region.treasury+=total;b.region.relation=clamp(b.region.relation+Math.min(4,amount/30),-100,100);}
-  const r=routeBetween(from,to);r.shipments++;r.revenue+=total;
+  route.shipments++;route.revenue+=total;
   game.regional.totalTrade+=amount;a.region.tradeVolume+=amount;b.region.tradeVolume+=amount;
   log("Biashara: "+amount+" "+good+" kutoka "+a.name+" kwenda "+b.name);
   save(true);return {ok:true,total:total,amount:amount,good:good};
