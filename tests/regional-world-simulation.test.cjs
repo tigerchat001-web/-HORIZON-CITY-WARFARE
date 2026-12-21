@@ -55,6 +55,8 @@ test("creates only valid direct-neighbour routes and charges the treasury", () =
   assert.equal(route.ok, true);
   assert.equal(game.cash, before - 450);
   assert.equal(game.regional.routes.length, 1);
+  assert.equal(game.regional.routes[0].capacity, 10);
+  assert.equal(game.regional.routes[0].status, "active");
   assert.equal(api.createRoute(0, 1, "road").ok, false);
   assert.equal(api.createRoute(0, 10, "road").ok, false);
   assert.equal(api.createRoute(0, 2, "air").ok, false);
@@ -112,7 +114,7 @@ test("legacy regional save migration preserves routes, cargo, and history", () =
   const { api, game } = harness();
   game.regional = {
     version: 0, tick: 19,
-    routes: [{id:"R-old",from:0,to:1,mode:"road",status:"active",capacity:10,shipments:0,revenue:0}],
+    routes: [{id:"R-old",from:0,to:1,mode:"road"}],
     shipments: [{id:"S-old",routeId:"R-old",from:0,to:1,good:"food",amount:3,value:24,remaining:2,status:"in_transit"}],
     history: [{day:2,message:"legacy event"}],
     diplomacy: {treaties:[1]}, totalTrade: 12, worldStability: 71
