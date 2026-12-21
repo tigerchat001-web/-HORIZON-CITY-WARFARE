@@ -6,7 +6,7 @@ const TYPES := [
 	"hospital", "medical", "clinic", "ambulance", "stadium",
 	"ironmine", "coalmine", "coppermin", "goldmine", "oilfield", "quarry", "forest",
 	"steelmill", "cement", "refinery", "electronics", "machines", "vehicleFactory", "coalplant", "defence", "command", "lab",
-	"goods", "foodplant", "farm", "water", "solar", "backupPower", "reservoir",
+	"goods", "foodplant", "farm", "water", "solar", "wind", "backupPower", "reservoir",
 	"drainage", "sewage", "recycling", "landfill",
 	"police", "policeHQ", "fire", "rescue", "shelter", "disaster", "base", "airBase", "navalBase",
 	"kindergarten", "primary", "secondary", "college", "university", "library",
