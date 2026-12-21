@@ -1,0 +1,74 @@
+name: Iron Horizon Production Validation and Android Build
+
+on:
+  push:
+    branches:
+      - main
+      - feature/11-city-production-world
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check city-expansion.js
+          node --check gameplay-systems.js
+          node --check regional-world-simulation.js
+          node --check android/IronHorizon/app/src/main/assets/city-expansion.js
+          node --check android/IronHorizon/app/src/main/assets/gameplay-systems.js
+          node --check android/IronHorizon/app/src/main/assets/regional-world-simulation.js
+
+      - name: Run regional simulation regression tests
+        run: node --test tests/regional-world-simulation.test.cjs
+
+      - name: Verify Android assets match production web source
+        run: |
+          diff -q index.html android/IronHorizon/app/src/main/assets/index.html
+          diff -q city-expansion.js android/IronHorizon/app/src/main/assets/city-expansion.js
+          diff -q gameplay-systems.js android/IronHorizon/app/src/main/assets/gameplay-systems.js
+          diff -q regional-world-simulation.js android/IronHorizon/app/src/main/assets/regional-world-simulation.js
+          diff -q vendor/three.min.js android/IronHorizon/app/src/main/assets/vendor/three.min.js
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Android debug APK
+        run: gradle -p android/IronHorizon assembleDebug --no-daemon
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: iron-horizon-debug-apk
+          path: android/IronHorizon/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
