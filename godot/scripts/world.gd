@@ -148,7 +148,14 @@ func _setup_build_controls() -> void:
 	var buttons := GridContainer.new()
 	buttons.columns = 4
 	column.add_child(buttons)
-	for item in [{"kind":"home","label":"House $120"},{"kind":"farm","label":"Farm $170"},{"kind":"solar","label":"Solar $350"},{"kind":"road","label":"Road $15"},{"kind":"market","label":"Market $280"},{"kind":"hospital","label":"Hospital $380"},{"kind":"port","label":"Port $750"},{"kind":"base","label":"Army base $550"}]:
+	for item in [
+		{"kind":"home","label":"House $120"},{"kind":"farm","label":"Farm $170"},{"kind":"solar","label":"Solar $350"},
+		{"kind":"road","label":"Local road $15"},{"kind":"road_avenue","label":"Avenue $45"},{"kind":"road_highway","label":"Highway $90"},
+		{"kind":"road_dirt","label":"Dirt road $8"},{"kind":"road_bridge","label":"Bridge $180"},{"kind":"road_mountain","label":"Mountain pass $55"},
+		{"kind":"road_snow","label":"Snow road $55"},{"kind":"road_industrial","label":"Industrial road $65"},{"kind":"road_coastal","label":"Coastal road $85"},
+		{"kind":"runway","label":"Airport runway $260"},{"kind":"market","label":"Market $280"},{"kind":"hospital","label":"Hospital $380"},
+		{"kind":"port","label":"Port $750"},{"kind":"base","label":"Army base $550"}
+	]:
 		var button := Button.new()
 		button.text = item.label
 		button.custom_minimum_size = Vector2(82.0, 34.0)
