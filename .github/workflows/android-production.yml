@@ -104,7 +104,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-linux-hw-accel: true
+          disable-linux-hw-accel: auto
           disable-animations: true
           script: |
             adb install -r apk/app-debug.apk
