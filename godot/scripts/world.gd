@@ -11,7 +11,7 @@ var city_nodes: Array[Node3D] = []
 var status_label: Label
 
 func _ready() -> void:
-	regional_state = REGIONAL_WORLD.create_world()
+	regional_state = REGIONAL_WORLD.load_world()
 	if not REGIONAL_WORLD.validate_world(regional_state):
 		push_error("Native regional world failed its 11-city initialization.")
 		return
@@ -27,6 +27,9 @@ func _process(delta: float) -> void:
 		simulation_clock -= seconds_per_simulation_day
 		REGIONAL_WORLD.advance_shipments(regional_state)
 		REGIONAL_WORLD.simulate_day(regional_state)
+		REGIONAL_WORLD.advance_ai_expansion(regional_state)
+		REGIONAL_WORLD.simulate_ai_trade(regional_state)
+		REGIONAL_WORLD.save_world(regional_state)
 		_update_hud()
 
 func _setup_environment() -> void:
@@ -151,6 +154,16 @@ func _setup_build_controls() -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(_on_build_pressed.bind(str(item.kind)))
 		buttons.add_child(button)
+	var actions := GridContainer.new()
+	actions.columns = 4
+	column.add_child(actions)
+	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Capture Greenvale","kind":"capture"}]:
+		var button := Button.new()
+		button.text = action.label
+		button.custom_minimum_size = Vector2(82.0, 34.0)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(_on_strategy_pressed.bind(str(action.kind)))
+		actions.add_child(button)
 
 func _next_build_spot() -> Vector2i:
 	var player_city: Dictionary = regional_state.cities[0]
@@ -179,4 +192,20 @@ func _on_build_pressed(kind: String) -> void:
 	model.scale = Vector3.ONE * 0.48
 	city_nodes[0].add_child(model)
 	status_label.text = "%s built in New Horizon · treasury $%d" % [kind.capitalize(), int(regional_state.cash)]
+	_update_hud()
+
+func _on_strategy_pressed(kind: String) -> void:
+	var result: Dictionary = {}
+	match kind:
+		"infantry", "armour":
+			result = REGIONAL_WORLD.recruit_squad(regional_state, kind, 1)
+		"research":
+			result = REGIONAL_WORLD.research_technology(regional_state)
+		"capture":
+			result = REGIONAL_WORLD.capture_city(regional_state, 1)
+	if not result.ok:
+		status_label.text = str(result.reason)
+		return
+	status_label.text = "%s completed · central treasury $%d" % [kind.capitalize(), int(regional_state.cash)]
+	REGIONAL_WORLD.save_world(regional_state)
 	_update_hud()
