@@ -33,7 +33,7 @@ const DISTRICTS := [
 const DISTRICT_COORDS := [Vector2i(7,15),Vector2i(12,15),Vector2i(8,17),Vector2i(9,17),Vector2i(11,17)]
 
 static func create_world() -> Dictionary:
-	var world := {"version": 1, "tick": 0, "technology": 0, "routes": [], "shipments": [], "history": [], "total_trade": 0, "world_stability": 78, "cash": 6500, "stock": {"food":800,"water":800,"iron":40,"coal":60,"steel":350,"cement":400,"fuel":250,"electronics":30,"machinery":20,"timber":50,"crops":100,"copper":0,"oil":0,"limestone":0,"gold":0,"goods":0}, "cities": []}
+	var world := {"version": 1, "tick": 0, "technology": 0, "campaign_level": 1, "player_level": 1, "xp": 0, "mayor_completed": [], "routes": [], "shipments": [], "history": [], "total_trade": 0, "world_stability": 78, "cash": 6500, "stock": {"food":800,"water":800,"iron":40,"coal":60,"steel":350,"cement":400,"fuel":250,"electronics":30,"machinery":20,"timber":50,"crops":100,"copper":0,"oil":0,"limestone":0,"gold":0,"goods":0}, "cities": []}
 	for i in range(META.size()):
 		var meta: Dictionary = META[i]
 		var stock := {"food":90+i*7,"water":120+i*5,"iron":30,"coal":24,"steel":12,"fuel":35,"timber":25,"crops":45,"electronics":8,"machinery":5,"copper":15,"oil":20,"limestone":20,"cement":10,"gold":5,"goods":10}
@@ -401,3 +401,56 @@ static func load_world(path: String = "user://iron_horizon_native.save") -> Dict
 	file.close()
 	if typeof(parsed)!=TYPE_DICTIONARY or not validate_world(parsed): return create_world()
 	return parsed
+
+static func mission_catalog() -> Array:
+	return [
+		{"title":"The First Marketplace","brief":"Build a market to establish a local trade hub.","target":1,"reward_cash":250,"reward_xp":50},
+		{"title":"Homes for the People","brief":"Provide at least three homes.","target":3,"reward_cash":350,"reward_xp":60},
+		{"title":"Healthy, Green Districts","brief":"Build a hospital and a park.","target":2,"reward_cash":500,"reward_xp":90},
+		{"title":"Power the Frontier","brief":"Operate at least two solar or wind power buildings.","target":2,"reward_cash":650,"reward_xp":110},
+		{"title":"A Professional Defence Force","brief":"Own an Army Base and recruit two military squads.","target":3,"reward_cash":800,"reward_xp":130},
+		{"title":"Research and Readiness","brief":"Complete at least one technology upgrade.","target":1,"reward_cash":1000,"reward_xp":160},
+		{"title":"Secure a New City","brief":"Capture a second city for the empire.","target":2,"reward_cash":1400,"reward_xp":200},
+		{"title":"Build a Regional Empire","brief":"Capture four cities across different biomes.","target":4,"reward_cash":2200,"reward_xp":260}
+	]
+
+static func mission_progress(world: Dictionary) -> Dictionary:
+	if not validate_world(world): return {"level":0,"title":"Invalid world","progress":0,"target":1,"complete":false}
+	var level := int(world.get("campaign_level",1))
+	var missions := mission_catalog()
+	if level>missions.size(): return {"level":level,"title":"Campaign complete","progress":1,"target":1,"complete":true}
+	var mission: Dictionary = missions[level-1]
+	var player: Dictionary = world.cities[0]
+	var owned: Array = world.cities.filter(func(city): return city.owned)
+	var types: Array = []
+	for city in owned:
+		for b in city.buildings: types.append(str(b.type))
+	var progress := 0
+	match level:
+		1: progress = int(types.has("market"))
+		2: progress = mini(3,types.count("home")+types.count("tower"))
+		3: progress = int(types.has("hospital"))+int(types.has("park"))
+		4: progress = mini(2,types.count("solar")+types.count("wind")+types.count("duneSolar")+types.count("riverHydro"))
+		5:
+			var army: Dictionary = player.get("army",{})
+			var troops := 0
+			for amount in army.values(): troops+=int(amount)
+			progress = int(types.has("base"))+mini(2,troops)
+		6: progress = int(int(world.get("technology",0))>0)
+		7: progress = owned.size()
+		8: progress = owned.size()
+	return {"level":level,"title":mission.title,"brief":mission.brief,"progress":mini(progress,int(mission.target)),"target":int(mission.target),"complete":progress>=int(mission.target),"reward_cash":int(mission.reward_cash),"reward_xp":int(mission.reward_xp)}
+
+static func claim_mission(world: Dictionary) -> Dictionary:
+	var status := mission_progress(world)
+	if not status.complete: return {"ok":false,"reason":"Complete the Mayor Tigress objectives first."}
+	var level := int(status.level)
+	if level>mission_catalog().size(): return {"ok":false,"reason":"All Mayor Tigress missions are complete."}
+	if world.mayor_completed.has(level): return {"ok":false,"reason":"This mission reward has already been claimed."}
+	world.mayor_completed.append(level)
+	world.cash=float(world.cash)+float(status.reward_cash)
+	world.xp=int(world.xp)+int(status.reward_xp)
+	world.player_level=mini(100,1+floori(float(world.xp)/100.0))
+	world.campaign_level=level+1
+	world.history.append({"day":world.tick,"event":"Mayor Tigress mission completed: %s" % status.title})
+	return {"ok":true,"title":status.title,"reward_cash":status.reward_cash,"player_level":world.player_level}
