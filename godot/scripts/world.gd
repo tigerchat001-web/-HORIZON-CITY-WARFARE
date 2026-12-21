@@ -34,6 +34,6 @@ func _ready() -> void:
 	var camera := Camera3D.new()
 	camera.position = Vector3(0.0, 13.0, 19.0)
 	add_child(camera)
-	camera.look_at(Vector3(0.0, 0.5, 0.0))
+	camera.look_at_from_position(camera.position, Vector3(0.0, 0.5, 0.0), Vector3.UP)
 	camera.current = true
 	camera.fov = 48.0
