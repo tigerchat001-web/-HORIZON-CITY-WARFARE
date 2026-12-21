@@ -38,7 +38,23 @@ static func create_world() -> Dictionary:
 		var meta: Dictionary = META[i]
 		var stock := {"food":90+i*7,"water":120+i*5,"iron":30,"coal":24,"steel":12,"fuel":35,"timber":25,"crops":45,"electronics":8,"machinery":5,"copper":15,"oil":20,"limestone":20,"cement":10,"gold":5,"goods":10}
 		var city := {"name":meta.name,"biome":meta.biome,"owned":i==0,"level":i+1,"population":40 if i==0 else 250+i*100,"strength":0 if i==0 else 80+i*65,"happiness":85.0,"buildings":[],"region":{"x":meta.x,"y":meta.y,"neighbors":meta.neighbors.duplicate(),"mode":meta.mode,"specialty":meta.specialty,"treasury":1200 if i==0 else 1800+i*230,"income":0.0,"expenses":0.0,"stability":76+(i*7)%19,"relation":100 if i==0 else 25+i*3,"stock":stock,"trade_volume":0,"policy":["balanced","industry","trade"][i%3],"military":45+i*8,"threat":0.0}}
-		if i > 0:
+		if i == 0:
+			city.buildings = [
+				{"type":"hq","x":10,"z":11,"level":1,"active":true},
+				{"type":"road","x":8,"z":12,"level":1,"active":true},
+				{"type":"road","x":9,"z":12,"level":1,"active":true},
+				{"type":"road","x":10,"z":12,"level":1,"active":true},
+				{"type":"home","x":8,"z":14,"level":1,"active":true},
+				{"type":"home","x":9,"z":14,"level":1,"active":true},
+				{"type":"solar","x":11,"z":14,"level":1,"active":true},
+				{"type":"water","x":12,"z":14,"level":1,"active":true},
+				{"type":"farm","x":13,"z":14,"level":1,"active":true},
+				{"type":"foodplant","x":14,"z":14,"level":1,"active":true},
+				{"type":"ironmine","x":8,"z":17,"level":1,"active":true},
+				{"type":"coalmine","x":9,"z":17,"level":1,"active":true},
+				{"type":"steelmill","x":10,"z":17,"level":1,"active":true}
+			]
+		elif i > 0:
 			for road_x in range(7,15):
 				city.buildings.append({"type":"road","x":road_x,"z":16,"level":1,"active":true})
 			for road_z in range(12,16):
@@ -197,3 +213,32 @@ static func advance_shipments(world: Dictionary) -> void:
 	for shipment in arrived:
 		world.shipments.erase(shipment)
 		world.total_trade=int(world.total_trade)+int(shipment.value)
+
+static func build_player_building(world: Dictionary, kind: String, x: int, z: int) -> Dictionary:
+	if not validate_world(world) or not ["home","farm","solar","road","market","hospital","port","airport","base"].has(kind):
+		return {"ok":false,"reason":"Unsupported building type."}
+	if x<0 or x>=26 or z<0 or z>=26:
+		return {"ok":false,"reason":"Building coordinates are outside the city grid."}
+	var player: Dictionary = world.cities[0]
+	for existing in player.buildings:
+		if int(existing.x)==x and int(existing.z)==z:
+			return {"ok":false,"reason":"That tile is already occupied."}
+	var costs := {
+		"home":{"cash":120,"steel":2,"cement":3},
+		"farm":{"cash":170,"steel":1,"cement":2},
+		"solar":{"cash":350,"steel":10,"cement":5},
+		"road":{"cash":15,"steel":0,"cement":0},
+		"market":{"cash":280,"steel":8,"cement":12},
+		"hospital":{"cash":380,"steel":15,"cement":15},
+		"port":{"cash":750,"steel":35,"cement":40},
+		"airport":{"cash":1200,"steel":65,"cement":75},
+		"base":{"cash":550,"steel":25,"cement":20}
+	}
+	var cost: Dictionary = costs[kind]
+	if float(world.cash)<float(cost.cash) or float(world.stock.steel)<float(cost.steel) or float(world.stock.cement)<float(cost.cement):
+		return {"ok":false,"reason":"Central treasury or construction materials are insufficient."}
+	world.cash=float(world.cash)-float(cost.cash)
+	world.stock.steel=float(world.stock.steel)-float(cost.steel)
+	world.stock.cement=float(world.stock.cement)-float(cost.cement)
+	player.buildings.append({"type":kind,"x":x,"z":z,"level":1,"active":true})
+	return {"ok":true,"kind":kind,"x":x,"z":z,"cash_remaining":world.cash}
