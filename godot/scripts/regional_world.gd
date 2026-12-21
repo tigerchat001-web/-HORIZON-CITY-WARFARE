@@ -60,16 +60,18 @@ static func create_world() -> Dictionary:
 		elif i > 0:
 			var road_type := "road"
 			match i:
-				3, 5, 9:
+				3, 6, 9:
 					road_type = "road_coastal"
 				4:
 					road_type = "road_dirt"
-				6:
+				5:
 					road_type = "road_mountain"
 				7:
 					road_type = "road_industrial"
 				8:
 					road_type = "road_snow"
+				10:
+					road_type = "road_avenue"
 			for road_x in range(7,15):
 				city.buildings.append({"type":road_type,"x":road_x,"z":16,"level":1,"active":true})
 			for road_z in range(12,16):
