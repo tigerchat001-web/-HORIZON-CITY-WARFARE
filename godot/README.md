@@ -24,3 +24,18 @@ Open this folder in Godot 4.8 and run `scenes/main.tscn`. The scene displays a 1
 2. Replace temporary procedural components with reviewed, individually authored/licensed GLB assets as they become available.
 3. Generate catalogue thumbnails from the exact in-game model scenes and enforce unique model identity in CI.
 4. Add Android export templates and run device-level performance/rendering tests before switching the Android app to Godot.
+
+
+## Native simulation integration status
+
+The native project now initializes all eleven city records from `scripts/regional_world.gd`, renders the city districts in the Godot scene, advances the AI economy on a simulation clock, and includes native route construction, cargo reservation, delivery, and trade-ledger logic. These systems are under parity testing; the legacy JavaScript implementation remains the reference until the native regression suite and gameplay integration are complete.
+
+Run the native simulation regression test with:
+
+```sh
+godot --headless --path godot --script res://tests/regional_world_smoke.gd
+```
+
+## Production asset audit
+
+See [ASSET_AUDIT.md](ASSET_AUDIT.md). The current repository tree contains no GLB/GLTF model files and no image files for catalogue thumbnails. Procedural Godot meshes are temporary runtime geometry, not substitutes for individually authored and licensed production assets.
