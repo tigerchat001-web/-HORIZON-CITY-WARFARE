@@ -23,7 +23,7 @@ TARGETS = [
     {"query":"seaport harbor container terminal shipyard", "match":["seaport","harbor","harbour","container terminal","port terminal","shipyard","dockyard"]},
     {"query":"cargo ship container ship vessel", "match":["cargo ship","container ship","cargo vessel","container vessel"]},
     {"query":"helicopter aircraft", "match":["helicopter"]},
-    {"query":"military tank armored vehicle", "match":["tank","armored vehicle","armoured vehicle"]},
+    {"query":"military tank armored vehicle", "match":["military tank","battle tank","armored vehicle","armoured vehicle"]},
     {"query":"railway station train station building", "match":["railway station","train station","rail station","station building"]},
     {"query":"warehouse logistics distribution center building", "match":["warehouse","distribution center","distribution centre","logistics center","logistics centre"]},
     {"query":"farm barn agricultural building", "match":["farm","barn","agricultural building","farm building"]},
@@ -37,7 +37,7 @@ TARGETS = [
 ]
 REJECT_TOKENS = {
     "desk","chair","table","crate","box","lamp","cliff","mountainside","dandelion",
-    "console","football","supplies","hand","truck","drill","press","plant","pot",
+    "console","football","supplies","hand","truck","drill","press","pot",
     "fire","escape","facade","furniture","prop"
 }
 
