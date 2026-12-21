@@ -194,3 +194,22 @@ test("AI city expansion uses its own treasury and does not alter player ownershi
   assert.ok(game.cities.slice(1).some((city, index) => city.buildings.length > before[index]));
   assert.equal(game.cities.filter(city => city.owned).length, 1);
 });
+
+test("player can buy AI cargo and credit the AI treasury only on arrival", () => {
+  const { api, game } = harness();
+  assert.equal(api.createRoute(0, 1, "road").ok, true);
+  game.cities[1].region.stock.food = 100;
+  const sellerBefore = game.cities[1].region.treasury;
+  const stockBefore = game.stock.food;
+  const cashBefore = game.cash;
+  const result = api.trade(1, 0, "food", 5);
+  assert.equal(result.ok, true);
+  assert.equal(result.seller, "City 1");
+  assert.equal(result.buyer, "City 0");
+  assert.equal(game.stock.food, stockBefore);
+  assert.equal(game.cash, cashBefore - result.total);
+  assert.equal(game.cities[1].region.treasury, sellerBefore);
+  for (let i = 0; i < 12; i++) api.advance();
+  assert.equal(game.stock.food, stockBefore + 5);
+  assert.equal(game.cities[1].region.treasury, sellerBefore + result.total);
+});
