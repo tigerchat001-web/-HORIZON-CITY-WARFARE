@@ -110,26 +110,27 @@
   return {ok:true,route:route,cost:cost};
  }
  function trade(from,to,good,amount){
-  ensure(); amount=Math.floor(num(amount));
-  if(!routeBetween(from,to))return {ok:false,reason:"Jenga kwanza njia ya usafiri."};
+  ensure();amount=Math.floor(num(amount));
+  const route=routeBetween(from,to);
+  if(!route||route.status!=="active")return {ok:false,reason:"Jenga kwanza njia ya usafiri inayofanya kazi."};
   if(!GOODS.includes(good)||amount<1||amount>500)return {ok:false,reason:"Bidhaa au kiasi si sahihi."};
   const a=game.cities[from],b=game.cities[to];
-  if(!a.owned)return {ok:false,reason:"Mji huu hauko chini ya himaya yako."};
+  if(!a.owned||b.owned)return {ok:false,reason:"Biashara hii inahitaji mji wako na mji wa AI."};
+  const pending=game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+s.amount,0);
+  if(amount+pending>route.capacity)return {ok:false,reason:"Uwezo wa njia umejaa. Nafasi iliyobaki: "+Math.max(0,route.capacity-pending)};
   const available=num(game.stock[good])+num(a.region.stock[good]);
   if(available<amount)return {ok:false,reason:"Hifadhi haitoshi. Inapatikana: "+Math.floor(available)};
-  const route=routeBetween(from,to);
-  if(amount>route.capacity)return {ok:false,reason:"Kiasi kinazidi uwezo wa njia hii kwa safari moja: "+route.capacity};
   const total=Math.ceil(amount*PRICES[good]*clamp(1.15-b.region.relation/250,.65,1.3));
-  if(!b.owned&&b.region.treasury<total)return {ok:false,reason:"Hazina ya mji mnunuzi haitoshi kulipia mzigo."};
+  if(b.region.treasury<total)return {ok:false,reason:"Hazina ya mji mnunuzi haitoshi kulipia mzigo."};
   if(num(game.stock[good])>=amount)game.stock[good]-=amount;
   else{const left=amount-num(game.stock[good]);game.stock[good]=0;a.region.stock[good]-=left;}
-  b.region.stock[good]=num(b.region.stock[good])+amount;
-  if(b.owned)game.cash+=total;
-  else{b.region.treasury=Math.max(0,b.region.treasury-total);a.region.treasury+=total;b.region.relation=clamp(b.region.relation+Math.min(4,amount/30),-100,100);}
-  route.shipments++;route.revenue+=total;
-  game.regional.totalTrade+=amount;a.region.tradeVolume+=amount;b.region.tradeVolume+=amount;
-  log("Biashara: "+amount+" "+good+" kutoka "+a.name+" kwenda "+b.name);
-  save(true);return {ok:true,total:total,amount:amount,good:good};
+  b.region.treasury-=total;
+  const eta=route.mode==="sea"?8:route.mode==="rail"?5:3;
+  game.regional.shipments.push({id:"S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:from,to:to,good:good,amount:amount,value:total,remaining:eta,status:"in_transit"});
+  route.dispatched=num(route.dispatched)+1;
+  log("Mzigo wa "+amount+" "+good+" umeondoka "+a.name kuelekea "+b.name+". ETA "+eta+" saa.");
+  save(true);
+  return {ok:true,total:total,amount:amount,good:good,eta:eta,status:"in_transit"};
  }
  function simulateAI(){
   game.cities.forEach(c=>{
@@ -174,6 +175,20 @@
   if(game.regional.tick%4!==0)return;
   simulateAI();
   game.regional.routes.forEach(r=>{if(r.status==="active"){r.progress++;if(r.progress>=(r.mode==="sea"?8:r.mode==="rail"?5:3))r.progress=0;}});
+  game.regional.shipments.forEach(s=>{s.remaining--;});
+  const arrived=game.regional.shipments.filter(s=>s.remaining<=0);
+  arrived.forEach(s=>{
+   const buyer=game.cities[s.to],route=routeBetween(s.from,s.to);
+   buyer.region.stock[s.good]=num(buyer.region.stock[s.good])+s.amount;
+   game.cash+=s.value;
+   buyer.region.relation=clamp(buyer.region.relation+Math.min(4,s.amount/30),-100,100);
+   buyer.region.tradeVolume+=s.amount;
+   game.cities[s.from].region.tradeVolume+=s.amount;
+   game.regional.totalTrade+=s.amount;
+   if(route){route.shipments++;route.revenue+=s.value;}
+   log("Mzigo umefika "+buyer.name+": "+s.amount+" "+s.good+". Malipo $"+s.value+" yamepokelewa.");
+  });
+  game.regional.shipments=game.regional.shipments.filter(s=>s.remaining>0);
   if(game.regional.tick%96===0){
    aiExpansion();
    const candidates=game.cities.filter(c=>!c.owned);
@@ -244,5 +259,5 @@
   }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
- window.IHRegional={ensure:ensure,createRoute:createRoute,trade:trade,simulateAI:simulateAI,dashboard:dashboard,metadata:META};
+ window.IHRegional={ensure:ensure,createRoute:createRoute,trade:trade,simulateAI:simulateAI,dashboard:dashboard,advance:regionalTick,metadata:META};
 })();
