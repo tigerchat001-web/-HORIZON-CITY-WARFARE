@@ -199,6 +199,10 @@ test("player can buy AI cargo and credit the AI treasury only on arrival", () =>
   const { api, game } = harness();
   assert.equal(api.createRoute(0, 1, "road").ok, true);
   game.cities[1].region.stock.food = 100;
+  const control = harness();
+  control.api.ensure();
+  for (let i = 0; i < 12; i++) control.api.advance();
+  const sellerControlAfter = control.game.cities[1].region.treasury;
   const sellerBefore = game.cities[1].region.treasury;
   const stockBefore = game.stock.food;
   const cashBefore = game.cash;
@@ -211,5 +215,5 @@ test("player can buy AI cargo and credit the AI treasury only on arrival", () =>
   assert.equal(game.cities[1].region.treasury, sellerBefore);
   for (let i = 0; i < 12; i++) api.advance();
   assert.equal(game.stock.food, stockBefore + 5);
-  assert.equal(game.cities[1].region.treasury, sellerBefore + result.total);
+  assert.ok(Math.abs(game.cities[1].region.treasury - sellerControlAfter - result.total) < 0.0001);
 });
