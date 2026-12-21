@@ -103,6 +103,7 @@
  function routeBetween(a,b){return game.regional.routes.find(r=>(r.from===a&&r.to===b)||(r.from===b&&r.to===a));}
  function createRoute(from,to,mode){
   ensure();
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||from>=11||to<0||to>=11||from===to)return {ok:false,reason:"Chagua miji halali."};
   if(!adjacent(from,to))return {ok:false,reason:"Miji hii haina mpaka wa moja kwa moja."};
   if(routeBetween(from,to))return {ok:false,reason:"Njia tayari ipo."};
   if(!game.cities[from].owned)return {ok:false,reason:"Lazima umiliki mji wa kuanzia."};
@@ -110,6 +111,7 @@
   if(!target.owned&&target.region.relation<5)return {ok:false,reason:"Ongeza uhusiano wa kidiplomasia kwanza."};
   const selected=mode||game.cities[from].region.mode;
   if(!["road","rail","sea"].includes(selected))return {ok:false,reason:"Aina ya njia si sahihi."};
+  if(selected==="sea"&&(!["Coast","River","Island"].includes(target.biome)||!["Coast","River","Island"].includes(game.cities[from].biome)))return {ok:false,reason:"Usafiri wa baharini unahitaji miji yenye ufikiaji wa maji."};
   const cost=selected==="sea"?900:selected==="rail"?700:450;
   if(game.cash<cost)return {ok:false,reason:"Fedha hazitoshi. Gharama: $"+cost};
   game.cash-=cost;
@@ -123,6 +125,7 @@
  }
  function trade(from,to,good,amount){
   ensure();amount=Math.floor(num(amount));
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||from>=11||to<0||to>=11||from===to)return {ok:false,reason:"Chagua miji halali."};
   const route=routeBetween(from,to);
   if(!route||route.status!=="active")return {ok:false,reason:"Jenga kwanza njia ya usafiri inayofanya kazi."};
   if(!GOODS.includes(good)||amount<1||amount>500)return {ok:false,reason:"Bidhaa au kiasi si sahihi."};
@@ -232,7 +235,8 @@
    (i!==city&&r.neighbors.includes(city)?'<button onclick="IHroutePrompt('+i+')">Jenga njia</button>':'')+'</div></article>';
   }).join("");
   const routes=game.regional.routes.length?game.regional.routes.map(r=>'<div class="ih-route-row">🚚 '+esc(game.cities[r.from].name)+' ↔ '+esc(game.cities[r.to].name)+' · '+r.mode.toUpperCase()+' · safari '+r.shipments+' · mapato $'+Math.floor(r.revenue).toLocaleString()+'</div>').join(""):"<p>Hakuna njia zilizojengwa.</p>";
-  show('<h2>🌐 HIMAYA YA MIKOA 11</h2><p class="gold">Miji '+owned+'/11 · Njia '+game.regional.routes.length+' · Biashara '+Math.floor(game.regional.totalTrade)+' · Utulivu '+game.regional.worldStability+'%</p><div class="ih-world-map">'+mapSVG()+'</div><h3>Miji na uchumi wake</h3><div class="ih-city-list">'+rows+'</div><h3>Usafiri na biashara</h3>'+routes+'<h3>Matukio ya kikanda</h3><ul>'+game.regional.history.slice(0,8).map(x=>'<li>Siku '+x.day+': '+esc(x.message)+'</li>').join("")+'</ul><button onclick="save(true);notify(\'Hifadhi imefanywa\')">Hifadhi</button><button onclick="resume()">Funga</button>');
+  const shipments=game.regional.shipments.length?game.regional.shipments.map(s=>'<div class="ih-route-row">📦 '+esc(game.cities[s.from].name)+' → '+esc(game.cities[s.to].name)+' · '+esc(s.good)+' × '+s.amount+' · ETA '+Math.max(0,s.remaining)+' saa</div>').join(""):"<p>Hakuna mizigo safarini.</p>";
+  show('<h2>🌐 HIMAYA YA MIKOA 11</h2><p class="gold">Miji '+owned+'/11 · Njia '+game.regional.routes.length+' · Mizigo safarini '+game.regional.shipments.length+' · Biashara '+Math.floor(game.regional.totalTrade)+' · Utulivu '+game.regional.worldStability+'%</p><div class="ih-world-map">'+mapSVG()+'</div><h3>Miji na uchumi wake</h3><div class="ih-city-list">'+rows+'</div><h3>Usafiri na biashara</h3>'+routes+'<h3>Matukio ya kikanda</h3><ul>'+game.regional.history.slice(0,8).map(x=>'<li>Siku '+x.day+': '+esc(x.message)+'</li>').join("")+'</ul><button onclick="save(true);notify(\'Hifadhi imefanywa\')">Hifadhi</button><button onclick="resume()">Funga</button>');
  }
  window.IHdiplomacy=function(i){
   ensure();const c=game.cities[i],r=c.region;
@@ -251,7 +255,7 @@
   const good=prompt("Bidhaa: "+GOODS.join(", "),"food");if(!good)return;
   const amount=Number(prompt("Kiasi (1–500):","20"));
   const r=trade(city,to,good.trim().toLowerCase(),amount);
-  notify(r.ok?"Biashara imekamilika: "+r.amount+" "+r.good+" · $"+r.total:r.reason);dashboard();
+  notify(r.ok?"Mzigo umetumwa: "+r.amount+" "+r.good+" · utawasili baada ya takriban saa "+r.eta:r.reason);dashboard();
  };
  const style=document.createElement("style");
  style.textContent=".ih-world-map{background:#0b2639;border:1px solid #365a70;border-radius:10px;padding:8px;margin:8px 0}.ih-world-map svg{display:block;width:100%;max-height:270px}.ih-city-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ih-city-row{background:#122b3c;border:1px solid #365a70;border-radius:9px;padding:9px;min-width:0}.ih-city-top{display:flex;justify-content:space-between;gap:5px;font-size:12px}.ih-city-top span{font-size:9px;color:#9dc4d6}.ih-city-meta{font-size:10px;color:#c0d5e1;margin-top:4px;overflow-wrap:anywhere}.ih-city-actions{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.ih-city-actions button{font-size:10px;padding:6px}.ih-route-row{background:#122b3c;border-radius:7px;padding:7px;margin:5px 0;font-size:11px}@media(max-width:520px){.ih-city-list{grid-template-columns:1fr}.ih-world-map svg{max-height:220px}}";
