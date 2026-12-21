@@ -155,9 +155,9 @@ func _setup_build_controls() -> void:
 		button.pressed.connect(_on_build_pressed.bind(str(item.kind)))
 		buttons.add_child(button)
 	var actions := GridContainer.new()
-	actions.columns = 4
+	actions.columns = 3
 	column.add_child(actions)
-	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Mayor Tigress","kind":"mission"}]:
+	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Mayor Tigress","kind":"mission"},{"label":"Connect Greenvale","kind":"connect"},{"label":"Buy Greenvale food","kind":"trade"}]:
 		var button := Button.new()
 		button.text = action.label
 		button.custom_minimum_size = Vector2(82.0, 34.0)
@@ -205,6 +205,10 @@ func _on_strategy_pressed(kind: String) -> void:
 			result = REGIONAL_WORLD.capture_city(regional_state, 1)
 		"mission":
 			result = REGIONAL_WORLD.claim_mission(regional_state)
+		"connect":
+			result = REGIONAL_WORLD.create_route(regional_state, 0, 1, "road")
+		"trade":
+			result = REGIONAL_WORLD.dispatch_trade(regional_state, 1, 0, "food", 5)
 	if not result.ok:
 		status_label.text = str(result.reason)
 		return
