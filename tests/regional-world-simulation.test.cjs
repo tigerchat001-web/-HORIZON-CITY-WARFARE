@@ -103,6 +103,7 @@ test("trade enforces route cargo capacity and buyer solvency", () => {
   assert.equal(api.trade(0, 1, "food", 11).ok, false);
   assert.equal(api.trade(0, 1, "food", 6).ok, true);
   assert.equal(api.trade(0, 1, "food", 5).ok, false);
+  api.advance(12);
   game.cities[1].region.treasury = 0;
   assert.equal(api.trade(0, 1, "food", 5).ok, false);
 });
