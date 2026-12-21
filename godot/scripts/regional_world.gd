@@ -44,6 +44,7 @@ static func create_world() -> Dictionary:
 				{"type":"road","x":8,"z":12,"level":1,"active":true},
 				{"type":"road","x":9,"z":12,"level":1,"active":true},
 				{"type":"road","x":10,"z":12,"level":1,"active":true},
+				{"type":"market","x":11,"z":12,"level":1,"active":true},
 				{"type":"home","x":8,"z":14,"level":1,"active":true},
 				{"type":"home","x":9,"z":14,"level":1,"active":true},
 				{"type":"solar","x":11,"z":14,"level":1,"active":true},
@@ -52,7 +53,9 @@ static func create_world() -> Dictionary:
 				{"type":"foodplant","x":14,"z":14,"level":1,"active":true},
 				{"type":"ironmine","x":8,"z":17,"level":1,"active":true},
 				{"type":"coalmine","x":9,"z":17,"level":1,"active":true},
-				{"type":"steelmill","x":10,"z":17,"level":1,"active":true}
+				{"type":"steelmill","x":10,"z":17,"level":1,"active":true},
+				{"type":"base","x":12,"z":17,"level":1,"active":true},
+				{"type":"command","x":13,"z":17,"level":1,"active":true}
 			]
 		elif i > 0:
 			for road_x in range(7,15):
