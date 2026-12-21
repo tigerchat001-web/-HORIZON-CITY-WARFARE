@@ -14,7 +14,7 @@
   {x:48,y:42,n:[3,6,7,10],mode:"sea",specialty:"Ocean shipping"},
   {x:39,y:7,n:[7,8,9],mode:"rail",specialty:"Federal capital"}
  ];
- const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machines"];
+ const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machinery"];
  const PRICES={food:8,water:2,iron:5,coal:5,steel:15,fuel:12,timber:5,crops:4,electronics:25,machinery:45};
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const num=(v,d)=>Number.isFinite(Number(v))?Number(v):(d||0);
