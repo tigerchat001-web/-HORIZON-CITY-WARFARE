@@ -128,7 +128,7 @@
   const eta=route.mode==="sea"?8:route.mode==="rail"?5:3;
   game.regional.shipments.push({id:"S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:from,to:to,good:good,amount:amount,value:total,remaining:eta,status:"in_transit"});
   route.dispatched=num(route.dispatched)+1;
-  log("Mzigo wa "+amount+" "+good+" umeondoka "+a.name kuelekea "+b.name+". ETA "+eta+" saa.");
+  log("Mzigo wa "+amount+" "+good+" umeondoka "+a.name+" kuelekea "+b.name+". ETA "+eta+" saa.");
   save(true);
   return {ok:true,total:total,amount:amount,good:good,eta:eta,status:"in_transit"};
  }
