@@ -141,22 +141,26 @@
   if(!route||route.status!=="active")return {ok:false,reason:"Jenga kwanza njia ya usafiri inayofanya kazi."};
   if(!GOODS.includes(good)||amount<1||amount>500)return {ok:false,reason:"Bidhaa au kiasi si sahihi."};
   const a=game.cities[from],b=game.cities[to];
-  if(!a.owned||b.owned)return {ok:false,reason:"Biashara hii inahitaji mji wako na mji wa AI."};
-  const pending=game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+s.amount,0);
+  if(a.owned===b.owned)return {ok:false,reason:"Chagua mji mmoja wako na mji mmoja wa AI."};
+  const seller=a.owned?a:b,buyer=a.owned?b:a;
+  const sellerIndex=a.owned?from:to,buyerIndex=a.owned?to:from;
+  const pending=game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+num(s.amount),0);
   if(amount+pending>route.capacity)return {ok:false,reason:"Uwezo wa njia umejaa. Nafasi iliyobaki: "+Math.max(0,route.capacity-pending)};
-  const available=num(game.stock[good])+num(a.region.stock[good]);
+  const available=seller.owned?num(game.stock[good])+num(seller.region.stock[good]):num(seller.region.stock[good]);
   if(available<amount)return {ok:false,reason:"Hifadhi haitoshi. Inapatikana: "+Math.floor(available)};
-  const total=Math.ceil(amount*PRICES[good]*clamp(1.15-b.region.relation/250,.65,1.3));
-  if(b.region.treasury<total)return {ok:false,reason:"Hazina ya mji mnunuzi haitoshi kulipia mzigo."};
-  if(num(game.stock[good])>=amount)game.stock[good]-=amount;
-  else{const left=amount-num(game.stock[good]);game.stock[good]=0;a.region.stock[good]-=left;}
-  b.region.treasury-=total;
+  const total=Math.ceil(amount*PRICES[good]*clamp(1.15-buyer.region.relation/250,.65,1.3));
+  if(buyer.owned?game.cash<total:buyer.region.treasury<total)return {ok:false,reason:"Hazina ya mji mnunuzi haitoshi kulipia mzigo."};
+  if(seller.owned){
+   if(num(game.stock[good])>=amount)game.stock[good]-=amount;
+   else{const left=amount-num(game.stock[good]);game.stock[good]=0;seller.region.stock[good]-=left;}
+  }else seller.region.stock[good]-=amount;
+  if(buyer.owned)game.cash-=total;else buyer.region.treasury-=total;
   const eta=route.mode==="sea"?8:route.mode==="rail"?5:3;
-  game.regional.shipments.push({id:"S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:from,to:to,good:good,amount:amount,value:total,remaining:eta,status:"in_transit",payer:"player"});
+  game.regional.shipments.push({id:"S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:sellerIndex,to:buyerIndex,good:good,amount:amount,value:total,remaining:eta,status:"in_transit",sellerOwned:seller.owned,payer:buyer.owned?"player":"ai"});
   route.dispatched=num(route.dispatched)+1;
-  log("Mzigo wa "+amount+" "+good+" umeondoka "+a.name+" kuelekea "+b.name+". ETA "+eta+" saa.");
+  log("Mzigo wa "+amount+" "+good+" umeondoka "+seller.name+" kuelekea "+buyer.name+". ETA "+eta+" saa.");
   save(true);
-  return {ok:true,total:total,amount:amount,good:good,eta:eta,status:"in_transit"};
+  return {ok:true,total:total,amount:amount,good:good,eta:eta,status:"in_transit",seller:seller.name,buyer:buyer.name};
  }
  function simulateAI(){
   game.cities.forEach(c=>{
@@ -261,16 +265,16 @@
   const arrived=game.regional.shipments.filter(s=>s.remaining<=0);
   arrived.forEach(s=>{
    const buyer=game.cities[s.to],route=routeBetween(s.from,s.to);
-   buyer.region.stock[s.good]=num(buyer.region.stock[s.good])+s.amount;
-   if(s.payer==="ai")game.cities[s.from].region.treasury+=s.value;else game.cash+=s.value;
-   buyer.region.relation=clamp(buyer.region.relation+Math.min(4,s.amount/30),-100,100);
-   buyer.region.tradeVolume+=s.amount;
-   game.cities[s.from].region.tradeVolume+=s.amount;
+   if(buyer.owned)game.stock[s.good]=num(game.stock[s.good])+s.amount;else buyer.region.stock[s.good]=num(buyer.region.stock[s.good])+s.amount;
+   if(s.sellerOwned)game.cash+=s.value;else game.cities[s.from].region.treasury+=s.value;
+   if(!buyer.owned){buyer.region.relation=clamp(buyer.region.relation+Math.min(4,s.amount/30),-100,100);buyer.region.tradeVolume+=s.amount;}
+   if(!game.cities[s.from].owned)game.cities[s.from].region.tradeVolume+=s.amount;
    game.regional.totalTrade+=s.amount;
    if(route){route.shipments++;route.revenue+=s.value;}
    log("Mzigo umefika "+buyer.name+": "+s.amount+" "+s.good+". Malipo $"+s.value+" yamepokelewa.");
   });
   game.regional.shipments=game.regional.shipments.filter(s=>s.remaining>0);
+  if(arrived.length)save(true);
   if(game.regional.tick%96===0){
    aiExpansion();
    const candidates=game.cities.filter(c=>!c.owned);
