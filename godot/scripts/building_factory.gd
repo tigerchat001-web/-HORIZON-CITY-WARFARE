@@ -310,7 +310,7 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_box(root, "WindowLeft", Vector3(-0.42, 0.85, 0.585), Vector3(0.28, 0.32, 0.035), GLASS)
 		_add_box(root, "WindowRight", Vector3(0.42, 0.85, 0.585), Vector3(0.28, 0.32, 0.035), GLASS)
 		_add_box(root, "Chimney", Vector3(0.43, 1.78, -0.25), Vector3(0.2, 0.55, 0.2), RED)
-	elif kind in ["tower", "apartment"]:
+	elif kind == "tower":
 		_add_box(root, "RetailPodium", Vector3(0, 0.28, 0), Vector3(1.9, 0.56, 1.65), CONCRETE)
 		_add_box(root, "TowerCore", Vector3(0, 1.65, 0), Vector3(1.12, 2.65 * scale_factor, 1.05), Color("#718b99"))
 		for floor in range(1, 8):
