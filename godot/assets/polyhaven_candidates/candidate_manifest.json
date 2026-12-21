@@ -87,8 +87,10 @@
           "sha256": "f041e71b6bd31864f20dd64d3a82519454a603c300686161e0349ff44f838bf2"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "power_box_01",
@@ -131,8 +133,10 @@
           "sha256": "045f04100a6a95bf6d43ea0989545b52008c84dd1d1d238ad0d7fa89789f8d0b"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "industrial_pipe_lamp",
@@ -179,8 +183,10 @@
           "sha256": "75690aa977d3bb011633ed649e058eb43ffef283f3a374f4842e411b25f82775"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "medical_box",
@@ -222,8 +228,10 @@
           "sha256": "0104f7edd5da4cd1847bf4b3c23d6d4af14c16670827387b1f33048c554da189"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "SchoolDesk_01",
@@ -265,8 +273,10 @@
           "sha256": "80d0ece097fde9b1efe15a9babfb6bb1573d228bab6e02e3806cb5eca39c2c0c"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "mountainside",
@@ -309,8 +319,10 @@
           "sha256": "a494e404df96eb43df11ae7b4c14901461d129af0ae6b3ecc8f75390c3b41c35"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "overhead_crane",
@@ -367,8 +379,10 @@
           "sha256": "6fcbc59c9b2e563c08206d0d3ff2560872e7697991c33997eecf882315ef9b47"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "wooden_crate_01",
@@ -410,8 +424,10 @@
           "sha256": "0ba1a7745837c7b5495b6a90051ddb92b25224476526ebd19418286afc3d429b"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "old_military_crate",
@@ -453,8 +469,10 @@
           "sha256": "80eb5ad690aaa6f4f401df0f8e323666bf8f3f9943c7cb703eb37002f5084ce1"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "wooden_military_crate",
@@ -496,8 +514,10 @@
           "sha256": "cf6fd469a476d834f9724f8b8f762630040d8e785e8697c5d7994ae3e840e727"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "stationery_supplies",
@@ -539,8 +559,10 @@
           "sha256": "475d839c3569551710607cfc71416aa50a3715cd02d56da8c86271982feacb6e"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "hand_truck",
@@ -582,8 +604,10 @@
           "sha256": "2a7ca50cdfac207defa68f71600f37e7cdd05d35bc94139df5269ea7d8b7a214"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "drill_press_01",
@@ -625,8 +649,10 @@
           "sha256": "3c786cf21c206d1edb7df970067421fa692bbc1a941b279cd21605c33057f9ad"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "dandelion_01",
@@ -669,8 +695,10 @@
           "sha256": "565a926562a7a2e7b4af99b85da2a7aabff70d7e2238511245a601901fab182f"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "utility_box_02",
@@ -712,8 +740,10 @@
           "sha256": "e767bef42b431106db00cfb50374dd399f8acfe8a8d05045ab2590593920a177"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "potted_plant_02",
@@ -770,8 +800,10 @@
           "sha256": "c1f341bfa5e610dab2fd31aad4068fa20cf957b098912da5949bca996d7649bf"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "coastal_cliff_01",
@@ -814,8 +846,10 @@
           "sha256": "1627b66d30b7a4b557856daa77a0d6f3d62bd722f3d79fa7a0b82fa9f03e0bd3"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "modular_fire_escape",
@@ -872,8 +906,10 @@
           "sha256": "ec1916947900e19706fa06935b9f4ce8f837cf392e01e758b28a60ba1c586770"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "gaming_console",
@@ -920,8 +956,10 @@
           "sha256": "1df4889314cf22b40a0999d0161c8721db96ec25d17985887cbab6ada2f87645"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     },
     {
       "asset_id": "american_football",
@@ -963,138 +1001,818 @@
           "sha256": "1c1cade78cbb0c857fb8bae9a5d773c6c868a72b36af9f65ffc5c80aa9b9606a"
         }
       ],
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "thumbnail_status": "NOT_RENDERED_FROM_MODEL"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
     }
   ],
   "last_run": {
     "results": [
       {
-        "query": "modern city hall government building",
-        "asset_id": "modular_urban_apartments_facade",
-        "status": "downloaded",
-        "bytes": 41427124
+        "query": "city hall government building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "street_lamp_01",
+            "name": "Street Lamp 01"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "street_lamp_02",
+            "name": "Street Lamp 02"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          }
+        ]
+      },
+      {
+        "query": "industrial factory manufacturing plant building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "industrial_wall_lamp",
+            "name": "Industrial Wall Lamp"
+          },
+          {
+            "asset_id": "industrial_pipe_lamp",
+            "name": "Industrial Pipe Lamp"
+          },
+          {
+            "asset_id": "industrial_caged_sconce",
+            "name": "Industrial Caged Sconce"
+          },
+          {
+            "asset_id": "caged_hanging_light",
+            "name": "Caged Hanging Light"
+          },
+          {
+            "asset_id": "hanging_industrial_lamp",
+            "name": "Hanging Industrial Lamp"
+          },
+          {
+            "asset_id": "modular_industrial_pipes_01",
+            "name": "Modular Industrial Pipes 01"
+          },
+          {
+            "asset_id": "industrial_pastic_container",
+            "name": "Industrial Plastic Container"
+          }
+        ]
       },
       {
         "query": "power plant electricity station",
-        "asset_id": "power_box_01",
-        "status": "downloaded",
-        "bytes": 8415922
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "power_box_01",
+            "name": "Power Box 01"
+          },
+          {
+            "asset_id": "modular_electricity_poles",
+            "name": "Modular Electricity Poles"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "utility_box_01",
+            "name": "Utility Box 01"
+          },
+          {
+            "asset_id": "gaming_console",
+            "name": "Gaming Console"
+          },
+          {
+            "asset_id": "old_drill_press",
+            "name": "Old Drill Press"
+          },
+          {
+            "asset_id": "vintage_stapler",
+            "name": "Vintage Stapler"
+          }
+        ]
       },
       {
-        "query": "oil refinery industrial facility",
-        "asset_id": "industrial_pipe_lamp",
-        "status": "downloaded",
-        "bytes": 8748717
+        "query": "oil refinery petrochemical plant",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "Barrel_01",
+            "name": "Barrel_01"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "vintage_oil_lamp",
+            "name": "Vintage Oil Lamp"
+          },
+          {
+            "asset_id": "potted_plant_02",
+            "name": "Potted Plant 02"
+          },
+          {
+            "asset_id": "small_oil_can_01",
+            "name": "Small Oil Can 01"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "plastic_jerrycan",
+            "name": "Plastic Jerrycan"
+          },
+          {
+            "asset_id": "modular_pipes",
+            "name": "Modular Pipes"
+          }
+        ]
       },
       {
-        "query": "hospital medical building",
-        "asset_id": "medical_box",
-        "status": "downloaded",
-        "bytes": 7022999
+        "query": "hospital medical center clinic building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "medical_box",
+            "name": "Medical Box"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "vintage_crutches_01",
+            "name": "Vintage Crutches 01"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "medical_tape",
+            "name": "Medical Tape"
+          },
+          {
+            "asset_id": "wheelchair_01",
+            "name": "Wheelchair 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          }
+        ]
       },
       {
         "query": "school university campus building",
-        "asset_id": "SchoolDesk_01",
-        "status": "downloaded",
-        "bytes": 1131079
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "SchoolDesk_01",
+            "name": "School Desk 01"
+          },
+          {
+            "asset_id": "SchoolChair_01",
+            "name": "School Chair 01"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "boulder_01",
+            "name": "Boulder 01"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          }
+        ]
       },
       {
-        "query": "airport terminal passenger airport",
-        "asset_id": "mountainside",
-        "status": "downloaded",
-        "bytes": 15367256
+        "query": "airport passenger terminal building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "korean_public_payphone_01",
+            "name": "Korean Public Payphone 01"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          }
+        ]
       },
       {
-        "query": "seaport harbor dock crane",
-        "asset_id": "overhead_crane",
-        "status": "downloaded",
-        "bytes": 19433250
+        "query": "seaport harbor container terminal shipyard",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "wooden_crate_01",
+            "name": "Wooden Crate 01"
+          },
+          {
+            "asset_id": "industrial_pastic_container",
+            "name": "Industrial Plastic Container"
+          },
+          {
+            "asset_id": "wooden_crate_02",
+            "name": "Wooden Crate 02"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "plastic_container",
+            "name": "Plastic Container"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          }
+        ]
       },
       {
-        "query": "cargo ship container vessel",
-        "asset_id": "wooden_crate_01",
-        "status": "downloaded",
-        "bytes": 8285970
+        "query": "cargo ship container ship vessel",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "dutch_ship_large_01",
+            "name": "Dutch Ship Large 01"
+          },
+          {
+            "asset_id": "wooden_crate_01",
+            "name": "Wooden Crate 01"
+          },
+          {
+            "asset_id": "ship_pinnace",
+            "name": "Ship Pinnace"
+          },
+          {
+            "asset_id": "wooden_crate_02",
+            "name": "Wooden Crate 02"
+          },
+          {
+            "asset_id": "treasure_chest",
+            "name": "Treasure Chest"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "dutch_ship_medium",
+            "name": "Dutch Ship Medium"
+          }
+        ]
       },
       {
-        "query": "military helicopter aircraft",
-        "asset_id": "old_military_crate",
-        "status": "downloaded",
-        "bytes": 9301193
+        "query": "helicopter aircraft",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "kite_shield",
+            "name": "Kite Shield"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "quiver_tree_01",
+            "name": "Quiver Tree 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "dry_quiver_leaf",
+            "name": "Dry Quiver Leaf"
+          },
+          {
+            "asset_id": "rock_face_02",
+            "name": "Rock Face 02"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          }
+        ]
       },
       {
         "query": "military tank armored vehicle",
-        "asset_id": "wooden_military_crate",
-        "status": "downloaded",
-        "bytes": 10222527
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "propane_tank",
+            "name": "Propane Tank"
+          },
+          {
+            "asset_id": "metal_jerrycan_green",
+            "name": "Metal Jerrycan Green"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "small_lpg_tank",
+            "name": "Small Lpg Tank"
+          },
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          }
+        ]
       },
       {
-        "query": "railway train station",
-        "asset_id": "stationery_supplies",
-        "status": "downloaded",
-        "bytes": 7254223
+        "query": "railway station train station building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "stationery_supplies",
+            "name": "Stationery Supplies"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "vintage_stapler",
+            "name": "Vintage Stapler"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          }
+        ]
       },
       {
-        "query": "warehouse logistics distribution center",
-        "asset_id": "hand_truck",
-        "status": "downloaded",
-        "bytes": 10898743
+        "query": "warehouse logistics distribution center building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "industrial_wall_lamp",
+            "name": "Industrial Wall Lamp"
+          },
+          {
+            "asset_id": "caged_hanging_light",
+            "name": "Caged Hanging Light"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "plastic_crate_02",
+            "name": "Plastic Crate 02"
+          },
+          {
+            "asset_id": "cement_bag",
+            "name": "Cement Bag"
+          },
+          {
+            "asset_id": "hanging_industrial_lamp",
+            "name": "Hanging Industrial Lamp"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          }
+        ]
       },
       {
-        "query": "farm barn agricultural machinery",
-        "asset_id": "drill_press_01",
-        "status": "downloaded",
-        "bytes": 9614020
+        "query": "farm barn agricultural building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "planter_box_03",
+            "name": "Planter Box 03"
+          },
+          {
+            "asset_id": "wine_barrel_01",
+            "name": "Wine Barrel 01"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "trowel_01",
+            "name": "Trowel 01"
+          },
+          {
+            "asset_id": "garden_hose_wall_mounted_01",
+            "name": "Garden Hose Wall Mounted 01"
+          },
+          {
+            "asset_id": "garden_gnome",
+            "name": "Garden Gnome"
+          }
+        ]
       },
       {
         "query": "wind turbine",
-        "asset_id": "dandelion_01",
-        "status": "downloaded",
-        "bytes": 6335863
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "dandelion_01",
+            "name": "Dandelion 01"
+          },
+          {
+            "asset_id": "island_tree_01",
+            "name": "Island Tree 01"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "island_tree_03",
+            "name": "Island Tree 03"
+          },
+          {
+            "asset_id": "quiver_tree_01",
+            "name": "Quiver Tree 01"
+          },
+          {
+            "asset_id": "pine_tree_01",
+            "name": "Pine Tree 01"
+          },
+          {
+            "asset_id": "boulder_01",
+            "name": "Boulder 01"
+          }
+        ]
       },
       {
-        "query": "solar panel photovoltaic array",
-        "asset_id": "utility_box_02",
-        "status": "downloaded",
-        "bytes": 7097039
+        "query": "solar array photovoltaic panels",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "chinese_screen_panels",
+            "name": "Chinese Screen Panels"
+          },
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "quiver_tree_01",
+            "name": "Quiver Tree 01"
+          },
+          {
+            "asset_id": "modular_electricity_poles",
+            "name": "Modular Electricity Poles"
+          },
+          {
+            "asset_id": "moon_rock_07",
+            "name": "Moon Rock 07"
+          },
+          {
+            "asset_id": "moon_rock_04",
+            "name": "Moon Rock 04"
+          }
+        ]
       },
       {
-        "query": "water treatment plant",
-        "asset_id": "potted_plant_02",
-        "status": "downloaded",
-        "bytes": 4876997
+        "query": "water treatment wastewater sewage plant",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "potted_plant_02",
+            "name": "Potted Plant 02"
+          },
+          {
+            "asset_id": "potted_plant_01",
+            "name": "Potted Plant 01"
+          },
+          {
+            "asset_id": "potted_plant_04",
+            "name": "Potted Plant 04"
+          },
+          {
+            "asset_id": "garden_hose_wall_mounted_01",
+            "name": "Garden Hose Wall Mounted 01"
+          },
+          {
+            "asset_id": "garden_sprinkler_01",
+            "name": "Garden Sprinkler 01"
+          },
+          {
+            "asset_id": "weed_plant_02",
+            "name": "Weed Plant 02"
+          },
+          {
+            "asset_id": "modular_pipes_plastic_01",
+            "name": "Modular Pipes Plastic 01"
+          },
+          {
+            "asset_id": "watering_can_metal_01",
+            "name": "Watering Can Metal 01"
+          }
+        ]
       },
       {
-        "query": "lighthouse coastal tower",
-        "asset_id": "coastal_cliff_01",
-        "status": "downloaded",
-        "bytes": 20884923
+        "query": "lighthouse coastal navigation tower",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "seadogs_compass",
+            "name": "Seadogs Compass"
+          },
+          {
+            "asset_id": "coastal_cliff_01",
+            "name": "Coastal Cliff 01"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "coastal_cliff_04",
+            "name": "Coastal Cliff 04"
+          },
+          {
+            "asset_id": "coastal_cliff_02",
+            "name": "Coastal Cliff 02"
+          },
+          {
+            "asset_id": "coast_rocks_03",
+            "name": "Coast Rocks 03"
+          },
+          {
+            "asset_id": "caged_hanging_light",
+            "name": "Caged Hanging Light"
+          },
+          {
+            "asset_id": "coast_rocks_05",
+            "name": "Coast Rocks 05"
+          }
+        ]
       },
       {
         "query": "apartment residential building",
-        "asset_id": "modular_fire_escape",
-        "status": "downloaded",
-        "bytes": 16777301
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "rollershutter_door",
+            "name": "Rollershutter Door"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          }
+        ]
       },
       {
-        "query": "market shopping center",
-        "asset_id": "gaming_console",
-        "status": "downloaded",
-        "bytes": 7039773
+        "query": "market shopping center supermarket building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "gaming_console",
+            "name": "Gaming Console"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "rollershutter_door",
+            "name": "Rollershutter Door"
+          },
+          {
+            "asset_id": "steel_frame_shelves_01",
+            "name": "Steel Frame Shelves 01"
+          },
+          {
+            "asset_id": "street_lamp_01",
+            "name": "Street Lamp 01"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          }
+        ]
       },
       {
         "query": "stadium sports arena",
-        "asset_id": "american_football",
-        "status": "downloaded",
-        "bytes": 9837667
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "american_football",
+            "name": "American Football"
+          },
+          {
+            "asset_id": "dirty_football",
+            "name": "Dirty Football"
+          },
+          {
+            "asset_id": "football",
+            "name": "Football"
+          },
+          {
+            "asset_id": "baseball_01",
+            "name": "Baseball 01"
+          },
+          {
+            "asset_id": "baseball_bat",
+            "name": "Baseball Bat"
+          },
+          {
+            "asset_id": "dartboard",
+            "name": "Dartboard"
+          },
+          {
+            "asset_id": "rock_09",
+            "name": "Rock 09"
+          },
+          {
+            "asset_id": "boulder_01",
+            "name": "Boulder 01"
+          }
+        ]
       }
     ],
-    "failures": [
-      {
-        "query": "industrial factory manufacturing plant",
-        "error": "Asset exceeds total size limit: modular_factory_facade"
-      }
-    ]
+    "failures": []
+  },
+  "conversion_failures": [],
+  "conversion_summary": {
+    "converted_and_rendered": 0,
+    "failures": 0
   }
 }
