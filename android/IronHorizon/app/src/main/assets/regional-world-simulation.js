@@ -212,6 +212,7 @@
    steel:[25,8],fuel:[45,12],timber:[40,12],crops:[65,20],
    electronics:[15,4],machinery:[10,3],copper:[35,12],oil:[30,10],limestone:[35,12],cement:[20,7],gold:[8,2],goods:[20,7]
   };
+  let dispatched=false;
   for(let i=1;i<game.cities.length;i++){
    const a=game.cities[i];
    if(a.owned)continue;
@@ -251,8 +252,10 @@
     game.regional.shipments.push({id:"AI-S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:i,to:j,good:deal.good,amount:deal.amount,value:deal.value,remaining:eta,status:"in_transit",payer:"ai"});
     route.dispatched=num(route.dispatched)+1;
     log("Biashara ya AI: "+a.name+" imetuma "+deal.amount+" "+deal.good+" kwenda "+b.name+".");
+    dispatched=true;
    }
   }
+  if(dispatched)save(true);
  }
  function regionalTick(){
   if(!ensure())return;
@@ -277,6 +280,7 @@
   if(game.regional.tick%24===0)simulateAITrade();
   if(game.regional.tick%96===0){
    aiExpansion();
+   save(true);
    const candidates=game.cities.filter(c=>!c.owned);
    if(candidates.length&&game.day%4===0){
     const c=candidates[game.day% candidates.length],r=c.region;
