@@ -19,6 +19,7 @@ func _ready() -> void:
 	_build_world_map()
 	_setup_hud()
 	_setup_build_controls()
+	_show_campaign_status()
 	print("Native Iron Horizon initialized: %d cities, %d regional routes." % [regional_state.cities.size(), regional_state.routes.size()])
 
 func _process(delta: float) -> void:
@@ -157,7 +158,7 @@ func _setup_build_controls() -> void:
 	var actions := GridContainer.new()
 	actions.columns = 3
 	column.add_child(actions)
-	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Mayor Tigress","kind":"mission"},{"label":"Connect Greenvale","kind":"connect"},{"label":"Buy Greenvale food","kind":"trade"}]:
+	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Mayor Tigress","kind":"mission"},{"label":"Connect Greenvale","kind":"connect"},{"label":"Buy Greenvale food","kind":"trade"},{"label":"Capture Greenvale","kind":"capture"}]:
 		var button := Button.new()
 		button.text = action.label
 		button.custom_minimum_size = Vector2(82.0, 34.0)
@@ -192,7 +193,9 @@ func _on_build_pressed(kind: String) -> void:
 	model.scale = Vector3.ONE * 0.48
 	city_nodes[0].add_child(model)
 	status_label.text = "%s built in New Horizon · treasury $%d" % [kind.capitalize(), int(regional_state.cash)]
+	REGIONAL_WORLD.save_world(regional_state)
 	_update_hud()
+	_show_campaign_status()
 
 func _on_strategy_pressed(kind: String) -> void:
 	var result: Dictionary = {}
@@ -215,6 +218,7 @@ func _on_strategy_pressed(kind: String) -> void:
 	status_label.text = "%s completed · central treasury $%d" % [str(result.get("title",kind.capitalize())), int(regional_state.cash)]
 	REGIONAL_WORLD.save_world(regional_state)
 	_update_hud()
+	_show_campaign_status()
 
 func _show_campaign_status() -> void:
 	var status: Dictionary = REGIONAL_WORLD.mission_progress(regional_state)
