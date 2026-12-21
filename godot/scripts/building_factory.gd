@@ -423,6 +423,82 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		for bay in range(2):
 			_add_box(root, "VehicleBay_%d" % bay, Vector3(0.48 + bay * 0.52, 0.28, 0.54), Vector3(0.36, 0.48, 0.04), GLASS)
 		_add_box(root, "ServiceSign", Vector3(-0.35, 1.0, 0.52), Vector3(0.42, 0.12, 0.04), RED if kind == "fire" else GLASS)
+	elif kind == "station":
+		_add_box(root, "RailConcourse", Vector3(0, 0.38, 0), Vector3(2.0, 0.76, 0.8), WHITE)
+		_add_box(root, "PlatformCanopy", Vector3(0, 0.92, 0), Vector3(2.4, 0.12, 1.1), ROOF)
+		_add_box(root, "PlatformEdge", Vector3(0, 0.12, 0.9), Vector3(2.8, 0.12, 0.16), YELLOW)
+		_add_box(root, "StationClock", Vector3(0, 1.05, 0.42), Vector3(0.28, 0.28, 0.08), GLASS)
+	elif kind == "bus":
+		_add_box(root, "BusDepotHall", Vector3(-0.45, 0.38, 0), Vector3(1.25, 0.76, 1.0), ROOF)
+		_add_box(root, "BusBayA", Vector3(0.65, 0.28, -0.45), Vector3(0.85, 0.56, 0.5), YELLOW)
+		_add_box(root, "BusBayB", Vector3(0.65, 0.28, 0.45), Vector3(0.85, 0.56, 0.5), YELLOW)
+		_add_box(root, "DispatchTower", Vector3(-1.1, 0.75, -0.35), Vector3(0.32, 1.5, 0.32), GLASS)
+	elif kind == "coalplant":
+		_add_box(root, "BoilerHouse", Vector3(-0.55, 0.45, 0), Vector3(1.1, 0.9, 1.15), CONCRETE)
+		_add_cylinder(root, "SmokestackA", Vector3(0.45, 1.15, -0.45), 0.18, 2.3, ROOF)
+		_add_cylinder(root, "SmokestackB", Vector3(0.95, 0.95, -0.45), 0.14, 1.9, METAL)
+		_add_box(root, "CoalConveyor", Vector3(0.2, 0.35, 0.78), Vector3(1.7, 0.14, 0.22), YELLOW)
+	elif kind == "defence":
+		_add_cylinder(root, "ShieldControlBunker", Vector3(0, 0.35, 0), 0.72, 0.7, ROOF)
+		_add_cylinder(root, "ShieldEmitter", Vector3(0, 1.0, 0), 0.22, 1.3, GLASS)
+		_add_box(root, "RadarArmEast", Vector3(0.72, 1.25, 0), Vector3(0.9, 0.1, 0.12), YELLOW)
+		_add_box(root, "RadarArmNorth", Vector3(0, 1.25, -0.72), Vector3(0.12, 0.1, 0.9), YELLOW)
+	elif kind == "command":
+		_add_box(root, "CommandOperations", Vector3(0, 0.48, 0), Vector3(1.35, 0.96, 1.15), ROOF)
+		_add_box(root, "SignalTower", Vector3(-0.8, 1.15, -0.35), Vector3(0.12, 2.3, 0.12), METAL)
+		_add_cylinder(root, "SatelliteDish", Vector3(-0.8, 2.25, -0.35), 0.42, 0.1, GLASS)
+		_add_box(root, "AntennaArray", Vector3(0.75, 1.2, -0.3), Vector3(0.55, 0.12, 0.55), YELLOW)
+	elif kind == "lab":
+		_add_box(root, "ResearchCore", Vector3(0, 0.48, 0), Vector3(1.25, 0.96, 1.0), WHITE)
+		_add_box(root, "CleanLabWing", Vector3(-0.9, 0.32, -0.2), Vector3(0.55, 0.64, 0.8), GLASS)
+		_add_cylinder(root, "ExperimentVessel", Vector3(0.82, 0.65, -0.45), 0.26, 1.3, YELLOW)
+		_add_box(root, "SolarInstrumentDeck", Vector3(0.75, 0.95, 0.45), Vector3(0.8, 0.08, 0.55), METAL)
+	elif kind == "desertBazaar":
+		_add_box(root, "BazaarMarketCourt", Vector3(0, 0.3, 0), Vector3(1.8, 0.6, 1.25), Color("#c6a36b"))
+		_add_box(root, "BazaarCanopyA", Vector3(-0.55, 0.85, 0), Vector3(0.72, 0.12, 1.5), RED)
+		_add_box(root, "BazaarCanopyB", Vector3(0.55, 0.85, 0), Vector3(0.72, 0.12, 1.5), YELLOW)
+		_add_cylinder(root, "BazaarMinaret", Vector3(1.05, 0.95, -0.5), 0.14, 1.9, WHITE)
+	elif kind == "oasisFarm":
+		_add_box(root, "OasisIrrigationPlot", Vector3(0, 0.06, 0), Vector3(2.1, 0.12, 1.6), GREEN)
+		_add_box(root, "Farmhouse", Vector3(-0.85, 0.32, -0.55), Vector3(0.65, 0.64, 0.6), WHITE)
+		_add_cylinder(root, "WaterSilo", Vector3(0.85, 0.52, -0.5), 0.28, 1.04, GLASS)
+		_add_box(root, "IrrigationChannel", Vector3(0, 0.14, 0.68), Vector3(2.0, 0.08, 0.12), YELLOW)
+	elif kind == "duneSolar":
+		_add_box(root, "SolarFieldBase", Vector3(0, 0.05, 0), Vector3(2.2, 0.1, 1.7), Color("#b89a66"))
+		for panel in range(4):
+			_add_box(root, "SolarPanel_%d" % panel, Vector3(-0.72 + float(panel % 2) * 1.42, 0.48, -0.38 + float(panel / 2) * 0.72), Vector3(0.62, 0.08, 0.52), Color("#24578d"), Vector3(deg_to_rad(-18), 0, 0))
+		_add_cylinder(root, "InverterTower", Vector3(0, 0.48, 0.72), 0.18, 0.9, YELLOW)
+	elif kind == "sandworks":
+		_add_box(root, "SandstoneCuttingHall", Vector3(-0.55, 0.38, 0), Vector3(1.1, 0.76, 1.0), Color("#c7a477"))
+		_add_cylinder(root, "AggregateSilo", Vector3(0.72, 0.68, -0.4), 0.34, 1.36, WHITE)
+		_add_box(root, "StoneSawFrame", Vector3(0.7, 0.75, 0.48), Vector3(0.8, 0.12, 0.12), METAL)
+		_add_box(root, "LoadingRamp", Vector3(-0.1, 0.18, 0.82), Vector3(1.5, 0.18, 0.35), YELLOW)
+	elif kind == "riverHydro":
+		_add_box(root, "HydroDamWall", Vector3(0, 0.5, -0.2), Vector3(2.2, 1.0, 0.35), CONCRETE)
+		_add_box(root, "WaterSpillway", Vector3(0, 0.16, 0.45), Vector3(1.8, 0.18, 0.85), GLASS)
+		_add_cylinder(root, "TurbineHousing", Vector3(-0.72, 0.52, 0.72), 0.3, 1.0, METAL)
+		_add_box(root, "GeneratorRoom", Vector3(0.78, 0.35, 0.65), Vector3(0.65, 0.7, 0.65), YELLOW)
+	elif kind == "mountainFort":
+		_add_box(root, "FortKeep", Vector3(0, 0.62, 0), Vector3(1.2, 1.24, 1.1), ROOF)
+		_add_box(root, "BattlementNorth", Vector3(0, 1.35, -0.62), Vector3(1.5, 0.28, 0.18), STONE)
+		_add_box(root, "BattlementWest", Vector3(-0.68, 1.35, 0), Vector3(0.18, 0.28, 1.3), STONE)
+		_add_cylinder(root, "FortWatchTurret", Vector3(0.82, 0.72, -0.42), 0.25, 1.44, YELLOW)
+	elif kind == "coastResearch":
+		_add_box(root, "MarineResearchWing", Vector3(-0.45, 0.42, 0), Vector3(1.25, 0.84, 1.0), GLASS)
+		_add_box(root, "WaveTank", Vector3(0.85, 0.32, 0.45), Vector3(0.8, 0.64, 0.8), Color("#368eb0"))
+		_add_cylinder(root, "SensorMast", Vector3(0.72, 1.05, -0.45), 0.1, 2.1, YELLOW)
+		_add_box(root, "DockingPlatform", Vector3(0, 0.12, 0.9), Vector3(1.8, 0.24, 0.45), CONCRETE)
+	elif kind == "snowLab":
+		_add_box(root, "ArcticLabPod", Vector3(0, 0.42, 0), Vector3(1.45, 0.84, 1.15), WHITE)
+		_add_box(root, "InsulatedRoof", Vector3(0, 0.92, 0), Vector3(1.7, 0.16, 1.35), GLASS)
+		_add_cylinder(root, "WeatherMast", Vector3(-0.85, 1.0, -0.4), 0.1, 2.0, METAL)
+		_add_box(root, "SnowRadar", Vector3(0.8, 1.12, -0.35), Vector3(0.6, 0.12, 0.6), YELLOW)
+	elif kind == "capitalForum":
+		_add_box(root, "ForumTerrace", Vector3(0, 0.12, 0), Vector3(2.3, 0.24, 1.8), CONCRETE)
+		_add_box(root, "ForumHall", Vector3(0, 0.68, -0.1), Vector3(1.5, 1.12, 1.25), WHITE)
+		_add_cylinder(root, "ForumDome", Vector3(0, 1.42, -0.1), 0.52, 0.52, YELLOW)
+		for column in range(4):
+			_add_box(root, "ForumColumn_%d" % column, Vector3(-0.62 + float(column) * 0.42, 0.78, 0.62), Vector3(0.1, 0.95, 0.1), STONE)
 	else:
 		_add_box(root, "MainBlock", Vector3(0, 0.48, 0), Vector3(1.15, 0.96, 1.0), STONE)
 		_add_box(root, "EntrancePortico", Vector3(0, 0.28, 0.62), Vector3(0.72, 0.56, 0.2), CONCRETE)
