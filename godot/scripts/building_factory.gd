@@ -20,7 +20,116 @@ static func build(kind: String, level: int = 1) -> Node3D:
 	root.set_meta("model_recipe", "iron_horizon_" + kind)
 	var scale_factor := 1.0 + clampi(level - 1, 0, 4) * 0.08
 
-	if kind in ["home", "house", "shelter"]:
+	if kind == "hotel":
+		_add_box(root, "HotelPodium", Vector3(0, 0.3, 0), Vector3(1.9, 0.6, 1.55), CONCRETE)
+		_add_box(root, "GuestTower", Vector3(0, 1.55, -0.12), Vector3(1.15, 2.5, 1.0), Color("#d5c7ad"))
+		_add_box(root, "BalconyStack", Vector3(0, 1.5, 0.4), Vector3(1.22, 1.8, 0.08), GLASS)
+		_add_box(root, "LobbyGlass", Vector3(0, 0.55, 0.79), Vector3(1.35, 0.45, 0.04), GLASS)
+		_add_box(root, "RestaurantWing", Vector3(-1.15, 0.38, -0.2), Vector3(0.55, 0.76, 0.85), WHITE)
+		_add_box(root, "Pool", Vector3(1.0, 0.08, 0.85), Vector3(0.8, 0.08, 0.55), Color("#368eb0"))
+	elif kind == "refinery":
+		_add_box(root, "ProcessHall", Vector3(-0.6, 0.42, 0), Vector3(1.1, 0.84, 1.0), CONCRETE)
+		_add_cylinder(root, "CrudeTank", Vector3(0.65, 0.58, -0.45), 0.42, 1.16, METAL)
+		_add_cylinder(root, "DistillationColumn", Vector3(0.55, 1.35, 0.45), 0.18, 2.5, YELLOW)
+		_add_box(root, "PipeRack", Vector3(-0.1, 0.92, 0.48), Vector3(1.4, 0.1, 0.12), RED)
+		_add_box(root, "ControlRoom", Vector3(-1.15, 0.38, -0.55), Vector3(0.42, 0.76, 0.45), GLASS)
+	elif kind == "cement":
+		_add_box(root, "KilnHouse", Vector3(-0.6, 0.4, 0), Vector3(1.0, 0.8, 1.1), CONCRETE)
+		_add_cylinder(root, "RotaryKiln", Vector3(0.35, 0.65, 0.2), 0.32, 1.8, METAL)
+		_add_cylinder(root, "SiloOne", Vector3(0.8, 0.85, -0.65), 0.26, 1.7, WHITE)
+		_add_cylinder(root, "SiloTwo", Vector3(1.3, 0.85, -0.65), 0.26, 1.7, WHITE)
+		_add_cylinder(root, "DustStack", Vector3(-0.95, 1.35, -0.35), 0.12, 1.2, ROOF)
+	elif kind == "electronics":
+		_add_box(root, "Cleanroom", Vector3(0, 0.42, 0), Vector3(1.8, 0.84, 1.35), Color("#c8d8d9"))
+		_add_box(root, "GlassFacade", Vector3(0, 0.48, 0.69), Vector3(1.35, 0.55, 0.04), GLASS)
+		_add_box(root, "ServerWing", Vector3(-1.15, 0.3, -0.3), Vector3(0.48, 0.6, 0.72), ROOF)
+		for unit in range(3):
+			_add_box(root, "HVAC_%d" % unit, Vector3(-0.55 + unit * 0.55, 0.96, -0.35), Vector3(0.3, 0.22, 0.3), METAL)
+	elif kind == "machines":
+		_add_box(root, "AssemblyHall", Vector3(-0.4, 0.48, 0), Vector3(1.6, 0.96, 1.25), Color("#87979a"))
+		_add_box(root, "PartsStore", Vector3(0.85, 0.34, -0.55), Vector3(0.7, 0.68, 0.55), RED)
+		_add_box(root, "GantryRail", Vector3(-0.35, 1.08, 0.0), Vector3(1.9, 0.12, 0.12), YELLOW)
+		_add_box(root, "GantryLegA", Vector3(-1.1, 0.75, 0), Vector3(0.12, 0.75, 0.12), YELLOW)
+		_add_box(root, "GantryLegB", Vector3(0.4, 0.75, 0), Vector3(0.12, 0.75, 0.12), YELLOW)
+	elif kind == "vehicleFactory":
+		_add_box(root, "VehicleAssembly", Vector3(-0.55, 0.42, 0), Vector3(1.25, 0.84, 1.2), ROOF)
+		_add_box(root, "PaintShop", Vector3(0.75, 0.32, -0.35), Vector3(0.7, 0.64, 0.72), Color("#d2d7d1"))
+		_add_box(root, "TestTrack", Vector3(0.2, 0.04, 1.0), Vector3(2.8, 0.06, 0.42), Color("#343d42"))
+		_add_box(root, "Showroom", Vector3(0.95, 0.35, -0.95), Vector3(0.48, 0.7, 0.45), GLASS)
+	elif kind == "goods":
+		_add_box(root, "ConsumerGoodsHall", Vector3(0, 0.4, 0), Vector3(1.4, 0.8, 1.1), Color("#b9aa91"))
+		_add_box(root, "PackagingWing", Vector3(0.95, 0.28, -0.25), Vector3(0.55, 0.56, 0.7), YELLOW)
+		_add_box(root, "DispatchDock", Vector3(-0.35, 0.2, 0.68), Vector3(0.85, 0.4, 0.28), ROOF)
+	elif kind == "market":
+		_add_box(root, "MarketHall", Vector3(0, 0.38, 0), Vector3(1.7, 0.76, 1.25), Color("#e0d6bd"))
+		_add_box(root, "AwningFront", Vector3(0, 0.78, 0.7), Vector3(1.9, 0.16, 0.25), RED)
+		_add_box(root, "ProduceWing", Vector3(-1.05, 0.26, -0.2), Vector3(0.48, 0.52, 0.75), GREEN)
+		_add_box(root, "SignBoard", Vector3(0, 0.96, 0.67), Vector3(0.7, 0.2, 0.05), YELLOW)
+	elif kind == "university":
+		_add_box(root, "LectureHall", Vector3(0, 0.55, 0), Vector3(1.7, 1.1, 1.25), Color("#c9b99b"))
+		_add_box(root, "LibraryTower", Vector3(-1.05, 0.85, -0.2), Vector3(0.55, 1.7, 0.72), ROOF)
+		_add_box(root, "ScienceWing", Vector3(1.05, 0.38, -0.25), Vector3(0.6, 0.76, 0.85), GLASS)
+		_add_box(root, "CampusCanopy", Vector3(0, 1.18, 0.65), Vector3(1.1, 0.12, 0.25), WHITE)
+	elif kind in ["college", "secondary", "primary", "kindergarten", "library"]:
+		_add_box(root, "TeachingBlock", Vector3(-0.35, 0.42, 0), Vector3(1.25, 0.84, 1.0), Color("#c9b99b"))
+		_add_box(root, "ClassroomWing", Vector3(0.75, 0.32, -0.15), Vector3(0.65, 0.64, 0.8), WHITE)
+		_add_box(root, "EntranceHall", Vector3(0, 0.3, 0.62), Vector3(0.62, 0.6, 0.22), ROOF)
+		_add_box(root, "ClockTower", Vector3(-0.75, 1.0, -0.25), Vector3(0.24, 1.0, 0.24), YELLOW)
+	elif kind == "bank":
+		_add_box(root, "BankBase", Vector3(0, 0.35, 0), Vector3(1.8, 0.7, 1.35), WHITE)
+		for col in range(4):
+			_add_box(root, "BankColumn_%d" % col, Vector3(-0.65 + col * 0.43, 0.85, 0.72), Vector3(0.12, 1.0, 0.12), STONE)
+		_add_box(root, "VaultWing", Vector3(0.95, 0.42, -0.2), Vector3(0.55, 0.84, 0.85), ROOF)
+		_add_box(root, "BankRoof", Vector3(0, 1.42, 0), Vector3(2.0, 0.16, 1.5), YELLOW)
+	elif kind in ["parliament", "court"]:
+		_add_box(root, "CivicLeftWing", Vector3(-0.85, 0.42, 0), Vector3(0.72, 0.84, 1.2), WHITE)
+		_add_box(root, "CivicChamber", Vector3(0, 0.62, -0.1), Vector3(1.0, 1.24, 1.0), Color("#d8d5c9"))
+		_add_box(root, "CivicRightWing", Vector3(0.85, 0.42, 0), Vector3(0.72, 0.84, 1.2), WHITE)
+		_add_cylinder(root, "Dome", Vector3(0, 1.35, -0.1), 0.42, 0.55, YELLOW)
+		_add_box(root, "FrontSteps", Vector3(0, 0.12, 0.82), Vector3(1.25, 0.24, 0.38), CONCRETE)
+	elif kind in ["museum", "cinema"]:
+		_add_box(root, "PublicHall", Vector3(0, 0.42, 0), Vector3(1.6, 0.84, 1.2), Color("#c8c5b8"))
+		_add_box(root, "FeatureFacade", Vector3(0, 0.58, 0.63), Vector3(1.1, 0.55, 0.05), GLASS)
+		_add_box(root, "AuditoriumWing", Vector3(0.95, 0.34, -0.15), Vector3(0.65, 0.68, 0.9), ROOF if kind == "cinema" else YELLOW)
+		_add_box(root, "EntryMarquee", Vector3(0, 1.02, 0.68), Vector3(0.9, 0.12, 0.08), RED)
+	elif kind == "resort":
+		_add_box(root, "Reception", Vector3(0, 0.35, -0.45), Vector3(1.2, 0.7, 0.8), WHITE)
+		for villa in range(3):
+			_add_box(root, "BeachVilla_%d" % villa, Vector3(-1.0 + villa * 1.0, 0.28, 0.55), Vector3(0.72, 0.56, 0.62), Color("#d7c7a5"))
+		_add_box(root, "SwimmingPool", Vector3(0.9, 0.08, -0.75), Vector3(1.0, 0.08, 0.55), Color("#348fb0"))
+		_add_box(root, "BeachDeck", Vector3(-0.95, 0.08, -0.72), Vector3(0.85, 0.08, 0.5), YELLOW)
+	elif kind == "fire":
+		_add_box(root, "FireOperations", Vector3(-0.45, 0.42, 0), Vector3(1.15, 0.84, 1.0), RED)
+		_add_box(root, "FireGarage", Vector3(0.75, 0.38, 0), Vector3(0.82, 0.76, 1.05), WHITE)
+		_add_box(root, "GarageDoor", Vector3(0.75, 0.32, 0.55), Vector3(0.58, 0.58, 0.04), ROOF)
+		_add_box(root, "TrainingTower", Vector3(-1.0, 0.9, -0.35), Vector3(0.28, 1.8, 0.28), YELLOW)
+	elif kind == "clinic":
+		_add_box(root, "ClinicBlock", Vector3(0, 0.36, 0), Vector3(1.35, 0.72, 1.0), WHITE)
+		_add_box(root, "ReceptionWing", Vector3(-0.82, 0.25, 0.0), Vector3(0.38, 0.5, 0.72), GLASS)
+		_add_box(root, "MedicalSign", Vector3(0, 0.82, 0.54), Vector3(0.38, 0.12, 0.05), RED)
+	elif kind == "navalBase":
+		_add_box(root, "CommandBuilding", Vector3(-0.65, 0.48, -0.2), Vector3(1.1, 0.96, 0.9), ROOF)
+		_add_box(root, "RadarMast", Vector3(0.35, 1.0, -0.2), Vector3(0.12, 2.0, 0.12), METAL)
+		_add_cylinder(root, "RadarDish", Vector3(0.35, 2.05, -0.2), 0.38, 0.08, YELLOW)
+		_add_box(root, "Pier", Vector3(0.55, 0.12, 0.9), Vector3(2.0, 0.24, 0.65), CONCRETE)
+	elif kind == "shipyard":
+		_add_box(root, "DryDock", Vector3(0, 0.12, 0.5), Vector3(2.4, 0.24, 1.3), Color("#496b7a"))
+		_add_box(root, "FabricationHall", Vector3(-0.65, 0.5, -0.55), Vector3(1.0, 1.0, 0.9), ROOF)
+		_add_box(root, "ShipCraneMast", Vector3(0.9, 1.0, -0.4), Vector3(0.14, 2.0, 0.14), YELLOW)
+		_add_box(root, "ShipCraneArm", Vector3(0.3, 1.92, -0.4), Vector3(1.3, 0.14, 0.14), YELLOW)
+	elif kind == "power":
+		_add_box(root, "TurbineHall", Vector3(-0.55, 0.48, 0), Vector3(1.1, 0.96, 1.2), CONCRETE)
+		for tower in range(2):
+			_add_cylinder(root, "CoolingTower_%d" % tower, Vector3(0.65 + tower * 0.65, 0.72, -0.2), 0.38, 1.44, Color("#d1d4ce"))
+		_add_cylinder(root, "ExhaustStack", Vector3(-0.9, 1.28, -0.5), 0.14, 1.1, ROOF)
+	elif kind == "airport":
+		_add_box(root, "PassengerTerminal", Vector3(0, 0.42, 0), Vector3(2.1, 0.84, 0.82), WHITE)
+		_add_box(root, "GlassConcourse", Vector3(0, 0.48, 0.43), Vector3(1.72, 0.56, 0.08), GLASS)
+		_add_box(root, "ControlTowerShaft", Vector3(1.18, 1.12, -0.22), Vector3(0.26, 1.45, 0.26), CONCRETE)
+		_add_box(root, "ControlCab", Vector3(1.18, 1.92, -0.22), Vector3(0.52, 0.34, 0.52), GLASS)
+		_add_box(root, "Hangar", Vector3(-1.25, 0.38, -0.85), Vector3(0.95, 0.76, 1.0), ROOF)
+		_add_box(root, "Runway", Vector3(0, 0.025, 1.55), Vector3(3.5, 0.05, 0.45), Color("#343d42"))
+	elif kind in ["home", "house", "shelter"]:
 		_add_box(root, "HouseBody", Vector3(0, 0.65, 0), Vector3(1.35, 1.3, 1.15), Color("#d6c5a4"))
 		_add_box(root, "FrontGableRoof", Vector3(0, 1.48, 0), Vector3(1.58, 0.16, 1.38), ROOF, Vector3(0, 0, deg_to_rad(0)))
 		_add_box(root, "Porch", Vector3(0, 0.25, 0.82), Vector3(0.72, 0.12, 0.48), CONCRETE)
@@ -28,7 +137,7 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_box(root, "WindowLeft", Vector3(-0.42, 0.85, 0.585), Vector3(0.28, 0.32, 0.035), GLASS)
 		_add_box(root, "WindowRight", Vector3(0.42, 0.85, 0.585), Vector3(0.28, 0.32, 0.035), GLASS)
 		_add_box(root, "Chimney", Vector3(0.43, 1.78, -0.25), Vector3(0.2, 0.55, 0.2), RED)
-	elif kind in ["tower", "apartment", "business", "hotel"]:
+	elif kind in ["tower", "apartment", "business"]:
 		_add_box(root, "RetailPodium", Vector3(0, 0.28, 0), Vector3(1.9, 0.56, 1.65), CONCRETE)
 		_add_box(root, "TowerCore", Vector3(0, 1.65, 0), Vector3(1.12, 2.65 * scale_factor, 1.05), Color("#718b99"))
 		for floor in range(1, 8):
@@ -44,7 +153,7 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_box(root, "MedicalCrossVertical", Vector3(0, 1.62, 0.57), Vector3(0.16, 0.48, 0.06), RED)
 		_add_box(root, "MedicalCrossHorizontal", Vector3(0, 1.62, 0.57), Vector3(0.48, 0.16, 0.06), RED)
 		_add_box(root, "AmbulanceGarage", Vector3(1.08, 0.22, 0.52), Vector3(0.56, 0.44, 0.55), ROOF)
-	elif kind in ["steelmill", "factory", "vehicleFactory", "electronics", "machines", "cement", "goods"]:
+	elif kind == "steelmill":
 		_add_box(root, "ProductionHallA", Vector3(-0.62, 0.48, 0), Vector3(1.05, 0.96, 1.35), Color("#87979a"))
 		_add_box(root, "ProductionHallB", Vector3(0.58, 0.36, -0.08), Vector3(1.12, 0.72, 1.1), Color("#9babad"))
 		_add_box(root, "LoadingBay", Vector3(0.55, 0.24, 0.72), Vector3(0.72, 0.48, 0.35), ROOF)
@@ -52,7 +161,7 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_cylinder(root, "VentStack", Vector3(-0.35, 1.12, -0.48), 0.1, 0.48, METAL)
 		_add_box(root, "PipeBridge", Vector3(0.15, 0.92, -0.62), Vector3(1.25, 0.1, 0.12), YELLOW)
 		_add_box(root, "OfficeBlock", Vector3(0.95, 0.48, -0.72), Vector3(0.42, 0.96, 0.42), GLASS)
-	elif kind in ["warehouse", "market"]:
+	elif kind == "warehouse":
 		for bay in range(3):
 			var x := -0.72 + float(bay) * 0.72
 			_add_box(root, "StorageBay_%d" % bay, Vector3(x, 0.48, 0), Vector3(0.66, 0.96, 1.22), Color("#a3a69b"))
@@ -98,7 +207,7 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_box(root, "HeadframeRight", Vector3(0.95, 0.85, -0.3), Vector3(0.12, 1.7, 0.12), METAL)
 		_add_box(root, "HeadframeTop", Vector3(0.7, 1.7, -0.3), Vector3(0.72, 0.12, 0.12), YELLOW)
 		_add_box(root, "Conveyor", Vector3(0.3, 0.42, 0.62), Vector3(1.5, 0.12, 0.22), ROOF)
-	elif kind in ["police", "policeHQ", "fire", "rescue"]:
+	elif kind in ["police", "policeHQ", "rescue"]:
 		_add_box(root, "OperationsWing", Vector3(-0.35, 0.42, 0), Vector3(1.25, 0.84, 1.0), Color("#9eafb3"))
 		_add_box(root, "GarageWing", Vector3(0.75, 0.34, 0), Vector3(0.8, 0.68, 1.05), ROOF)
 		for bay in range(2):
