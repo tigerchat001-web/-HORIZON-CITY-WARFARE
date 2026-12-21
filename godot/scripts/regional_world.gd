@@ -33,7 +33,7 @@ const DISTRICTS := [
 const DISTRICT_COORDS := [Vector2i(7,15),Vector2i(12,15),Vector2i(8,17),Vector2i(9,17),Vector2i(11,17)]
 
 static func create_world() -> Dictionary:
-	var world := {"version": 1, "tick": 0, "routes": [], "shipments": [], "history": [], "total_trade": 0, "world_stability": 78, "cash": 6500, "stock": {"food":800,"water":800,"iron":40,"coal":60,"steel":350,"cement":400,"fuel":250,"electronics":30,"machinery":20,"timber":50,"crops":100,"copper":0,"oil":0,"limestone":0,"gold":0,"goods":0}, "cities": []}
+	var world := {"version": 1, "tick": 0, "technology": 0, "routes": [], "shipments": [], "history": [], "total_trade": 0, "world_stability": 78, "cash": 6500, "stock": {"food":800,"water":800,"iron":40,"coal":60,"steel":350,"cement":400,"fuel":250,"electronics":30,"machinery":20,"timber":50,"crops":100,"copper":0,"oil":0,"limestone":0,"gold":0,"goods":0}, "cities": []}
 	for i in range(META.size()):
 		var meta: Dictionary = META[i]
 		var stock := {"food":90+i*7,"water":120+i*5,"iron":30,"coal":24,"steel":12,"fuel":35,"timber":25,"crops":45,"electronics":8,"machinery":5,"copper":15,"oil":20,"limestone":20,"cement":10,"gold":5,"goods":10}
@@ -242,3 +242,162 @@ static func build_player_building(world: Dictionary, kind: String, x: int, z: in
 	world.stock.cement=float(world.stock.cement)-float(cost.cement)
 	player.buildings.append({"type":kind,"x":x,"z":z,"level":1,"active":true})
 	return {"ok":true,"kind":kind,"x":x,"z":z,"cash_remaining":world.cash}
+
+const SQUADS := {
+	"infantry":{"cost":180,"food":8,"power":18},
+	"armour":{"cost":420,"food":12,"power":42},
+	"artillery":{"cost":360,"food":8,"power":34},
+	"airwing":{"cost":650,"food":15,"power":58}
+}
+
+static func recruit_squad(world: Dictionary, kind: String, amount: int = 1) -> Dictionary:
+	if not validate_world(world) or not SQUADS.has(kind) or amount<1 or amount>10:
+		return {"ok":false,"reason":"Invalid squad recruitment request."}
+	var city: Dictionary = world.cities[0]
+	if not city.buildings.any(func(b): return b.type=="base" or b.type=="airBase" or b.type=="navalBase"):
+		return {"ok":false,"reason":"Build an Army Base, Air Base or Naval Base first."}
+	var squad: Dictionary = SQUADS[kind]
+	var cost := int(squad.cost)*amount
+	var food := int(squad.food)*amount
+	if float(world.cash)<cost or float(world.stock.food)<food or float(world.stock.fuel)<amount*2:
+		return {"ok":false,"reason":"Insufficient treasury, food or fuel."}
+	world.cash=float(world.cash)-cost
+	world.stock.food=float(world.stock.food)-food
+	world.stock.fuel=float(world.stock.fuel)-amount*2
+	if not city.has("army"): city.army={}
+	city.army[kind]=int(city.army.get(kind,0))+amount
+	city.region.military=float(city.region.military)+float(squad.power)*amount
+	return {"ok":true,"kind":kind,"amount":amount,"power":squad.power*amount}
+
+static func army_power(city: Dictionary, target_biome: String = "") -> float:
+	var army: Dictionary = city.get("army",{})
+	var power := 0.0
+	for kind in SQUADS:
+		power += float(army.get(kind,0))*float(SQUADS[kind].power)
+	var biome_bonus := 1.0
+	if target_biome=="Mountain" and city.biome=="Mountain": biome_bonus=1.12
+	if target_biome=="Coast" and int(army.get("airwing",0))>0: biome_bonus=1.08
+	var command_count := 0
+	var base_count := 0
+	for b in city.buildings:
+		if b.type=="command": command_count+=1
+		if b.type=="base": base_count+=1
+	return (power+float(city.region.military)*0.18+command_count*12.0+base_count*8.0)*biome_bonus
+
+static func capture_city(world: Dictionary, target_index: int) -> Dictionary:
+	if not validate_world(world) or target_index<=0 or target_index>=11:
+		return {"ok":false,"reason":"Invalid target city."}
+	var player: Dictionary = world.cities[0]
+	var target: Dictionary = world.cities[target_index]
+	if target.owned:
+		return {"ok":false,"reason":"This city is already under player control."}
+	if float(world.cash)<300 or float(world.stock.food)<30 or float(world.stock.fuel)<20:
+		return {"ok":false,"reason":"Capture requires $300, 30 food and 20 fuel."}
+	var force := army_power(player,str(target.biome))
+	var defence := float(target.strength)
+	if force<=defence:
+		return {"ok":false,"reason":"Army power %d is below enemy defence %d." % [roundi(force),roundi(defence)]}
+	world.cash=float(world.cash)-300
+	world.stock.food=float(world.stock.food)-30
+	world.stock.fuel=float(world.stock.fuel)-20
+	var loss := 0.18
+	for kind in player.army.keys():
+		player.army[kind]=maxi(0,roundi(float(player.army[kind])*(1.0-loss)))
+	target.owned=true
+	target.region.relation=100
+	target.region.threat=0
+	target.region.stability=maxf(35.0,float(target.region.stability)-8.0)
+	target.population=maxf(50.0,float(target.population)*0.96)
+	world.history.append({"day":world.tick,"event":"Captured %s" % target.name})
+	return {"ok":true,"city":target.name,"remaining_power":roundi(army_power(player))}
+
+static func research_technology(world: Dictionary) -> Dictionary:
+	if not validate_world(world): return {"ok":false,"reason":"World state invalid."}
+	var level := int(world.get("technology",0))
+	var cost := 30+level*25
+	if level>=20: return {"ok":false,"reason":"Technology is at maximum level."}
+	if float(world.cash)<cost or float(world.stock.electronics)<1:
+		return {"ok":false,"reason":"Research requires $%d and 1 electronics." % cost}
+	world.cash=float(world.cash)-cost
+	world.stock.electronics=float(world.stock.electronics)-1
+	world.technology=level+1
+	world.history.append({"day":world.tick,"event":"Technology upgraded to %d" % world.technology})
+	return {"ok":true,"technology":world.technology,"cost":cost}
+
+static func advance_ai_expansion(world: Dictionary) -> void:
+	if not validate_world(world): return
+	var spots := [Vector2i(6,14),Vector2i(7,14),Vector2i(12,14),Vector2i(13,14),Vector2i(14,15),Vector2i(7,17),Vector2i(12,17),Vector2i(13,17),Vector2i(14,17),Vector2i(8,18),Vector2i(10,18),Vector2i(12,18)]
+	for i in range(1,world.cities.size()):
+		var city: Dictionary = world.cities[i]
+		if city.owned or int(world.tick)%3!=0: continue
+		var policy: String = city.region.policy
+		var choices: Array = ["farm","water","home","solar"]
+		if policy=="industry": choices=["ironmine","coalmine","steelmill","wind"]
+		elif policy=="trade": choices=["market","port","road","goods"]
+		var occupied := {}
+		for b in city.buildings: occupied["%d,%d" % [int(b.x),int(b.z)]]=true
+		var chosen: Variant = null
+		for spot in spots:
+			if not occupied.has("%d,%d" % [spot.x,spot.y]):
+				chosen=spot
+				break
+		if chosen==null: continue
+		var kind: String = choices[(int(world.tick)+i+city.buildings.size())%choices.size()]
+		var cost := 420 if kind=="steelmill" else (750 if kind=="port" else (250 if kind=="ironmine" else 180))
+		if float(city.region.treasury)<cost: continue
+		city.region.treasury=float(city.region.treasury)-cost
+		city.buildings.append({"type":kind,"x":chosen.x,"z":chosen.y,"level":1,"active":true})
+		world.history.append({"day":world.tick,"event":"%s expanded with %s" % [city.name,kind]})
+
+static func simulate_ai_trade(world: Dictionary) -> void:
+	if not validate_world(world): return
+	var bands := {"food":[18,65],"water":[18,65],"fuel":[8,40],"iron":[8,30],"steel":[5,20],"timber":[8,30],"electronics":[2,12],"machinery":[2,10]}
+	for i in range(1,world.cities.size()):
+		var a: Dictionary = world.cities[i]
+		for j in a.region.neighbors:
+			if int(j)<=i: continue
+			var b: Dictionary = world.cities[int(j)]
+			var mode := "sea" if ["Coast","River","Island"].has(a.biome) and ["Coast","River","Island"].has(b.biome) else "road"
+			var route: Dictionary = {}
+			for candidate in world.routes:
+				if (candidate.from==i and candidate.to==j) or (candidate.from==j and candidate.to==i):
+					route=candidate
+					mode=str(route.mode)
+					break
+			var goods: Array = bands.keys()
+			for good in goods:
+				var band: Array = bands[good]
+				var stock := float(a.region.stock.get(good,0))
+				var need := float(b.region.stock.get(good,0))
+				var amount := mini(8,mini(floori(stock-float(band[1])),floori(float(band[0])-need)))
+				if amount<=0: continue
+				var capacity := int(route.get("capacity",12))
+				var pending := 0
+				if not route.is_empty():
+					for shipment in world.shipments:
+						if shipment.route_id==route.id: pending+=int(shipment.amount)
+				if pending+amount>capacity: continue
+				var value := ceili(float(amount)*float(PRICES[good])*clampf(1.05-float(b.region.relation)/300.0,0.7,1.25))
+				if float(b.region.treasury)<value: continue
+				a.region.stock[good]=stock-amount
+				b.region.treasury=float(b.region.treasury)-value
+				var eta := 8 if mode=="sea" else (5 if mode=="rail" else 3)
+				world.shipments.append({"id":"AI%d-%d-%d" % [i,j,world.tick],"route_id":str(route.get("id","AI-%d-%d" % [i,j])),"from":i,"to":j,"good":good,"amount":amount,"value":value,"remaining":eta,"status":"in_transit","seller_owned":false})
+				break
+
+static func save_world(world: Dictionary, path: String = "user://iron_horizon_native.save") -> bool:
+	if not validate_world(world): return false
+	var file := FileAccess.open(path,FileAccess.WRITE)
+	if file==null: return false
+	file.store_string(JSON.stringify(world))
+	file.close()
+	return true
+
+static func load_world(path: String = "user://iron_horizon_native.save") -> Dictionary:
+	if not FileAccess.file_exists(path): return create_world()
+	var file := FileAccess.open(path,FileAccess.READ)
+	if file==null: return create_world()
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if typeof(parsed)!=TYPE_DICTIONARY or not validate_world(parsed): return create_world()
+	return parsed
