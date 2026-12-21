@@ -37,6 +37,15 @@ jobs:
       - name: Run regional simulation regression tests
         run: node --test tests/regional-world-simulation.test.cjs
 
+      - name: Install browser test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser end-to-end smoke test
+        run: npm run test:browser
+
       - name: Verify Android assets match production web source
         run: |
           diff -q index.html android/IronHorizon/app/src/main/assets/index.html
