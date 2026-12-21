@@ -107,3 +107,33 @@ test("trade enforces route cargo capacity and buyer solvency", () => {
   game.cities[1].region.treasury = 0;
   assert.equal(api.trade(0, 1, "food", 5).ok, false);
 });
+
+test("legacy regional save migration preserves routes, cargo, and history", () => {
+  const { api, game } = harness();
+  game.regional = {
+    version: 0, tick: 19,
+    routes: [{id:"R-old",from:0,to:1,mode:"road",status:"active",capacity:10,shipments:0,revenue:0}],
+    shipments: [{id:"S-old",routeId:"R-old",from:0,to:1,good:"food",amount:3,value:24,remaining:2,status:"in_transit"}],
+    history: [{day:2,message:"legacy event"}],
+    diplomacy: {treaties:[1]}, totalTrade: 12, worldStability: 71
+  };
+  game.cities[1].region = { treasury: 1234, stock: {food: 55}, ai: {policy:"industry"} };
+  assert.equal(api.ensure(), true);
+  assert.equal(game.regional.version, 1);
+  assert.equal(game.regional.tick, 19);
+  assert.equal(game.regional.routes.length, 1);
+  assert.equal(game.regional.shipments.length, 1);
+  assert.equal(game.regional.history[0].message, "legacy event");
+  assert.equal(game.regional.totalTrade, 12);
+  assert.equal(game.cities[1].region.treasury, 1234);
+  assert.equal(game.cities[1].region.stock.food, 55);
+  assert.equal(game.cities[1].region.stock.water > 0, true);
+  assert.equal(game.cities[1].region.ai.policy, "industry");
+});
+
+test("sea routes require water-access biomes and route endpoints must be valid", () => {
+  const { api, game } = harness();
+  assert.equal(api.createRoute(0, 1, "sea").ok, false);
+  assert.equal(api.createRoute(-1, 1, "road").ok, false);
+  assert.equal(api.createRoute(0, 3, "sea").ok, true);
+});
