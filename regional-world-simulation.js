@@ -1,0 +1,192 @@
+"use strict";
+(function(){
+ const VERSION=1;
+ const META=[
+  {x:18,y:12,n:[1,2,3],mode:"road",specialty:"Capital services"},
+  {x:10,y:20,n:[0,2,4,5],mode:"road",specialty:"Agriculture"},
+  {x:23,y:24,n:[0,1,3,5],mode:"road",specialty:"River trade"},
+  {x:32,y:14,n:[0,2,6,7,9],mode:"sea",specialty:"Port logistics"},
+  {x:4,y:34,n:[1,5,8],mode:"road",specialty:"Mining & solar"},
+  {x:16,y:37,n:[1,2,4,6,8],mode:"road",specialty:"Mountain industry"},
+  {x:36,y:35,n:[3,5,7,9],mode:"sea",specialty:"Island tourism"},
+  {x:46,y:24,n:[3,6,8,9,10],mode:"rail",specialty:"Heavy industry"},
+  {x:27,y:48,n:[4,5,7,10],mode:"road",specialty:"Arctic research"},
+  {x:48,y:42,n:[3,6,7,10],mode:"sea",specialty:"Ocean shipping"},
+  {x:39,y:7,n:[7,8,9],mode:"rail",specialty:"Federal capital"}
+ ];
+ const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machinery"];
+ const PRICES={food:8,water:2,iron:5,coal:5,steel:15,fuel:12,timber:5,crops:4,electronics:25,machinery:45};
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const num=(v,d)=>Number.isFinite(Number(v))?Number(v):(d||0);
+ function region(c,i){
+  const m=META[i];
+  return {x:m.x,y:m.y,neighbors:m.n.slice(),mode:m.mode,specialty:m.specialty,
+   treasury:c.owned?1200:1800+i*230,income:0,expenses:0,stability:76+i*7%19,
+   relation:c.owned?100:25+i*3,stock:{food:90+i*7,water:120+i*5,iron:30,coal:24,steel:12,fuel:35,timber:25,crops:45,electronics:8,machinery:5},
+   tradeVolume:0,lastIncident:"None",ai:{policy:i%3===0?"balanced":i%3===1?"industry":"trade",military:45+i*8,threat:0},routes:[]};
+ }
+ function ensure(){
+  if(!window.game||!Array.isArray(game.cities)||game.cities.length!==11)return false;
+  if(!game.regional||game.regional.version!==VERSION)game.regional={version:VERSION,tick:0,routes:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
+  game.cities.forEach((c,i)=>{
+   if(!c.region)c.region=region(c,i);
+   const d=region(c,i);
+   Object.keys(d).forEach(k=>{if(c.region[k]===undefined)c.region[k]=d[k];});
+   if(!c.region.stock)c.region.stock=d.stock;
+   if(!c.region.ai)c.region.ai=d.ai;
+   if(!Array.isArray(c.region.neighbors))c.region.neighbors=d.neighbors;
+   if(!Array.isArray(c.region.routes))c.region.routes=[];
+   c.region.treasury=Math.max(0,num(c.region.treasury,d.treasury));
+   c.region.stability=clamp(num(c.region.stability,70),0,100);
+   c.region.relation=clamp(num(c.region.relation,25),-100,100);
+  });
+  game.regional.routes=game.regional.routes.filter(r=>r&&Number.isInteger(r.from)&&Number.isInteger(r.to)&&r.from>=0&&r.from<11&&r.to>=0&&r.to<11&&r.from!==r.to);
+  return true;
+ }
+ function log(s){
+  game.regional.history.unshift({day:game.day,message:String(s).slice(0,180)});
+  game.regional.history=game.regional.history.slice(0,30);
+ }
+ function adjacent(a,b){return !!game.cities[a].region.neighbors.includes(b);}
+ function routeBetween(a,b){return game.regional.routes.find(r=>(r.from===a&&r.to===b)||(r.from===b&&r.to===a));}
+ function createRoute(from,to,mode){
+  ensure();
+  if(!adjacent(from,to))return {ok:false,reason:"Miji hii haina mpaka wa moja kwa moja."};
+  if(routeBetween(from,to))return {ok:false,reason:"Njia tayari ipo."};
+  if(!game.cities[from].owned)return {ok:false,reason:"Lazima umiliki mji wa kuanzia."};
+  const target=game.cities[to];
+  if(!target.owned&&target.region.relation<5)return {ok:false,reason:"Ongeza uhusiano wa kidiplomasia kwanza."};
+  const selected=mode||game.cities[from].region.mode;
+  const cost=selected==="sea"?900:selected==="rail"?700:450;
+  if(game.cash<cost)return {ok:false,reason:"Fedha hazitoshi. Gharama: $"+cost};
+  game.cash-=cost;
+  const route={id:"R"+(game.regional.routes.length+1),from:from,to:to,mode:selected,status:"active",progress:0,capacity:selected==="sea"?24:selected==="rail"?18:10,shipments:0,revenue:0};
+  game.regional.routes.push(route);
+  game.cities[from].region.routes.push(route.id);
+  target.region.routes.push(route.id);
+  log("Njia ya "+selected+" imejengwa: "+game.cities[from].name+" ↔ "+target.name);
+  save(true);
+  return {ok:true,route:route,cost:cost};
+ }
+ function trade(from,to,good,amount){
+  ensure(); amount=Math.floor(num(amount));
+  if(!routeBetween(from,to))return {ok:false,reason:"Jenga kwanza njia ya usafiri."};
+  if(!GOODS.includes(good)||amount<1||amount>500)return {ok:false,reason:"Bidhaa au kiasi si sahihi."};
+  const a=game.cities[from],b=game.cities[to];
+  if(!a.owned)return {ok:false,reason:"Mji huu hauko chini ya himaya yako."};
+  const available=num(game.stock[good])+num(a.region.stock[good]);
+  if(available<amount)return {ok:false,reason:"Hifadhi haitoshi. Inapatikana: "+Math.floor(available)};
+  const total=Math.ceil(amount*PRICES[good]*clamp(1.15-b.region.relation/250,.65,1.3));
+  if(num(game.stock[good])>=amount)game.stock[good]-=amount;
+  else{const left=amount-num(game.stock[good]);game.stock[good]=0;a.region.stock[good]-=left;}
+  b.region.stock[good]=num(b.region.stock[good])+amount;
+  if(b.owned)game.cash+=total;
+  else{b.region.treasury=Math.max(0,b.region.treasury-total);a.region.treasury+=total;b.region.relation=clamp(b.region.relation+Math.min(4,amount/30),-100,100);}
+  const r=routeBetween(from,to);r.shipments++;r.revenue+=total;
+  game.regional.totalTrade+=amount;a.region.tradeVolume+=amount;b.region.tradeVolume+=amount;
+  log("Biashara: "+amount+" "+good+" kutoka "+a.name+" kwenda "+b.name);
+  save(true);return {ok:true,total:total,amount:amount,good:good};
+ }
+ function simulateAI(){
+  game.cities.forEach(c=>{
+   const r=c.region,p=Math.max(0,num(c.population));
+   if(c.owned){r.income=Math.max(0,num(c.income));r.expenses=c.buildings.length*.025+Object.values(c.army||{}).reduce((s,n)=>s+num(n),0)*.04;r.treasury=Math.max(0,r.treasury+r.income*.02-r.expenses);return;}
+   const industry=r.ai.policy==="industry"?1.3:1;
+   const tradeBonus=r.ai.policy==="trade"?1.35:1;
+   const foodMade=Math.max(.4,p/115*(r.ai.policy==="balanced"?1:.7));
+   const waterMade=Math.max(.6,p/95);
+   const production=(.8+c.level*.12)*(r.ai.policy==="industry"?1.8:1);
+   r.stock.food=clamp(num(r.stock.food)+foodMade-p*.022,0,9999);
+   r.stock.water=clamp(num(r.stock.water)+waterMade-p*.028,0,9999);
+   r.stock.fuel=clamp(num(r.stock.fuel)+production*.15-p*.0045,0,9999);
+   r.stock.iron=clamp(num(r.stock.iron)+production*.12,0,9999);
+   r.stock.crops=clamp(num(r.stock.crops)+foodMade*.45,0,9999);
+   const tax=p*(.035+c.level*.0015),tradeIncome=r.stock.food>20&&r.stock.water>20?tradeBonus*(8+c.level*1.4):2;
+   const wages=p*.012,upkeep=8+c.level*1.8+r.ai.military*.035;
+   r.income=tax+tradeIncome;r.expenses=wages+upkeep;
+   r.treasury=clamp(r.treasury+r.income-r.expenses,0,10000000);
+   const shortage=(r.stock.food<8?1:0)+(r.stock.water<8?1:0)+(r.stock.fuel<4?1:0);
+   r.stability=clamp(r.stability+(shortage?-1.1*shortage:.12)-(r.ai.threat>60?.3:0),0,100);
+   c.happiness=clamp(num(c.happiness,65)+(shortage?-.18*shortage:.06),5,100);
+   c.population=Math.max(50,p+(shortage?-.025:Math.max(.01,p*r.stability/10000)));
+   r.ai.military=clamp(r.ai.military+(r.treasury>5000?.025:-.01),10,300);
+   r.ai.threat=clamp(r.ai.threat+(r.stability<35?.08:-.04),0,100);
+   c.strength=Math.max(15,r.ai.military+num(c.shield)*.6);
+  });
+  game.regional.worldStability=Math.round(game.cities.reduce((s,c)=>s+c.region.stability,0)/11);
+ }
+ function regionalTick(){
+  if(!ensure())return;
+  game.regional.tick++;
+  if(game.regional.tick%4!==0)return;
+  simulateAI();
+  game.regional.routes.forEach(r=>{if(r.status==="active"){r.progress++;if(r.progress>=(r.mode==="sea"?8:r.mode==="rail"?5:3))r.progress=0;}});
+  if(game.regional.tick%96===0){
+   const candidates=game.cities.filter(c=>!c.owned);
+   if(candidates.length&&game.day%4===0){
+    const c=candidates[game.day% candidates.length],r=c.region;
+    if(r.stability<24){r.lastIncident="Machafuko";r.stability=clamp(r.stability-4,0,100);c.strength=Math.max(10,c.strength-3);log("Machafuko yameathiri "+c.name);}
+    else if(r.treasury>3500&&r.ai.military>70&&Math.random()<.18){r.lastIncident="Kuimarisha jeshi";r.ai.military=clamp(r.ai.military+5,10,300);log(c.name+" imeongeza bajeti ya ulinzi.");}
+   }
+   if(game.day%7===0)save(true);
+  }
+ }
+ function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+ function mapSVG(){
+  let lines="";
+  game.cities.forEach((c,i)=>c.region.neighbors.forEach(j=>{if(j>i){const a=c.region,b=game.cities[j].region,r=routeBetween(i,j);lines+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(r?"#54e0b0":"#557184")+'" stroke-width="'+(r?1.1:.45)+'" stroke-dasharray="'+(r?"0":"1.5 1.5")+'"/>';}}));
+  const nodes=game.cities.map(c=>'<g><circle cx="'+c.region.x+'" cy="'+c.region.y+'" r="1.8" fill="'+(c.owned?"#54e0b0":"#e56b65")+'"/><text x="'+(c.region.x+2)+'" y="'+(c.region.y+.8)+'" fill="#eef7ff" font-size="2.6">'+esc(c.name)+'</text></g>').join("");
+  return '<svg viewBox="0 0 58 57" role="img" aria-label="Ramani ya miji 11"><rect width="58" height="57" rx="2" fill="#0b2639"/>'+lines+nodes+'</svg>';
+ }
+ function dashboard(){
+  ensure();
+  const owned=game.cities.filter(c=>c.owned).length;
+  const rows=game.cities.map((c,i)=>{const r=c.region,links=r.neighbors.map(n=>game.cities[n].name).join(", ");
+   return '<article class="ih-city-row"><div class="ih-city-top"><b>'+(c.owned?"🟢 ":"🔴 ")+esc(c.name)+'</b><span>'+(c.owned?"INAMILIKIWA":"AI / HURU")+'</span></div>'+
+   '<div class="ih-city-meta">'+esc(c.biome)+' · '+esc(r.specialty)+' · Watu '+Math.floor(c.population)+'</div>'+
+   '<div class="ih-city-meta">Hazina: $'+Math.floor(r.treasury).toLocaleString()+' · Mapato $'+Math.floor(r.income)+' · Gharama $'+Math.floor(r.expenses)+'</div>'+
+   '<div class="ih-city-meta">Utulivu '+Math.round(r.stability)+'% · Uhusiano '+Math.round(r.relation)+' · Jeshi '+Math.floor(c.strength)+'</div>'+
+   '<div class="ih-city-meta">Majirani: '+esc(links)+'</div><div class="ih-city-actions">'+
+   (c.owned?'<button onclick="visit('+i+')">Ingia mjini</button>':'<button onclick="IHdiplomacy('+i+')">Diplomasia</button><button onclick="IHtradePrompt('+i+')">Biashara</button><button onclick="invade('+i+')">Vamia</button>')+
+   (i!==city&&r.neighbors.includes(city)?'<button onclick="IHroutePrompt('+i+')">Jenga njia</button>':'')+'</div></article>';
+  }).join("");
+  const routes=game.regional.routes.length?game.regional.routes.map(r=>'<div class="ih-route-row">🚚 '+esc(game.cities[r.from].name)+' ↔ '+esc(game.cities[r.to].name)+' · '+r.mode.toUpperCase()+' · safari '+r.shipments+' · mapato $'+Math.floor(r.revenue).toLocaleString()+'</div>').join(""):"<p>Hakuna njia zilizojengwa.</p>";
+  show('<h2>🌐 HIMAYA YA MIKOA 11</h2><p class="gold">Miji '+owned+'/11 · Njia '+game.regional.routes.length+' · Biashara '+Math.floor(game.regional.totalTrade)+' · Utulivu '+game.regional.worldStability+'%</p><div class="ih-world-map">'+mapSVG()+'</div><h3>Miji na uchumi wake</h3><div class="ih-city-list">'+rows+'</div><h3>Usafiri na biashara</h3>'+routes+'<h3>Matukio ya kikanda</h3><ul>'+game.regional.history.slice(0,8).map(x=>'<li>Siku '+x.day+': '+esc(x.message)+'</li>').join("")+'</ul><button onclick="save(true);notify(\'Hifadhi imefanywa\')">Hifadhi</button><button onclick="resume()">Funga</button>');
+ }
+ window.IHdiplomacy=function(i){
+  ensure();const c=game.cities[i],r=c.region;
+  if(game.cash<350){notify("Unahitaji $350 kwa diplomasia.");return;}
+  if(r.relation>=90){notify("Uhusiano tayari ni mzuri.");return;}
+  game.cash-=350;r.relation=clamp(r.relation+18,-100,100);r.stability=clamp(r.stability+2,0,100);
+  if(r.relation>=55&&!game.regional.diplomacy.treaties.includes(i)){game.regional.diplomacy.treaties.push(i);log("Mkataba wa ushirikiano na "+c.name);}
+  else log("Ujumbe wa kidiplomasia umetumwa "+c.name);
+  save(true);notify("Uhusiano na "+c.name+": "+Math.round(r.relation));dashboard();
+ };
+ window.IHroutePrompt=function(to){
+  const mode=game.cities[to].region.mode,r=createRoute(city,to,mode);
+  notify(r.ok?"Njia imejengwa. Gharama $"+r.cost:r.reason);dashboard();
+ };
+ window.IHtradePrompt=function(to){
+  const good=prompt("Bidhaa: "+GOODS.join(", "),"food");if(!good)return;
+  const amount=Number(prompt("Kiasi (1–500):","20"));
+  const r=trade(city,to,good.trim().toLowerCase(),amount);
+  notify(r.ok?"Biashara imekamilika: "+r.amount+" "+r.good+" · $"+r.total:r.reason);dashboard();
+ };
+ const style=document.createElement("style");
+ style.textContent=".ih-world-map{background:#0b2639;border:1px solid #365a70;border-radius:10px;padding:8px;margin:8px 0}.ih-world-map svg{display:block;width:100%;max-height:270px}.ih-city-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ih-city-row{background:#122b3c;border:1px solid #365a70;border-radius:9px;padding:9px;min-width:0}.ih-city-top{display:flex;justify-content:space-between;gap:5px;font-size:12px}.ih-city-top span{font-size:9px;color:#9dc4d6}.ih-city-meta{font-size:10px;color:#c0d5e1;margin-top:4px;overflow-wrap:anywhere}.ih-city-actions{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.ih-city-actions button{font-size:10px;padding:6px}.ih-route-row{background:#122b3c;border-radius:7px;padding:7px;margin:5px 0;font-size:11px}@media(max-width:520px){.ih-city-list{grid-template-columns:1fr}.ih-world-map svg{max-height:220px}}";
+ document.head.appendChild(style);
+ function install(){
+  if(!ensure())return;
+  if(!window.__IHRegionalInstalled){
+   const baseTick=window.tick;
+   window.tick=function(){baseTick();regionalTick();};
+   window.world=dashboard;
+   window.__IHRegionalInstalled=true;
+   log("Mfumo wa kikanda wa miji 11 umeanzishwa.");
+   save(true);
+   console.log("Iron Horizon regional simulation v1 ready");
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
+ window.IHRegional={ensure:ensure,createRoute:createRoute,trade:trade,simulateAI:simulateAI,dashboard:dashboard,metadata:META};
+})();
