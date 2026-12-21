@@ -141,7 +141,7 @@
   else{const left=amount-num(game.stock[good]);game.stock[good]=0;a.region.stock[good]-=left;}
   b.region.treasury-=total;
   const eta=route.mode==="sea"?8:route.mode==="rail"?5:3;
-  game.regional.shipments.push({id:"S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:from,to:to,good:good,amount:amount,value:total,remaining:eta,status:"in_transit"});
+  game.regional.shipments.push({id:"S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:from,to:to,good:good,amount:amount,value:total,remaining:eta,status:"in_transit",payer:"player"});
   route.dispatched=num(route.dispatched)+1;
   log("Mzigo wa "+amount+" "+good+" umeondoka "+a.name+" kuelekea "+b.name+". ETA "+eta+" saa.");
   save(true);
@@ -184,18 +184,67 @@
   });
   game.regional.worldStability=Math.round(game.cities.reduce((s,c)=>s+c.region.stability,0)/11);
  }
+ function simulateAITrade(){
+  const water=["Coast","River","Island"];
+  const bands={
+   food:[120,45],water:[150,65],iron:[45,15],coal:[40,12],
+   steel:[25,8],fuel:[45,12],timber:[40,12],crops:[65,20],
+   electronics:[15,4],machinery:[10,3]
+  };
+  for(let i=1;i<game.cities.length;i++){
+   const a=game.cities[i];
+   if(a.owned)continue;
+   for(const j of a.region.neighbors){
+    if(j<=i)continue;
+    const b=game.cities[j];
+    if(b.owned||a.region.relation<5||b.region.relation<5)continue;
+    let route=routeBetween(i,j);
+    if(!route){
+     const mode=water.includes(a.biome)&&water.includes(b.biome)?"sea":"road";
+     const cost=mode==="sea"?650:350;
+     if(a.region.treasury<cost)continue;
+     a.region.treasury-=cost;
+     route={id:"AI-R"+(game.regional.routes.length+1),from:i,to:j,mode:mode,status:"active",owner:"ai",progress:0,capacity:12,shipments:0,revenue:0};
+     game.regional.routes.push(route);
+     a.region.routes.push(route.id);
+     b.region.routes.push(route.id);
+     log("AI imeunganisha "+a.name+" na "+b.name+" kwa "+mode+".");
+    }
+    const pending=game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+num(s.amount),0);
+    let deal=null;
+    for(const good of GOODS){
+     const limits=bands[good],stock=num(a.region.stock[good]),need=num(b.region.stock[good]);
+     if(stock<=limits[0]||need>=limits[1])continue;
+     const amount=Math.min(8,Math.floor(stock-limits[0]),route.capacity-pending);
+     if(amount<1)continue;
+     const value=Math.ceil(amount*PRICES[good]*clamp(1.05-b.region.relation/300,.7,1.25));
+     if(b.region.treasury<value)continue;
+     deal={good:good,amount:amount,value:value};
+     break;
+    }
+    if(!deal)continue;
+    a.region.stock[deal.good]-=deal.amount;
+    b.region.treasury-=deal.value;
+    const eta=route.mode==="sea"?8:route.mode==="rail"?5:3;
+    game.regional.shipments.push({id:"AI-S"+(game.regional.shipments.length+1)+"-"+game.day,routeId:route.id,from:i,to:j,good:deal.good,amount:deal.amount,value:deal.value,remaining:eta,status:"in_transit",payer:"ai"});
+    route.dispatched=num(route.dispatched)+1;
+    log("Biashara ya AI: "+a.name+" imetuma "+deal.amount+" "+deal.good+" kwenda "+b.name+".");
+   }
+  }
+ }
  function regionalTick(){
   if(!ensure())return;
   game.regional.tick++;
   if(game.regional.tick%4!==0)return;
   simulateAI();
+  if(game.regional.tick%24===0)simulateAITrade();
   game.regional.routes.forEach(r=>{if(r.status==="active"){r.progress++;if(r.progress>=(r.mode==="sea"?8:r.mode==="rail"?5:3))r.progress=0;}});
   game.regional.shipments.forEach(s=>{s.remaining--;});
   const arrived=game.regional.shipments.filter(s=>s.remaining<=0);
   arrived.forEach(s=>{
    const buyer=game.cities[s.to],route=routeBetween(s.from,s.to);
    buyer.region.stock[s.good]=num(buyer.region.stock[s.good])+s.amount;
-   game.cash+=s.value;
+   if(s.payer==="ai")game.cities[s.from].region.treasury+=s.value;else game.cash+=s.value;
    buyer.region.relation=clamp(buyer.region.relation+Math.min(4,s.amount/30),-100,100);
    buyer.region.tradeVolume+=s.amount;
    game.cities[s.from].region.tradeVolume+=s.amount;
@@ -275,5 +324,5 @@
   }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
- window.IHRegional={ensure:ensure,createRoute:createRoute,trade:trade,simulateAI:simulateAI,dashboard:dashboard,advance:regionalTick,metadata:META};
+ window.IHRegional={ensure:ensure,createRoute:createRoute,trade:trade,simulateAI:simulateAI,dashboard:dashboard,advance:regionalTick,simulateAITrade:simulateAITrade,metadata:META};
 })();
