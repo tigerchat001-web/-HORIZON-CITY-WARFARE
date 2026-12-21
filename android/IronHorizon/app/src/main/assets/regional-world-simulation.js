@@ -199,8 +199,22 @@
     const b=game.cities[j];
     if(b.owned||a.region.relation<5||b.region.relation<5)continue;
     let route=routeBetween(i,j);
+    const mode=route?route.mode:(water.includes(a.biome)&&water.includes(b.biome)?"sea":"road");
+    const capacity=route?route.capacity:12;
+    const pending=route?game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+num(s.amount),0):0;
+    let deal=null;
+    for(const good of GOODS){
+     const limits=bands[good],stock=num(a.region.stock[good]),need=num(b.region.stock[good]);
+     if(!limits||stock<=limits[0]||need>=limits[1])continue;
+     const amount=Math.min(8,Math.floor(stock-limits[0]),capacity-pending);
+     if(amount<1)continue;
+     const value=Math.ceil(amount*PRICES[good]*clamp(1.05-b.region.relation/300,.7,1.25));
+     if(b.region.treasury<value)continue;
+     deal={good:good,amount:amount,value:value};
+     break;
+    }
+    if(!deal)continue;
     if(!route){
-     const mode=water.includes(a.biome)&&water.includes(b.biome)?"sea":"road";
      const cost=mode==="sea"?650:350;
      if(a.region.treasury<cost)continue;
      a.region.treasury-=cost;
@@ -210,19 +224,6 @@
      b.region.routes.push(route.id);
      log("AI imeunganisha "+a.name+" na "+b.name+" kwa "+mode+".");
     }
-    const pending=game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+num(s.amount),0);
-    let deal=null;
-    for(const good of GOODS){
-     const limits=bands[good],stock=num(a.region.stock[good]),need=num(b.region.stock[good]);
-     if(stock<=limits[0]||need>=limits[1])continue;
-     const amount=Math.min(8,Math.floor(stock-limits[0]),route.capacity-pending);
-     if(amount<1)continue;
-     const value=Math.ceil(amount*PRICES[good]*clamp(1.05-b.region.relation/300,.7,1.25));
-     if(b.region.treasury<value)continue;
-     deal={good:good,amount:amount,value:value};
-     break;
-    }
-    if(!deal)continue;
     a.region.stock[deal.good]-=deal.amount;
     b.region.treasury-=deal.value;
     const eta=route.mode==="sea"?8:route.mode==="rail"?5:3;
