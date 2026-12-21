@@ -1,0 +1,87 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+function harness() {
+  const cities = Array.from({ length: 11 }, (_, i) => ({
+    name: "City " + i, biome: i === 3 ? "Coast" : "Forest",
+    owned: i === 0, level: i + 1, population: 500 + i * 100,
+    strength: 80 + i * 10, shield: 10, buildings: [], army: {},
+    income: 20, happiness: 70, stock: {}
+  }));
+  const game = {
+    cities, cash: 10000, stock: { food: 100, water: 100, iron: 50 },
+    day: 1, hour: 8, regional: null
+  };
+  const document = {
+    readyState: "complete",
+    head: { appendChild() {} },
+    createElement() { return { textContent: "" }; },
+    addEventListener() {}
+  };
+  const window = {
+    game, document,
+    tick() {}, world() {}, save() {},
+    show() {}, resume() {}, notify() {},
+    prompt() { return null; }, city: 0
+  };
+  const context = {
+    window, document, game, city: 0, tick: window.tick, world: window.world,
+    save() {}, show() {}, resume() {}, notify() {}, prompt() { return null; },
+    console, Math, Number, String, Object, Array, JSON
+  };
+  vm.runInNewContext(fs.readFileSync("regional-world-simulation.js", "utf8"), context);
+  return { api: window.IHRegional, game };
+}
+
+test("initializes persistent regional data for all eleven cities", () => {
+  const { api, game } = harness();
+  assert.equal(api.ensure(), true);
+  assert.equal(game.cities.length, 11);
+  assert.equal(game.cities.filter(c => c.region && c.region.neighbors.length).length, 11);
+  assert.equal(game.regional.version, 1);
+});
+
+test("creates only valid direct-neighbour routes and charges the treasury", () => {
+  const { api, game } = harness();
+  const before = game.cash;
+  const route = api.createRoute(0, 1, "road");
+  assert.equal(route.ok, true);
+  assert.equal(game.cash, before - 450);
+  assert.equal(game.regional.routes.length, 1);
+  assert.equal(api.createRoute(0, 1, "road").ok, false);
+  assert.equal(api.createRoute(0, 10, "road").ok, false);
+});
+
+test("trade requires a route and transfers goods with an auditable transaction", () => {
+  const { api, game } = harness();
+  assert.equal(api.trade(0, 1, "food", 5).ok, false);
+  assert.equal(api.createRoute(0, 1, "road").ok, true);
+  const before = game.cities[1].region.stock.food;
+  const result = api.trade(0, 1, "food", 5);
+  assert.equal(result.ok, true);
+  assert.equal(game.cities[1].region.stock.food, before + 5);
+  assert.equal(game.regional.totalTrade, 5);
+  assert.equal(game.regional.routes[0].shipments, 1);
+});
+
+test("AI cities run an independent economy without taking ownership", () => {
+  const { api, game } = harness();
+  const target = game.cities[1];
+  const beforeTreasury = target.region.treasury;
+  const wasOwned = target.owned;
+  api.simulateAI();
+  assert.notEqual(target.region.treasury, beforeTreasury);
+  assert.equal(target.owned, wasOwned);
+  assert.ok(target.region.stability >= 0 && target.region.stability <= 100);
+});
+
+test("route creation rejects non-owned origin and invalid trade goods", () => {
+  const { api } = harness();
+  assert.equal(api.createRoute(1, 2, "road").ok, false);
+  assert.equal(api.createRoute(0, 1, "road").ok, true);
+  assert.equal(api.trade(0, 1, "unknown", 2).ok, false);
+  assert.equal(api.trade(0, 1, "food", 501).ok, false);
+});
