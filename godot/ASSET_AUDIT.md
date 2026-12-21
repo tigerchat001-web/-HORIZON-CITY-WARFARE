@@ -16,6 +16,25 @@ The 21 glTF files are unreviewed Poly Haven search candidates. The previous harv
 
 The harvester has now been changed to fail closed on semantic name/slug matching, quarantine legacy mismatches, and avoid converting rejected candidates. The Blender converter now requires mesh geometry, exports GLB, and renders a review PNG from the same imported model. These changes are committed to the feature branch; the new GitHub Actions run must complete before their execution is verified.
 
+## Road and transport surface coverage
+
+Roads are part of the production model audit, not exempt scenery. The Godot native model factory now contains separate multi-part meshes for:
+- Local asphalt road (kerbs, pedestrian strips and lane markings)
+- Avenue (median, sidewalks and street lights)
+- Highway (shoulders, barriers and lane dashes)
+- Dirt/rural road (earth bed, wheel ruts and stones)
+- Mountain pass (retaining walls and safety rails)
+- Snow road (packed snow, snow banks and route markers)
+- Industrial road (heavy-duty slab, drains and safety kerbs)
+- Coastal road (seawall, walkway and posts)
+- Bridge (deck, girders, piers and rails)
+- Airport runway (edge lines and centerline)
+- Railway (ballast, sleepers, dual rails and signal)
+
+The native 11-city world seeds biome-specific road styles in all 10 non-player cities; New Horizon uses the local asphalt road. The native construction menu exposes the road variants and runway. The WebView game now renders every existing road tile with asphalt, kerbs, shoulders, lane paint, drainage and junction crosswalks; railway tiles include ballast, sleepers, dual rails and a signal. This applies to the road/rail tiles in the existing city maps, not only newly built roads.
+
+These are native procedural road meshes, so they are not counted as downloaded third-party GLB assets. They still require Godot headless geometry checks, WebView/Android runtime visual checks, and confirmation that every seeded road instance renders in all eleven cities before acceptance.
+
 ## Release gate
 
 Do not mark the asset requirement complete until every catalogue building/vehicle type has:
