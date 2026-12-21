@@ -26,7 +26,7 @@
    tradeVolume:0,lastIncident:"None",ai:{policy:i%3===0?"balanced":i%3===1?"industry":"trade",military:45+i*8,threat:0},routes:[]};
  }
  function ensure(){
-  if(!window.game||!Array.isArray(game.cities)||game.cities.length!==11)return false;
+  if(typeof game==="undefined"||!Array.isArray(game.cities)||game.cities.length!==11)return false;
   if(!game.regional||game.regional.version!==VERSION)game.regional={version:VERSION,tick:0,routes:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
   game.cities.forEach((c,i)=>{
    if(!c.region)c.region=region(c,i);
