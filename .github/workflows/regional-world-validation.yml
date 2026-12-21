@@ -1,0 +1,23 @@
+name: Regional World Validation
+on:
+  push:
+    branches: [feature/11-city-production-world]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check city-expansion.js
+          node --check gameplay-systems.js
+          node --check regional-world-simulation.js
+      - name: Run regional simulation tests
+        run: node --test tests/regional-world-simulation.test.cjs
+      - name: Verify game loads the regional simulation
+        run: grep -q '<script src="regional-world-simulation.js"></script>' index.html
