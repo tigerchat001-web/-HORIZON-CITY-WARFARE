@@ -56,6 +56,61 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_box(root, "RightSidewalk", Vector3(0, 0.08, 0.62), Vector3(3.0, 0.08, 0.24), WHITE)
 		for marker in range(5):
 			_add_box(root, "CenterLaneMark_%d" % marker, Vector3(-1.18 + marker * 0.58, 0.13, 0), Vector3(0.3, 0.025, 0.035), YELLOW)
+	elif kind == "road_avenue":
+		_add_box(root, "AvenueAsphalt", Vector3(0, 0.05, 0), Vector3(3.0, 0.1, 1.0), Color("#303a40"))
+		_add_box(root, "AvenueMedian", Vector3(0, 0.12, 0), Vector3(3.0, 0.12, 0.12), GREEN)
+		for side in [-1, 1]:
+			_add_box(root, "AvenueCurb_%d" % side, Vector3(0, 0.13, side * 0.56), Vector3(3.0, 0.16, 0.1), CONCRETE)
+			_add_box(root, "AvenueWalk_%d" % side, Vector3(0, 0.08, side * 0.72), Vector3(3.0, 0.08, 0.2), WHITE)
+			_add_box(root, "AvenueLane_%d" % side, Vector3(0, 0.12, side * 0.27), Vector3(2.8, 0.025, 0.025), YELLOW)
+		for lamp in range(3):
+			var x := -1.15 + lamp * 1.15
+			_add_cylinder(root, "AvenueLampPost_%d" % lamp, Vector3(x, 0.55, -0.88), 0.035, 1.1, METAL)
+			_add_box(root, "AvenueLampHead_%d" % lamp, Vector3(x, 1.1, -0.88), Vector3(0.22, 0.06, 0.12), YELLOW)
+	elif kind == "road_highway":
+		_add_box(root, "HighwayDeck", Vector3(0, 0.12, 0), Vector3(3.2, 0.24, 1.15), Color("#30373d"))
+		for side in [-1, 1]:
+			_add_box(root, "HighwayShoulder_%d" % side, Vector3(0, 0.25, side * 0.53), Vector3(3.2, 0.04, 0.08), YELLOW)
+			_add_box(root, "HighwayBarrier_%d" % side, Vector3(0, 0.42, side * 0.68), Vector3(3.2, 0.32, 0.08), METAL)
+		for marker in range(7):
+			_add_box(root, "HighwayDash_%d" % marker, Vector3(-1.35 + marker * 0.45, 0.255, 0), Vector3(0.22, 0.018, 0.035), WHITE)
+	elif kind == "road_dirt":
+		_add_box(root, "DirtTrackBed", Vector3(0, 0.04, 0), Vector3(3.0, 0.08, 0.95), Color("#9b7952"))
+		for rut in [-1, 1]:
+			_add_box(root, "WheelRut_%d" % rut, Vector3(0, 0.09, rut * 0.22), Vector3(3.0, 0.025, 0.12), Color("#70583f"))
+		for stone in range(5):
+			_add_cylinder(root, "RoadStone_%d" % stone, Vector3(-1.1 + stone * 0.55, 0.1, 0.38), 0.055, 0.045, CONCRETE)
+	elif kind == "road_bridge":
+		_add_box(root, "BridgeDeck", Vector3(0, 0.34, 0), Vector3(3.0, 0.24, 0.95), Color("#59666b"))
+		for side in [-1, 1]:
+			_add_box(root, "BridgeGirder_%d" % side, Vector3(0, 0.15, side * 0.4), Vector3(3.0, 0.3, 0.1), METAL)
+			_add_box(root, "BridgeRail_%d" % side, Vector3(0, 0.65, side * 0.48), Vector3(3.0, 0.08, 0.08), YELLOW)
+		for pier in range(3):
+			_add_box(root, "BridgePier_%d" % pier, Vector3(-1.0 + pier, -0.2, 0), Vector3(0.18, 0.85, 0.72), CONCRETE)
+	elif kind == "road_snow":
+		_add_box(root, "SnowRoadBase", Vector3(0, 0.06, 0), Vector3(3.0, 0.12, 0.9), Color("#53616b"))
+		_add_box(root, "SnowPackedLane", Vector3(0, 0.13, 0), Vector3(2.9, 0.025, 0.62), Color("#dbe5e9"))
+		for side in [-1, 1]:
+			_add_box(root, "SnowBank_%d" % side, Vector3(0, 0.18, side * 0.52), Vector3(3.0, 0.18, 0.18), WHITE)
+			_add_box(root, "SnowMarker_%d" % side, Vector3(-1.2, 0.55, side * 0.63), Vector3(0.05, 0.8, 0.05), RED)
+	elif kind == "road_industrial":
+		_add_box(root, "IndustrialRoadSlab", Vector3(0, 0.07, 0), Vector3(3.0, 0.14, 1.0), Color("#343a3d"))
+		for side in [-1, 1]:
+			_add_box(root, "IndustrialDrain_%d" % side, Vector3(0, 0.16, side * 0.56), Vector3(3.0, 0.04, 0.1), METAL)
+			_add_box(root, "IndustrialKerb_%d" % side, Vector3(0, 0.17, side * 0.66), Vector3(3.0, 0.18, 0.08), YELLOW)
+		_add_box(root, "HeavyAxleLane", Vector3(0, 0.16, 0), Vector3(2.9, 0.02, 0.035), WHITE)
+	elif kind == "road_coastal":
+		_add_box(root, "CoastalRoadSurface", Vector3(0, 0.06, 0), Vector3(3.0, 0.12, 0.9), Color("#505b60"))
+		_add_box(root, "CoastalSeawall", Vector3(0, 0.24, 0.62), Vector3(3.0, 0.35, 0.12), CONCRETE)
+		_add_box(root, "CoastalWalkway", Vector3(0, 0.1, -0.62), Vector3(3.0, 0.08, 0.24), WHITE)
+		for post in range(5):
+			_add_cylinder(root, "SeawallPost_%d" % post, Vector3(-1.25 + post * 0.62, 0.48, 0.62), 0.035, 0.48, YELLOW)
+	elif kind == "runway":
+		_add_box(root, "RunwayConcrete", Vector3(0, 0.035, 0), Vector3(3.4, 0.07, 1.3), Color("#454d52"))
+		for edge in [-1, 1]:
+			_add_box(root, "RunwayEdge_%d" % edge, Vector3(0, 0.08, edge * 0.58), Vector3(3.2, 0.025, 0.025), WHITE)
+		for marker in range(9):
+			_add_box(root, "RunwayCenter_%d" % marker, Vector3(-1.45 + marker * 0.36, 0.08, 0), Vector3(0.2, 0.025, 0.055), WHITE)
 	elif kind == "rail":
 		_add_box(root, "RailBed", Vector3(0, 0.04, 0), Vector3(3.0, 0.08, 0.65), Color("#5c5147"))
 		_add_box(root, "RailLeft", Vector3(0, 0.12, -0.18), Vector3(3.0, 0.08, 0.06), METAL)
