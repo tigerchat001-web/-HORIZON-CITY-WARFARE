@@ -157,7 +157,7 @@ func _setup_build_controls() -> void:
 	var actions := GridContainer.new()
 	actions.columns = 4
 	column.add_child(actions)
-	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Capture Greenvale","kind":"capture"}]:
+	for action in [{"label":"Recruit infantry","kind":"infantry"},{"label":"Recruit armour","kind":"armour"},{"label":"Research","kind":"research"},{"label":"Mayor Tigress","kind":"mission"}]:
 		var button := Button.new()
 		button.text = action.label
 		button.custom_minimum_size = Vector2(82.0, 34.0)
@@ -203,9 +203,18 @@ func _on_strategy_pressed(kind: String) -> void:
 			result = REGIONAL_WORLD.research_technology(regional_state)
 		"capture":
 			result = REGIONAL_WORLD.capture_city(regional_state, 1)
+		"mission":
+			result = REGIONAL_WORLD.claim_mission(regional_state)
 	if not result.ok:
 		status_label.text = str(result.reason)
 		return
-	status_label.text = "%s completed · central treasury $%d" % [kind.capitalize(), int(regional_state.cash)]
+	status_label.text = "%s completed · central treasury $%d" % [str(result.get("title",kind.capitalize())), int(regional_state.cash)]
 	REGIONAL_WORLD.save_world(regional_state)
 	_update_hud()
+
+func _show_campaign_status() -> void:
+	var status: Dictionary = REGIONAL_WORLD.mission_progress(regional_state)
+	if status.level>8:
+		status_label.text = "Mayor Tigress: all 8 campaign missions complete."
+	else:
+		status_label.text = "Mayor Tigress %d/8 · %s · %d/%d" % [status.level,status.title,status.progress,status.target]
