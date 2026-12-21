@@ -71,7 +71,7 @@ test("trade requires a route and delivers cargo only after its journey", () => {
   assert.equal(game.cities[1].region.stock.food, before);
   assert.equal(game.regional.shipments.length, 1);
   assert.equal(game.regional.totalTrade, 0);
-  api.advance(12);
+  for (let i = 0; i < 12; i++) api.advance();
   assert.equal(game.regional.shipments.length, 0);
   assert.ok(game.cities[1].region.stock.food >= before + 5);
   assert.equal(game.regional.totalTrade, 5);
