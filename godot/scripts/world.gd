@@ -95,7 +95,7 @@ func _build_world_map() -> void:
 		name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		city_root.add_child(name_tag)
 
-		var displayed := mini(16, city.buildings.size())
+		var displayed := city.buildings.size()
 		for building_index in range(displayed):
 			var entry: Dictionary = city.buildings[building_index]
 			var model: Node3D = BUILDING_FACTORY.build(str(entry.type), int(entry.level))
