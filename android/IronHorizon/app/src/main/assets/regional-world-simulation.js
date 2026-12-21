@@ -142,8 +142,8 @@
   if(!GOODS.includes(good)||amount<1||amount>500)return {ok:false,reason:"Bidhaa au kiasi si sahihi."};
   const a=game.cities[from],b=game.cities[to];
   if(a.owned===b.owned)return {ok:false,reason:"Chagua mji mmoja wako na mji mmoja wa AI."};
-  const seller=a.owned?a:b,buyer=a.owned?b:a;
-  const sellerIndex=a.owned?from:to,buyerIndex=a.owned?to:from;
+  const seller=a,buyer=b;
+  const sellerIndex=from,buyerIndex=to;
   const pending=game.regional.shipments.filter(s=>s.routeId===route.id).reduce((sum,s)=>sum+num(s.amount),0);
   if(amount+pending>route.capacity)return {ok:false,reason:"Uwezo wa njia umejaa. Nafasi iliyobaki: "+Math.max(0,route.capacity-pending)};
   const available=seller.owned?num(game.stock[good])+num(seller.region.stock[good]):num(seller.region.stock[good]);
@@ -323,9 +323,10 @@
   notify(r.ok?"Njia imejengwa. Gharama $"+r.cost:r.reason);dashboard();
  };
  window.IHtradePrompt=function(to){
+  const direction=prompt("Andika buy kununua kutoka AI au sell kuuza kwa AI:","buy");if(!direction)return;
   const good=prompt("Bidhaa: "+GOODS.join(", "),"food");if(!good)return;
   const amount=Number(prompt("Kiasi (1–500):","20"));
-  const r=trade(city,to,good.trim().toLowerCase(),amount);
+  const r=direction.trim().toLowerCase()==="buy"?trade(to,city,good.trim().toLowerCase(),amount):trade(city,to,good.trim().toLowerCase(),amount);
   notify(r.ok?"Mzigo umetumwa: "+r.amount+" "+r.good+" · utawasili baada ya takriban saa "+r.eta:r.reason);dashboard();
  };
  const style=document.createElement("style");
