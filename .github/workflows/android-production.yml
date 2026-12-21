@@ -83,3 +83,45 @@ jobs:
           path: android/IronHorizon/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+  android-emulator-smoke:
+    needs: validate-and-build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: iron-horizon-debug-apk
+          path: apk
+
+      - name: Install and launch on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            adb install -r apk/app-debug.apk
+            adb shell am start -W -n com.ironhorizon.empire.debug/com.ironhorizon.empire.MainActivity
+            sleep 20
+            adb shell pidof com.ironhorizon.empire.debug
+            adb shell dumpsys activity activities | grep -q "com.ironhorizon.empire.debug"
+            adb exec-out screencap -p > android-emulator-smoke.png
+            adb logcat -d -t 3000 > android-emulator-logcat.txt
+            test -s android-emulator-smoke.png
+            if grep -q "FATAL EXCEPTION" android-emulator-logcat.txt; then
+              cat android-emulator-logcat.txt
+              exit 1
+            fi
+
+      - name: Upload emulator smoke evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: iron-horizon-emulator-smoke
+          path: |
+            android-emulator-smoke.png
+            android-emulator-logcat.txt
+          if-no-files-found: error
+          retention-days: 14
