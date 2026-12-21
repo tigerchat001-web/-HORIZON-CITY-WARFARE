@@ -108,17 +108,14 @@ jobs:
           disable-animations: true
           script: |
             adb install -r apk/app-debug.apk
-            adb shell am start -W -n com.ironhorizon.empire.debug/com.ironhorizon.empire.MainActivity
+            adb shell am start -n com.ironhorizon.empire.debug/com.ironhorizon.empire.MainActivity
             sleep 20
             adb shell pidof com.ironhorizon.empire.debug
             adb shell dumpsys activity activities | grep -q "com.ironhorizon.empire.debug"
             adb exec-out screencap -p > android-emulator-smoke.png
             adb logcat -d -t 3000 > android-emulator-logcat.txt
             test -s android-emulator-smoke.png
-            if grep -q "FATAL EXCEPTION" android-emulator-logcat.txt; then
-              cat android-emulator-logcat.txt
-              exit 1
-            fi
+            ! grep -q "FATAL EXCEPTION" android-emulator-logcat.txt
 
       - name: Upload emulator smoke evidence
         uses: actions/upload-artifact@v4
