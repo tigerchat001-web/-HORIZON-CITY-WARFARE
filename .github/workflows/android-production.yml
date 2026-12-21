@@ -145,3 +145,5 @@ jobs:
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path godot --quit-after 5
       - name: Verify every building type has distinct multi-part geometry
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path godot --script res://tests/building_catalog_smoke.gd
+      - name: Verify native 11-city simulation and trade lifecycle
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path godot --script res://tests/regional_world_smoke.gd
