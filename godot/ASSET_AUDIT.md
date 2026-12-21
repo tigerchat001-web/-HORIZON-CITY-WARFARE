@@ -1,28 +1,30 @@
 # Production GLB and catalogue-thumbnail audit
 
-**Audit basis:** complete recursive Git tree of branch `feature/11-city-production-world`, checked 2026-12-22.
+**Audit basis:** recursive Git tree of `feature/11-city-production-world`, checked 2026-12-22.
 
-## Findings
+## Current repository evidence
 
 | Requirement | Verified files | Status |
 |---|---:|---|
-| GLB models (.glb) | 0 | BLOCKED |
-| glTF models (.gltf) | 0 | BLOCKED |
-| Catalogue thumbnail images (.png/.jpg/.jpeg/.webp) | 0 | BLOCKED |
-| Per-building model-to-thumbnail manifest | 0 | BLOCKED |
-| Verified asset licences / attribution records | 0 | BLOCKED |
+| Candidate source glTF files | 21 | STAGING ONLY |
+| Production/converted GLB files | 0 | BLOCKED |
+| Image files in candidate folders | 94 | TEXTURES ONLY; not catalogue thumbnails |
+| Exact-model preview PNG files (`*_preview.png`) | 0 | BLOCKED |
+| Reviewed catalogue model-to-thumbnail assignments | 0 | BLOCKED |
 
-There are 83 building types in the current Godot geometry smoke-test list. That test verifies multi-part procedural geometry signatures only. It does **not** prove that final GLB assets exist, that assets are visually distinct under review, or that a thumbnail depicts the exact in-game model.
+The 21 glTF files are unreviewed Poly Haven search candidates. The previous harvester accepted the first search result with a downloadable glTF without checking whether its name matched the requested asset class. The completed run log proves the resulting mismatches: for example, a helicopter query returned a military crate, a hospital query returned a medical box, and a school query returned a school desk. These are not valid building/vehicle models and must not be assigned to the catalogue.
+
+The harvester has now been changed to fail closed on semantic name/slug matching, quarantine legacy mismatches, and avoid converting rejected candidates. The Blender converter now requires mesh geometry, exports GLB, and renders a review PNG from the same imported model. These changes are committed to the feature branch; the new GitHub Actions run must complete before their execution is verified.
 
 ## Release gate
 
-Do not mark the asset requirement complete until every catalogue building has:
-1. A dedicated GLB with a unique content hash and valid glTF structure.
+Do not mark the asset requirement complete until every catalogue building/vehicle type has:
+1. A dedicated GLB with valid structure, mesh geometry, and a unique geometry/content hash.
 2. A recorded source and licence/attribution.
-3. A thumbnail rendered from that exact imported GLB, not a generic illustration or a different model.
+3. A thumbnail rendered from that exact GLB, not a generic illustration or a different model.
 4. A manifest entry linking catalogue key, model path, SHA-256, thumbnail path, and licence.
-5. Successful Godot import plus visual review of the model and its thumbnail.
+5. Successful Godot import plus visual review confirming the model actually depicts the requested building or vehicle.
 
-Helicopters, aircraft, ships, factories, ports, military installations, and all other catalogue types must be represented by their actual dedicated assets; a procedural fallback is not evidence of delivery.
+Helicopters, aircraft, ships, factories, ports, military installations, and all other catalogue types require their own suitable assets. A related prop (crate, desk, box, lamp, or crane) is not an acceptable substitute for the complete requested model.
 
-**Conclusion: asset gate remains BLOCKED. No production GLB or thumbnail has been claimed or fabricated in this audit.**
+**Conclusion: production asset gate remains BLOCKED. The 21 staged glTFs are not counted as delivered models; the 94 image files are not counted as thumbnails.**
