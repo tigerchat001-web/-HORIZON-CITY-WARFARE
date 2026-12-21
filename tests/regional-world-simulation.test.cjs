@@ -57,6 +57,7 @@ test("creates only valid direct-neighbour routes and charges the treasury", () =
   assert.equal(game.regional.routes.length, 1);
   assert.equal(api.createRoute(0, 1, "road").ok, false);
   assert.equal(api.createRoute(0, 10, "road").ok, false);
+  assert.equal(api.createRoute(0, 2, "air").ok, false);
 });
 
 test("trade requires a route and transfers goods with an auditable transaction", () => {
@@ -88,4 +89,12 @@ test("route creation rejects non-owned origin and invalid trade goods", () => {
   assert.equal(api.createRoute(0, 1, "road").ok, true);
   assert.equal(api.trade(0, 1, "unknown", 2).ok, false);
   assert.equal(api.trade(0, 1, "food", 501).ok, false);
+});
+
+test("trade enforces route cargo capacity and buyer solvency", () => {
+  const { api, game } = harness();
+  assert.equal(api.createRoute(0, 1, "road").ok, true);
+  assert.equal(api.trade(0, 1, "food", 11).ok, false);
+  game.cities[1].region.treasury = 0;
+  assert.equal(api.trade(0, 1, "food", 5).ok, false);
 });
