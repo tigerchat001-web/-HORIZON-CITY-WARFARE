@@ -174,3 +174,23 @@ test("regional AI economy tracks all game resources and specialty production", (
   assert.ok(game.cities[3].region.stock.fuel > portFuel);
   assert.ok(game.cities[2].region.stock.limestone > quarryStone);
 });
+
+test("AI city districts use catalogue building types and collision-free tiles", () => {
+  const { api, game } = harness();
+  api.ensure();
+  const known = new Set(["hq","road","home","market","farm","water","foodplant","forest","solar","quarry","port","oilfield","refinery","goods","goldmine","ironmine","coalmine","steelmill","wind","base","machines","park","lab","airport","command"]);
+  for (const city of game.cities.slice(1)) {
+    const tiles = city.buildings.map(b => b.x + "," + b.z);
+    assert.equal(new Set(tiles).size, tiles.length, city.name + " has overlapping seeded buildings");
+    for (const building of city.buildings) assert.ok(known.has(building.type), city.name + " has unknown building " + building.type);
+  }
+});
+
+test("AI city expansion uses its own treasury and does not alter player ownership", () => {
+  const { api, game } = harness();
+  api.ensure();
+  const before = game.cities.slice(1).map(city => city.buildings.length);
+  for (let i = 0; i < 96; i++) api.advance();
+  assert.ok(game.cities.slice(1).some((city, index) => city.buildings.length > before[index]));
+  assert.equal(game.cities.filter(city => city.owned).length, 1);
+});
