@@ -58,10 +58,22 @@ static func create_world() -> Dictionary:
 				{"type":"command","x":13,"z":17,"level":1,"active":true}
 			]
 		elif i > 0:
+			var road_type := "road"
+			match i:
+				3, 5, 9:
+					road_type = "road_coastal"
+				4:
+					road_type = "road_dirt"
+				6:
+					road_type = "road_mountain"
+				7:
+					road_type = "road_industrial"
+				8:
+					road_type = "road_snow"
 			for road_x in range(7,15):
-				city.buildings.append({"type":"road","x":road_x,"z":16,"level":1,"active":true})
+				city.buildings.append({"type":road_type,"x":road_x,"z":16,"level":1,"active":true})
 			for road_z in range(12,16):
-				city.buildings.append({"type":"road","x":10,"z":road_z,"level":1,"active":true})
+				city.buildings.append({"type":road_type,"x":10,"z":road_z,"level":1,"active":true})
 			city.buildings.append({"type":"hq","x":10,"z":11,"level":1,"active":true})
 			city.buildings.append({"type":"home","x":8,"z":15,"level":1,"active":true})
 			city.buildings.append({"type":"market","x":9,"z":15,"level":1,"active":true})
@@ -218,7 +230,7 @@ static func advance_shipments(world: Dictionary) -> void:
 		world.total_trade=int(world.total_trade)+int(shipment.value)
 
 static func build_player_building(world: Dictionary, kind: String, x: int, z: int) -> Dictionary:
-	if not validate_world(world) or not ["home","farm","solar","road","market","hospital","port","airport","base"].has(kind):
+	if not validate_world(world) or not ["home","farm","solar","road","road_avenue","road_highway","road_dirt","road_bridge","road_snow","road_industrial","road_coastal","runway","market","hospital","port","airport","base"].has(kind):
 		return {"ok":false,"reason":"Unsupported building type."}
 	if x<0 or x>=26 or z<0 or z>=26:
 		return {"ok":false,"reason":"Building coordinates are outside the city grid."}
@@ -231,6 +243,14 @@ static func build_player_building(world: Dictionary, kind: String, x: int, z: in
 		"farm":{"cash":170,"steel":1,"cement":2},
 		"solar":{"cash":350,"steel":10,"cement":5},
 		"road":{"cash":15,"steel":0,"cement":0},
+		"road_avenue":{"cash":45,"steel":3,"cement":2},
+		"road_highway":{"cash":90,"steel":8,"cement":5},
+		"road_dirt":{"cash":8,"steel":0,"cement":0},
+		"road_bridge":{"cash":180,"steel":18,"cement":12},
+		"road_snow":{"cash":55,"steel":4,"cement":3},
+		"road_industrial":{"cash":65,"steel":10,"cement":5},
+		"road_coastal":{"cash":85,"steel":8,"cement":8},
+		"runway":{"cash":260,"steel":25,"cement":30},
 		"market":{"cash":280,"steel":8,"cement":12},
 		"hospital":{"cash":380,"steel":15,"cement":15},
 		"port":{"cash":750,"steel":35,"cement":40},
