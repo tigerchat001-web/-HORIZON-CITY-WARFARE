@@ -259,7 +259,6 @@
   game.regional.tick++;
   if(game.regional.tick%4!==0)return;
   simulateAI();
-  if(game.regional.tick%24===0)simulateAITrade();
   game.regional.routes.forEach(r=>{if(r.status==="active"){r.progress++;if(r.progress>=(r.mode==="sea"?8:r.mode==="rail"?5:3))r.progress=0;}});
   game.regional.shipments.forEach(s=>{s.remaining--;});
   const arrived=game.regional.shipments.filter(s=>s.remaining<=0);
@@ -275,6 +274,7 @@
   });
   game.regional.shipments=game.regional.shipments.filter(s=>s.remaining>0);
   if(arrived.length)save(true);
+  if(game.regional.tick%24===0)simulateAITrade();
   if(game.regional.tick%96===0){
    aiExpansion();
    const candidates=game.cities.filter(c=>!c.owned);
