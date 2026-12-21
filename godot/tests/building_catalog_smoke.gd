@@ -2,7 +2,7 @@ extends SceneTree
 
 const FACTORY = preload("res://scripts/building_factory.gd")
 const TYPES := [
-	"hq", "road", "rail", "station", "bus", "home", "tower", "apartment", "market", "park",
+	"hq", "road", "road_avenue", "road_highway", "road_dirt", "road_bridge", "road_snow", "road_industrial", "road_coastal", "runway", "rail", "station", "bus", "home", "tower", "apartment", "market", "park",
 	"hospital", "medical", "clinic", "ambulance", "stadium",
 	"ironmine", "coalmine", "coppermin", "goldmine", "oilfield", "quarry", "forest",
 	"steelmill", "cement", "refinery", "electronics", "machines", "vehicleFactory", "coalplant", "defence", "command", "lab",
