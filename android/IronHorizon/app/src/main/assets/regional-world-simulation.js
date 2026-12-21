@@ -32,15 +32,15 @@
   const core=[{type:"hq",x:10,z:11,level:1,active:true},{type:"home",x:8,z:15,level:1,active:true},{type:"market",x:9,z:15,level:1,active:true},{type:"home",x:11,z:15,level:1,active:true}];
   const special=[
    ["farm","water","foodplant","forest","solar"],
-   ["quarry","water","farm","market","port"],
+   ["quarry","riverHydro","farm","market","port"],
    ["port","oilfield","refinery","goods","solar"],
-   ["goldmine","ironmine","solar","farm","market"],
-   ["ironmine","coalmine","steelmill","wind","base"],
-   ["port","farm","park","solar","water"],
+   ["goldmine","desertBazaar","oasisFarm","duneSolar","sandworks"],
+   ["ironmine","coalmine","steelmill","mountainFort","wind"],
+   ["port","farm","resort","coastResearch","water"],
    ["ironmine","coalmine","steelmill","machines","base"],
-   ["lab","wind","water","lab","base"],
-   ["port","port","refinery","airport","base"],
-   ["lab","command","solar","market","base"]
+   ["snowLab","wind","water","lab","base"],
+   ["port","shipyard","refinery","airport","navalBase"],
+   ["capitalForum","command","solar","market","university"]
   ][i-1]||["farm","market","solar","water","base"];
   const coords=[[7,15],[12,15],[8,17],[9,17],[11,17]];
   const additions=special.map((type,j)=>({type:type,x:coords[j][0],z:coords[j][1],level:1,active:true}));
