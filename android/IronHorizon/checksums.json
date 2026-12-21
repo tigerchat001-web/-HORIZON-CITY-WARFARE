@@ -1,0 +1,16 @@
+{
+  ".github/workflows/android.yml": "819772535b63ad911ef412304c4272ca91838e6df4af71b2c751a961a85f27bb",
+  "README.md": "ea4d6ba4a600d87af2ee999270fdd4dbef540fe19de1dc123d4b06020e7d047a",
+  "app/build.gradle": "9b6ba4e61441c94f2b7072ae17810817aba307642b58d3c6584f5e1f7eff81da",
+  "app/src/main/AndroidManifest.xml": "a3824a6b254cfe6241f966a01a35ee4e8a956338adb3855ee5083c59edbf12c9",
+  "app/src/main/assets/THREE-LICENSE.txt": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+  "app/src/main/assets/game.js": "440667eebf81b1b80c6693d1656b3d7a318ee68c128988c10d23e9af85e48e6f",
+  "app/src/main/assets/index.html": "20fcd79ee61e2c696bbfa9a749265f51740ab8a858f0c63fa0c8a70dc3663a3e",
+  "app/src/main/assets/three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+  "app/src/main/java/com/ironhorizon/empire/MainActivity.java": "7da4b851b945a9c51a4e7a9b3f04a6ba710bcb619c22e7e9bf931c96e8a175db",
+  "app/src/main/res/drawable/game_icon.xml": "c2f36e303db8242411695c37520b8e8e046e7c4a4941bb98f26090663a7dbbe3",
+  "app/src/main/res/values/styles.xml": "a173a286a500a6ebfbb6680423d32f388dab5233f6c988b34b6d7fa00d5dc4a3",
+  "build.gradle": "ae046bd29afaef5badaae189143151d12dbb327316a0f8eddbd81d9405b64b14",
+  "gradle.properties": "c05c91f7bdd6261b264a84c7e4b8d9cd99b054821a69e1add26f72b94e0c54db",
+  "settings.gradle": "5c16f607174934f73ddca60988ef209820d20865c17d573d1f0088a4292daa21"
+}

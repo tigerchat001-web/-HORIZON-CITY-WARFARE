@@ -1,0 +1,11 @@
+# Android / Gradle outputs
+**/.gradle/
+**/build/
+**/local.properties
+*.apk
+*.aab
+
+# Python and OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
