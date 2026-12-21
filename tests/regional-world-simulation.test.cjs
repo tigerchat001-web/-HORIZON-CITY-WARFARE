@@ -158,3 +158,17 @@ test("AI cities create trade routes and settle inter-city cargo", () => {
   assert.ok(buyer.region.stock.food > 0);
   assert.ok(seller.region.treasury > sellerBefore - 350);
 });
+
+test("regional AI economy tracks all game resources and specialty production", () => {
+  const { api, game } = harness();
+  api.ensure();
+  const required = ["food","water","iron","coal","steel","fuel","timber","crops","electronics","machinery","copper","oil","limestone","cement","gold","goods"];
+  for (const city of game.cities) {
+    for (const resource of required) assert.ok(Object.hasOwn(city.region.stock, resource), city.name + " missing " + resource);
+  }
+  const portFuel = game.cities[3].region.stock.fuel;
+  const quarryStone = game.cities[2].region.stock.limestone;
+  api.simulateAI();
+  assert.ok(game.cities[3].region.stock.fuel > portFuel);
+  assert.ok(game.cities[2].region.stock.limestone > quarryStone);
+});
