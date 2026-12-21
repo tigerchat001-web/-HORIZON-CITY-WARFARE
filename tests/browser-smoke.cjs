@@ -1,0 +1,95 @@
+"use strict";
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8"
+};
+
+async function main() {
+  const server = http.createServer((req, res) => {
+    let pathname;
+    try { pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname); }
+    catch { res.writeHead(400).end(); return; }
+    const file = path.resolve(root, "." + pathname);
+    if (!file.startsWith(root + path.sep) && file !== root) {
+      res.writeHead(403).end(); return;
+    }
+    fs.stat(file, (error, stat) => {
+      if (error || !stat.isFile()) { res.writeHead(404).end("Not found"); return; }
+      res.writeHead(200, { "content-type": mime[path.extname(file)] || "application/octet-stream" });
+      fs.createReadStream(file).pipe(res);
+    });
+  });
+
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  let browser;
+  try {
+    browser = await chromium.launch({
+      headless: true,
+      args: [
+        "--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl",
+        "--ignore-gpu-blocklist", "--disable-dev-shm-usage"
+      ]
+    });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.goto("http://127.0.0.1:" + address.port + "/index.html", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !!window.IHRegional && window.IHRegional.ensure(), null, { timeout: 30000 });
+
+    const initial = await page.evaluate(() => {
+      window.world();
+      return {
+        cities: window.IHRegional.metadata.length,
+        rows: document.querySelectorAll(".ih-city-row").length,
+        seededAI: game.cities.slice(1).every(city => city.buildings.length >= 10),
+        canvas: document.querySelectorAll("canvas").length
+      };
+    });
+    if (initial.cities !== 11 || initial.rows !== 11 || !initial.seededAI || initial.canvas < 1) {
+      throw new Error("Initial browser world check failed: " + JSON.stringify(initial));
+    }
+
+    const trade = await page.evaluate(() => {
+      const route = window.IHRegional.createRoute(0, 1, "road");
+      if (!route.ok) throw new Error("Route creation failed: " + route.reason);
+      const shipment = window.IHRegional.trade(0, 1, "food", 5);
+      if (!shipment.ok || shipment.status !== "in_transit") throw new Error("Trade dispatch failed: " + (shipment.reason || "unexpected state"));
+      for (let i = 0; i < 12; i++) window.IHRegional.advance();
+      if (game.regional.shipments.length !== 0 || game.regional.totalTrade !== 5) {
+        throw new Error("Cargo did not settle after transit");
+      }
+      save(true);
+      return { routeCount: game.regional.routes.length, trade: game.regional.totalTrade };
+    });
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !!window.IHRegional && window.IHRegional.ensure(), null, { timeout: 30000 });
+    const restored = await page.evaluate(() => ({
+      routes: game.regional.routes.length,
+      trade: game.regional.totalTrade,
+      cities: window.IHRegional.metadata.length
+    }));
+    if (restored.routes !== trade.routeCount || restored.trade !== 5 || restored.cities !== 11) {
+      throw new Error("Saved world did not restore correctly: " + JSON.stringify(restored));
+    }
+    if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
+    process.stdout.write(JSON.stringify({ initial, trade, restored, pageErrors }) + "\n");
+  } finally {
+    if (browser) await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
