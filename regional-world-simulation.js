@@ -14,7 +14,7 @@
   {x:48,y:42,n:[3,6,7,10],mode:"sea",specialty:"Ocean shipping"},
   {x:39,y:7,n:[7,8,9],mode:"rail",specialty:"Federal capital"}
  ];
- const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machinery"];
+ const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machines"];
  const PRICES={food:8,water:2,iron:5,coal:5,steel:15,fuel:12,timber:5,crops:4,electronics:25,machinery:45};
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const num=(v,d)=>Number.isFinite(Number(v))?Number(v):(d||0);
@@ -37,7 +37,7 @@
    ["goldmine","ironmine","solar","farm","market"],
    ["ironmine","coalmine","steelmill","wind","base"],
    ["port","farm","park","solar","water"],
-   ["ironmine","coalmine","steelmill","machinery","base"],
+   ["ironmine","coalmine","steelmill","machines","base"],
    ["lab","wind","water","lab","base"],
    ["port","port","refinery","airport","base"],
    ["lab","command","solar","market","base"]
@@ -66,15 +66,26 @@
  }
  function ensure(){
   if(typeof game==="undefined"||!Array.isArray(game.cities)||game.cities.length!==11)return false;
-  if(!game.regional||game.regional.version!==VERSION)game.regional={version:VERSION,tick:0,routes:[],shipments:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
+  if(!game.regional)game.regional={version:VERSION,tick:0,routes:[],shipments:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
+  game.regional.version=VERSION;
+  if(!Number.isFinite(Number(game.regional.tick)))game.regional.tick=0;
+  if(!Array.isArray(game.regional.routes))game.regional.routes=[];
   if(!Array.isArray(game.regional.shipments))game.regional.shipments=[];
+  if(!Array.isArray(game.regional.history))game.regional.history=[];
+  if(!game.regional.diplomacy||typeof game.regional.diplomacy!=="object")game.regional.diplomacy={treaties:[]};
+  if(!Array.isArray(game.regional.diplomacy.treaties))game.regional.diplomacy.treaties=[];
+  if(!Number.isFinite(Number(game.regional.totalTrade)))game.regional.totalTrade=0;
+  if(!Number.isFinite(Number(game.regional.worldStability)))game.regional.worldStability=78;
   game.cities.forEach((c,i)=>{
+   if(!Array.isArray(c.buildings))c.buildings=[];
    if(!c.region)c.region=region(c,i);
    seedCity(c,i);
    const d=region(c,i);
    Object.keys(d).forEach(k=>{if(c.region[k]===undefined)c.region[k]=d[k];});
-   if(!c.region.stock)c.region.stock=d.stock;
-   if(!c.region.ai)c.region.ai=d.ai;
+   if(!c.region.stock)c.region.stock={};
+   Object.keys(d.stock).forEach(k=>{if(c.region.stock[k]===undefined)c.region.stock[k]=d.stock[k];});
+   if(!c.region.ai)c.region.ai={};
+   Object.keys(d.ai).forEach(k=>{if(c.region.ai[k]===undefined)c.region.ai[k]=d.ai[k];});
    if(!Array.isArray(c.region.neighbors))c.region.neighbors=d.neighbors;
    if(!Array.isArray(c.region.routes))c.region.routes=[];
    c.region.treasury=Math.max(0,num(c.region.treasury,d.treasury));
