@@ -381,12 +381,42 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		_add_cylinder(root, "TankB", Vector3(0.55, 0.58, 0.48), 0.28, 1.1, METAL)
 		_add_box(root, "PipeRun", Vector3(-0.05, 0.82, 0.6), Vector3(1.3, 0.1, 0.1), YELLOW)
 		_add_cylinder(root, "Vent", Vector3(-0.9, 1.08, -0.3), 0.12, 0.48, ROOF)
-	elif kind in ["ironmine", "coalmine", "coppermin", "goldmine", "quarry", "oilfield"]:
-		_add_box(root, "ProcessingShed", Vector3(-0.55, 0.35, 0), Vector3(1.0, 0.7, 0.9), CONCRETE)
-		_add_box(root, "HeadframeLeft", Vector3(0.45, 0.85, -0.3), Vector3(0.12, 1.7, 0.12), METAL)
-		_add_box(root, "HeadframeRight", Vector3(0.95, 0.85, -0.3), Vector3(0.12, 1.7, 0.12), METAL)
-		_add_box(root, "HeadframeTop", Vector3(0.7, 1.7, -0.3), Vector3(0.72, 0.12, 0.12), YELLOW)
-		_add_box(root, "Conveyor", Vector3(0.3, 0.42, 0.62), Vector3(1.5, 0.12, 0.22), ROOF)
+	elif kind == "ironmine":
+		_add_box(root, "OreCrusherHouse", Vector3(-0.65, 0.42, 0), Vector3(1.05, 0.84, 1.0), CONCRETE)
+		_add_box(root, "OreShaftTower", Vector3(0.55, 0.95, -0.3), Vector3(0.16, 1.9, 0.16), METAL)
+		_add_box(root, "HeadframeBeam", Vector3(0.55, 1.92, -0.3), Vector3(0.9, 0.14, 0.16), YELLOW)
+		_add_cylinder(root, "OreHoistWheel", Vector3(0.55, 1.95, -0.3), 0.32, 0.12, RED)
+		_add_box(root, "IronOreConveyor", Vector3(0.1, 0.4, 0.68), Vector3(1.8, 0.12, 0.24), ROOF)
+	elif kind == "coalmine":
+		_add_box(root, "CoalWashery", Vector3(-0.55, 0.38, 0), Vector3(1.2, 0.76, 1.15), Color("#4d5558"))
+		_add_box(root, "CoalTippleTower", Vector3(0.75, 0.85, -0.35), Vector3(0.55, 1.7, 0.55), ROOF)
+		_add_box(root, "TippleChute", Vector3(0.75, 0.28, 0.45), Vector3(0.7, 0.12, 0.8), METAL, Vector3(deg_to_rad(-24), 0, 0))
+		_add_cylinder(root, "CoalSilo", Vector3(-0.95, 0.85, -0.62), 0.32, 1.7, Color("#34383a"))
+		_add_box(root, "CoalBunker", Vector3(0.1, 0.2, 0.82), Vector3(0.85, 0.4, 0.42), Color("#292d2f"))
+	elif kind == "coppermin":
+		_add_box(root, "CopperConcentrator", Vector3(-0.6, 0.4, 0), Vector3(1.2, 0.8, 1.0), Color("#a56d4c"))
+		_add_cylinder(root, "FlotationCellA", Vector3(0.55, 0.35, -0.45), 0.34, 0.7, GLASS)
+		_add_cylinder(root, "FlotationCellB", Vector3(1.15, 0.35, -0.45), 0.34, 0.7, GLASS)
+		_add_box(root, "CopperPipeBridge", Vector3(0.75, 0.92, 0.1), Vector3(1.3, 0.12, 0.12), RED)
+		_add_box(root, "ConcentrateShed", Vector3(0.2, 0.28, 0.75), Vector3(0.8, 0.56, 0.4), YELLOW)
+	elif kind == "goldmine":
+		_add_box(root, "GoldMill", Vector3(-0.6, 0.4, 0), Vector3(1.1, 0.8, 1.0), YELLOW)
+		_add_cylinder(root, "BallMillDrum", Vector3(0.55, 0.48, 0.1), 0.42, 1.25, METAL)
+		_add_box(root, "LeachTankA", Vector3(0.95, 0.78, -0.62), Vector3(0.42, 1.1, 0.42), Color("#b18b36"))
+		_add_box(root, "LeachTankB", Vector3(1.35, 0.78, -0.62), Vector3(0.42, 1.1, 0.42), Color("#b18b36"))
+		_add_box(root, "GoldOreFeed", Vector3(0.1, 0.18, 0.75), Vector3(1.6, 0.12, 0.2), ROOF)
+	elif kind == "quarry":
+		_add_box(root, "StoneCrusher", Vector3(-0.55, 0.42, 0), Vector3(1.0, 0.84, 0.9), CONCRETE)
+		_add_box(root, "AggregateScreener", Vector3(0.7, 0.62, -0.35), Vector3(1.1, 0.18, 0.9), YELLOW, Vector3(deg_to_rad(-12), 0, 0))
+		_add_cylinder(root, "RockStockpileA", Vector3(-0.75, 0.18, 0.85), 0.42, 0.36, Color("#887b68"))
+		_add_cylinder(root, "RockStockpileB", Vector3(0.15, 0.18, 0.85), 0.32, 0.36, Color("#9a8a72"))
+		_add_box(root, "QuarryConveyor", Vector3(0.95, 0.3, 0.6), Vector3(1.3, 0.12, 0.2), ROOF)
+	elif kind == "oilfield":
+		_add_box(root, "PumpControlCabin", Vector3(-0.75, 0.3, 0), Vector3(0.8, 0.6, 0.8), WHITE)
+		_add_box(root, "DerrickMast", Vector3(0.55, 0.95, -0.2), Vector3(0.12, 1.9, 0.12), RED)
+		_add_box(root, "DerrickCrossbeam", Vector3(0.55, 1.75, -0.2), Vector3(0.85, 0.12, 0.12), METAL)
+		_add_box(root, "PumpJackBase", Vector3(0.65, 0.16, 0.75), Vector3(1.0, 0.24, 0.35), CONCRETE)
+		_add_box(root, "PumpJackBeam", Vector3(0.65, 0.85, 0.75), Vector3(1.25, 0.12, 0.12), YELLOW, Vector3(0, 0, deg_to_rad(-18)))
 	elif kind == "police":
 		_add_box(root, "OperationsWing", Vector3(-0.35, 0.42, 0), Vector3(1.25, 0.84, 1.0), Color("#9eafb3"))
 		_add_box(root, "GarageWing", Vector3(0.75, 0.34, 0), Vector3(0.8, 0.68, 1.05), ROOF)
