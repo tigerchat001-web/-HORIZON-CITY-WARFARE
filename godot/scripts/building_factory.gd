@@ -93,6 +93,12 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		for side in [-1, 1]:
 			_add_box(root, "SnowBank_%d" % side, Vector3(0, 0.18, side * 0.52), Vector3(3.0, 0.18, 0.18), WHITE)
 			_add_box(root, "SnowMarker_%d" % side, Vector3(-1.2, 0.55, side * 0.63), Vector3(0.05, 0.8, 0.05), RED)
+	elif kind == "road_mountain":
+		_add_box(root, "MountainRoadCut", Vector3(0, 0.05, 0), Vector3(3.0, 0.1, 0.95), Color("#555b5e"))
+		for side in [-1, 1]:
+			_add_box(root, "MountainRetainingWall_%d" % side, Vector3(0, 0.35, side * 0.58), Vector3(3.0, 0.62, 0.12), Color("#827d72"))
+			_add_box(root, "MountainSafetyRail_%d" % side, Vector3(0, 0.72, side * 0.68), Vector3(3.0, 0.08, 0.08), YELLOW)
+		_add_box(root, "MountainCenterLine", Vector3(0, 0.12, 0), Vector3(2.8, 0.025, 0.035), WHITE)
 	elif kind == "road_industrial":
 		_add_box(root, "IndustrialRoadSlab", Vector3(0, 0.07, 0), Vector3(3.0, 0.14, 1.0), Color("#343a3d"))
 		for side in [-1, 1]:
