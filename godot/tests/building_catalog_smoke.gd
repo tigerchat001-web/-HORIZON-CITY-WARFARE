@@ -45,4 +45,4 @@ func _geometry_signature(model: Node3D) -> String:
 				dimensions = "%s/%s/%s" % [mesh.top_radius, mesh.bottom_radius, mesh.height]
 			parts.append("%s:%s:%s" % [shape, dimensions, child.position])
 	parts.sort()
-	return "|".join(parts)
+	return PackedStringArray(parts).join("|")
