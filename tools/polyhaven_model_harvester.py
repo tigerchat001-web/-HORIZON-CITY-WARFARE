@@ -7,8 +7,8 @@ API = "https://api.polyhaven.com"
 UA = "IronHorizonAssetHarvester/2.0 (https://github.com/tigerchat001-web/-HORIZON-CITY-WARFARE)"
 ROOT = Path("godot/assets/polyhaven_candidates")
 MANIFEST = ROOT / "candidate_manifest.json"
-MAX_BYTES = int(os.getenv("MAX_MODEL_BYTES", str(40 * 1024 * 1024)))
-RESOLUTIONS = ("2k", "1k", "4k", "8k", "16k", "512")
+MAX_BYTES = int(os.getenv("MAX_MODEL_BYTES", str(50 * 1024 * 1024)))
+RESOLUTIONS = ("1k", "512", "2k", "4k", "8k", "16k")
 
 # Acceptance is deliberately fail-closed. A search hit must name the requested
 # asset class; merely having a downloadable glTF file is never sufficient.
