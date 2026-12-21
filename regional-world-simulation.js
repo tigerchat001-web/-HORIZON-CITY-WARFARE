@@ -33,14 +33,14 @@
   const special=[
    ["farm","water","foodplant","forest","solar"],
    ["quarry","water","farm","market","port"],
-   ["port","oilfield","refinery","warehouse","solar"],
+   ["port","oilfield","refinery","goods","solar"],
    ["goldmine","ironmine","solar","farm","market"],
    ["ironmine","coalmine","steelmill","wind","base"],
-   ["port","farm","resort","solar","water"],
+   ["port","farm","park","solar","water"],
    ["ironmine","coalmine","steelmill","machinery","base"],
-   ["snowLab","wind","water","research","base"],
-   ["port","shipyard","refinery","airport","base"],
-   ["university","parliament","solar","market","base"]
+   ["lab","wind","water","lab","base"],
+   ["port","port","refinery","airport","base"],
+   ["lab","command","solar","market","base"]
   ][i-1]||["farm","market","solar","water","base"];
   const coords=[[7,15],[12,15],[8,17],[9,17],[11,17]];
   const additions=special.map((type,j)=>({type:type,x:coords[j][0],z:coords[j][1],level:1,active:true}));
@@ -51,7 +51,7 @@
    if(c.owned)return;
    const r=c.region;
    if(r.treasury<1800||c.buildings.length>=28)return;
-   const choices=r.ai.policy==="industry"?["ironmine","coalmine","steelmill","wind"]:r.ai.policy==="trade"?["market","port","road","warehouse"]:["farm","water","home","solar"];
+   const choices=r.ai.policy==="industry"?["ironmine","coalmine","steelmill","wind"]:r.ai.policy==="trade"?["market","port","road","goods"]:["farm","water","home","solar"];
    const type=choices[(game.day+i+c.buildings.length)%choices.length];
    const occupied=new Set(c.buildings.map(b=>b.x+","+b.z));
    const spots=[[6,14],[7,14],[12,14],[13,14],[14,15],[7,17],[12,17],[13,17],[14,17],[8,18],[10,18],[12,18]];
