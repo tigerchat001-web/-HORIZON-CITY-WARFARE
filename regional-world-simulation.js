@@ -25,11 +25,51 @@
    relation:c.owned?100:25+i*3,stock:{food:90+i*7,water:120+i*5,iron:30,coal:24,steel:12,fuel:35,timber:25,crops:45,electronics:8,machinery:5},
    tradeVolume:0,lastIncident:"None",ai:{policy:i%3===0?"balanced":i%3===1?"industry":"trade",military:45+i*8,threat:0},routes:[]};
  }
+ function seedCity(c,i){
+  if(i===0||!Array.isArray(c.buildings)||c.buildings.length)return;
+  const roads=[7,8,9,10,11,12,13,14].map(x=>({type:"road",x:x,z:16,level:1,active:true}));
+  roads.push({type:"road",x:10,z:12,level:1,active:true},{type:"road",x:10,z:13,level:1,active:true},{type:"road",x:10,z:14,level:1,active:true},{type:"road",x:10,z:15,level:1,active:true});
+  const core=[{type:"hq",x:10,z:14,level:1,active:true},{type:"home",x:8,z:15,level:1,active:true},{type:"market",x:9,z:15,level:1,active:true},{type:"home",x:11,z:15,level:1,active:true}];
+  const special=[
+   ["farm","water","foodplant","forest","solar"],
+   ["quarry","water","farm","market","port"],
+   ["port","oilfield","refinery","warehouse","solar"],
+   ["goldmine","ironmine","solar","farm","market"],
+   ["ironmine","coalmine","steelmill","wind","base"],
+   ["port","farm","resort","solar","water"],
+   ["ironmine","coalmine","steelmill","machinery","base"],
+   ["snowLab","wind","water","research","base"],
+   ["port","shipyard","refinery","airport","base"],
+   ["university","parliament","solar","market","base"]
+  ][i-1]||["farm","market","solar","water","base"];
+  const coords=[[7,15],[12,15],[8,17],[9,17],[11,17]];
+  const additions=special.map((type,j)=>({type:type,x:coords[j][0],z:coords[j][1],level:1,active:true}));
+  c.buildings=roads.concat(core,additions);
+ }
+ function aiExpansion(){
+  game.cities.forEach((c,i)=>{
+   if(c.owned)return;
+   const r=c.region;
+   if(r.treasury<1800||c.buildings.length>=28)return;
+   const choices=r.ai.policy==="industry"?["ironmine","coalmine","steelmill","wind"]:r.ai.policy==="trade"?["market","port","road","warehouse"]:["farm","water","home","solar"];
+   const type=choices[(game.day+i+c.buildings.length)%choices.length];
+   const occupied=new Set(c.buildings.map(b=>b.x+","+b.z));
+   const spots=[[6,14],[7,14],[12,14],[13,14],[14,15],[7,17],[12,17],[13,17],[14,17],[8,18],[10,18],[12,18]];
+   const spot=spots.find(p=>!occupied.has(p[0]+","+p[1]));
+   if(!spot)return;
+   const cost=type==="steelmill"?420:type==="port"?750:type==="ironmine"?250:180;
+   if(r.treasury<cost)return;
+   r.treasury-=cost;
+   c.buildings.push({type:type,x:spot[0],z:spot[1],level:1,active:true});
+   log(c.name+" imejenga "+type+" kwa bajeti yake.");
+  });
+ }
  function ensure(){
   if(typeof game==="undefined"||!Array.isArray(game.cities)||game.cities.length!==11)return false;
   if(!game.regional||game.regional.version!==VERSION)game.regional={version:VERSION,tick:0,routes:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
   game.cities.forEach((c,i)=>{
    if(!c.region)c.region=region(c,i);
+   seedCity(c,i);
    const d=region(c,i);
    Object.keys(d).forEach(k=>{if(c.region[k]===undefined)c.region[k]=d[k];});
    if(!c.region.stock)c.region.stock=d.stock;
@@ -122,6 +162,7 @@
   simulateAI();
   game.regional.routes.forEach(r=>{if(r.status==="active"){r.progress++;if(r.progress>=(r.mode==="sea"?8:r.mode==="rail"?5:3))r.progress=0;}});
   if(game.regional.tick%96===0){
+   aiExpansion();
    const candidates=game.cities.filter(c=>!c.owned);
    if(candidates.length&&game.day%4===0){
     const c=candidates[game.day% candidates.length],r=c.region;
@@ -181,6 +222,8 @@
    const baseTick=window.tick;
    window.tick=function(){baseTick();regionalTick();};
    window.world=dashboard;
+   const baseInvade=window.invade;
+   if(typeof baseInvade==="function")window.invade=function(i){const previous=game.cities[i].buildings.slice();const wasOwned=game.cities[i].owned;baseInvade(i);if(!wasOwned&&game.cities[i].owned&&previous.length){game.cities[i].buildings=previous;save(true);}};
    window.__IHRegionalInstalled=true;
    log("Mfumo wa kikanda wa miji 11 umeanzishwa.");
    save(true);
