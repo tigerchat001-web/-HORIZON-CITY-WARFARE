@@ -66,7 +66,8 @@
  }
  function ensure(){
   if(typeof game==="undefined"||!Array.isArray(game.cities)||game.cities.length!==11)return false;
-  if(!game.regional||game.regional.version!==VERSION)game.regional={version:VERSION,tick:0,routes:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
+  if(!game.regional||game.regional.version!==VERSION)game.regional={version:VERSION,tick:0,routes:[],shipments:[],history:[],diplomacy:{treaties:[]},totalTrade:0,worldStability:78};
+  if(!Array.isArray(game.regional.shipments))game.regional.shipments=[];
   game.cities.forEach((c,i)=>{
    if(!c.region)c.region=region(c,i);
    seedCity(c,i);
