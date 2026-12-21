@@ -42,6 +42,10 @@ test("initializes persistent regional data for all eleven cities", () => {
   assert.equal(game.cities.length, 11);
   assert.equal(game.cities.filter(c => c.region && c.region.neighbors.length).length, 11);
   assert.equal(game.regional.version, 1);
+  assert.ok(game.cities.slice(1).every(city => city.buildings.length >= 10));
+  const seededCounts = game.cities.slice(1).map(city => city.buildings.length);
+  api.ensure();
+  assert.deepEqual(game.cities.slice(1).map(city => city.buildings.length), seededCounts);
 });
 
 test("creates only valid direct-neighbour routes and charges the treasury", () => {
