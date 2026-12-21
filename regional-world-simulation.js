@@ -131,15 +131,24 @@
   game.cities.forEach(c=>{
    const r=c.region,p=Math.max(0,num(c.population));
    if(c.owned){r.income=Math.max(0,num(c.income));r.expenses=c.buildings.length*.025+Object.values(c.army||{}).reduce((s,n)=>s+num(n),0)*.04;r.treasury=Math.max(0,r.treasury+r.income*.02-r.expenses);return;}
-   const industry=r.ai.policy==="industry"?1.3:1;
    const tradeBonus=r.ai.policy==="trade"?1.35:1;
-   const foodMade=Math.max(.4,p/115*(r.ai.policy==="balanced"?1:.7));
-   const waterMade=Math.max(.6,p/95);
-   const production=(.8+c.level*.12)*(r.ai.policy==="industry"?1.8:1);
+   const count=types=>c.buildings.filter(b=>types.includes(b.type)).length;
+   const foodMade=Math.max(.4,p/34*(r.ai.policy==="balanced"?1:.9))+count(["farm"])*2.5+count(["foodplant"])*1.4;
+   const waterMade=Math.max(.6,p/28)+count(["water"])*3;
+   const industrial=(.8+c.level*.12)*(r.ai.policy==="industry"?1.8:1);
+   const ironMade=count(["ironmine","coppermin"])*1.5+industrial*.12;
+   const coalMade=count(["coalmine"])*1.5;
+   const steelMade=count(["steelmill"])*.8;
+   const fuelMade=count(["refinery"])*.8+industrial*.15;
    r.stock.food=clamp(num(r.stock.food)+foodMade-p*.022,0,9999);
    r.stock.water=clamp(num(r.stock.water)+waterMade-p*.028,0,9999);
-   r.stock.fuel=clamp(num(r.stock.fuel)+production*.15-p*.0045,0,9999);
-   r.stock.iron=clamp(num(r.stock.iron)+production*.12,0,9999);
+   r.stock.fuel=clamp(num(r.stock.fuel)+fuelMade-p*.0045,0,9999);
+   r.stock.iron=clamp(num(r.stock.iron)+ironMade,0,9999);
+   r.stock.coal=clamp(num(r.stock.coal)+coalMade,0,9999);
+   r.stock.steel=clamp(num(r.stock.steel)+steelMade,0,9999);
+   r.stock.timber=clamp(num(r.stock.timber)+count(["forest"])*1.2,0,9999);
+   r.stock.electronics=clamp(num(r.stock.electronics)+count(["electronics"])*.4,0,9999);
+   r.stock.machinery=clamp(num(r.stock.machinery)+count(["machines"])*.3,0,9999);
    r.stock.crops=clamp(num(r.stock.crops)+foodMade*.45,0,9999);
    const tax=p*(.035+c.level*.0015),tradeIncome=r.stock.food>20&&r.stock.water>20?tradeBonus*(8+c.level*1.4):2;
    const wages=p*.012,upkeep=8+c.level*1.8+r.ai.military*.035;
