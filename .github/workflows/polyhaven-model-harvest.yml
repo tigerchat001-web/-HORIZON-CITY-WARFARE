@@ -33,13 +33,14 @@ jobs:
       - name: Install Blender for GLB conversion
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
+          blender --background --python-expr "import numpy; print('NUMPY_READY', numpy.__version__)"
       - name: Check Python syntax
         run: python3 -m py_compile tools/polyhaven_model_harvester.py tools/convert_candidates_to_glb.py
       - name: Discover and download CC0 candidates
         run: python3 tools/polyhaven_model_harvester.py
       - name: Convert downloaded glTF models to binary GLB
-        run: blender --background --python tools/convert_candidates_to_glb.py
+        run: PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" blender --background --python tools/convert_candidates_to_glb.py
       - uses: actions/upload-artifact@v4
         with:
           name: polyhaven-model-candidates
