@@ -232,7 +232,7 @@ static func advance_shipments(world: Dictionary) -> void:
 		world.total_trade=int(world.total_trade)+int(shipment.value)
 
 static func build_player_building(world: Dictionary, kind: String, x: int, z: int) -> Dictionary:
-	if not validate_world(world) or not ["home","farm","solar","road","road_avenue","road_highway","road_dirt","road_bridge","road_snow","road_industrial","road_coastal","runway","market","hospital","port","airport","base"].has(kind):
+	if not validate_world(world) or not ["home","farm","solar","road","road_avenue","road_highway","road_dirt","road_bridge","road_mountain","road_snow","road_industrial","road_coastal","runway","market","hospital","port","airport","base"].has(kind):
 		return {"ok":false,"reason":"Unsupported building type."}
 	if x<0 or x>=26 or z<0 or z>=26:
 		return {"ok":false,"reason":"Building coordinates are outside the city grid."}
@@ -249,6 +249,7 @@ static func build_player_building(world: Dictionary, kind: String, x: int, z: in
 		"road_highway":{"cash":90,"steel":8,"cement":5},
 		"road_dirt":{"cash":8,"steel":0,"cement":0},
 		"road_bridge":{"cash":180,"steel":18,"cement":12},
+		"road_mountain":{"cash":55,"steel":4,"cement":4},
 		"road_snow":{"cash":55,"steel":4,"cement":3},
 		"road_industrial":{"cash":65,"steel":10,"cement":5},
 		"road_coastal":{"cash":85,"steel":8,"cement":8},
