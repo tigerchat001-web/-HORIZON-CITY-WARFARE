@@ -1,98 +1,49 @@
-# Iron Horizon: Empire at War
+# Iron Horizon — Android build
 
-Standalone Android 3D strategy development game.
+The Android application is a WebView host for the same Iron Horizon game shipped on the web.
 
-## Included
+## Source of truth
 
-- Three playable campaign missions
-- 19 building types including headquarters and roads
-- Five military unit classes
-- Ground navigation
-- Economy simulation
-- Building upgrades
-- Research
-- Enemy waves
-- Day and night
-- Local save data
-- Android WebView host
-- Offline Three.js resources
+The production game source lives at the repository root:
 
-## Browser testing
+- index.html
+- city-expansion.js
+- gameplay-systems.js
+- regional-world-simulation.js
+- vendor/three.min.js
 
-From the project root:
+The matching files under app/src/main/assets/ are synchronized copies. The root GitHub Actions workflow compares them byte-for-byte before building the APK. Update the root source first, then synchronize the Android assets in the same pull request.
 
-    python -m http.server 8080 --directory app/src/main/assets
+## Local validation
 
-Open:
+From the repository root:
 
-    http://localhost:8080
+    npm install
+    npx playwright install --with-deps chromium
+    npm run test:regional
+    npm run test:browser
 
 ## Android requirements
 
-- Android Studio
-- Android SDK Platform 35
 - JDK 17
+- Android SDK Platform 35
+- Android Build Tools 35.0.0
 - Gradle 8.10.2
 
-Create a Gradle wrapper if necessary:
+Build a debug APK from the repository root:
 
-    gradle wrapper --gradle-version 8.10.2
+    gradle -p android/IronHorizon assembleDebug --no-daemon
 
-Compile a debug APK:
+APK output:
 
-    ./gradlew assembleDebug
+    android/IronHorizon/app/build/outputs/apk/debug/app-debug.apk
 
-Windows:
+## Automated validation and artifact
 
-    gradlew.bat assembleDebug
+The root workflow .github/workflows/android-production.yml runs JavaScript syntax checks, regional simulation tests, a headless Chromium gameplay/save smoke test, Android asset parity checks, and a debug APK build. Successful runs upload iron-horizon-debug-apk as a 14-day GitHub Actions artifact.
 
-APK location:
+## Current release limitations
 
-    app/build/outputs/apk/debug/app-debug.apk
+A successful CI build proves compilation and automated checks only. It does not prove performance or compatibility on every physical Android device. Before a public production release, complete real-device WebView/WebGL testing, long-session memory/performance checks, save migration testing with real player saves, release signing, application identity review, privacy review, and third-party license review.
 
-## Automated build
-
-The repository includes a GitHub Actions workflow.
-
-Push the extracted folder contents to a GitHub repository.
-Open the Actions tab and run the Android build workflow.
-
-Download the APK artifact when compilation succeeds.
-
-## Controls
-
-Drag: pan camera.
-Pinch: zoom.
-Tap buildings: management.
-Tap friendly units: select or deselect.
-Army > Move: issue formation movement.
-Army > Attack: assault enemy headquarters.
-
-## Development status
-
-This is source code for a development game, not an
-independently tested production release.
-
-Known limitations include:
-
-- Simplified combat and navigation
-- No unit-to-unit collision avoidance
-- No multiplayer
-- No cloud saves
-- Single active local campaign save slot
-- Procedural low-poly graphics
-- No professional music or recorded voices
-- Android WebView and WebGL compatibility varies by device
-- Build and game behavior require testing
-
-Before distributing commercially, verify Android target SDK
-requirements, application ID ownership, signing, privacy
-requirements, performance and all third-party licenses.
-
-## Third-party licenses
-
-Three.js is distributed under the MIT license.
-
-See:
-
-    app/src/main/assets/THREE-LICENSE.txt
+The CI artifact is a debug APK, not a signed Play Store release.
