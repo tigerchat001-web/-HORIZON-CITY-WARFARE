@@ -8,6 +8,8 @@ func _initialize() -> void:
 	assert(state.cities.size() == 11)
 	assert(state.cities[0].owned)
 	assert(not state.cities[1].owned)
+	var mission: Dictionary = WORLD.mission_progress(state)
+	assert(mission.level == 1 and mission.complete, "Initial player city must satisfy the first Mayor Tigress marketplace mission")
 	var initial_cash: float = state.cash
 	var initial_steel: float = state.stock.steel
 	var build_result: Dictionary = WORLD.build_player_building(state, "home", 5, 5)
@@ -30,6 +32,8 @@ func _initialize() -> void:
 	WORLD.simulate_day(state)
 	assert(state.tick == 1, "Native regional simulation tick must advance")
 	assert(state.cities[1].region.treasury != before, "AI treasury must respond to income and upkeep")
+	var mission_reward: Dictionary = WORLD.claim_mission(state)
+	assert(mission_reward.ok and state.campaign_level == 2, "Mayor Tigress must advance the campaign and grant its reward")
 	var recruitment: Dictionary = WORLD.recruit_squad(state, "infantry", 1)
 	assert(recruitment.ok, "Army Base must allow recruitment with sufficient resources")
 	var research: Dictionary = WORLD.research_technology(state)
@@ -40,5 +44,5 @@ func _initialize() -> void:
 	assert(WORLD.validate_world(restored) and restored.tick == state.tick, "Saved world must restore all eleven cities")
 	WORLD.advance_ai_expansion(state)
 	WORLD.simulate_ai_trade(state)
-	print("PASS: native 11-city state, player construction, military recruitment, research, route cost, cargo reservation, delivery, AI expansion, AI trade, save/load and AI economy")
+	print("PASS: native 11-city state, player construction, Mayor Tigress campaign, military recruitment, research, route cost, cargo reservation, delivery, AI expansion, AI trade, save/load and AI economy")
 	quit(0)
