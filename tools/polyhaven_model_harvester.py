@@ -131,12 +131,12 @@ def main():
     }
     # Reclassify the earlier fuzzy-search downloads. Keep them for traceability,
     # but prevent conversion or catalogue assignment unless they pass this gate.
-    target_by_query = {item["query"]:item for item in TARGETS}
     for item in data.get("candidates", []):
-        target = target_by_query.get(item.get("query"))
-        if target and not relevant(item.get("asset_id"), item.get("name"), target):
+        # Recheck every legacy result against all supported asset classes:
+        # the earlier search labels themselves were not trustworthy.
+        if not any(relevant(item.get("asset_id"), item.get("name"), target) for target in TARGETS):
             item["review_status"] = "REJECTED_AUTOMATED_RELEVANCE_CHECK"
-            item["rejection_reason"] = "Asset name/slug does not identify the requested building or vehicle class."
+            item["rejection_reason"] = "Asset name/slug does not identify any supported building or vehicle class."
     known = {item["asset_id"] for item in data["candidates"]
              if item.get("review_status") != "REJECTED_AUTOMATED_RELEVANCE_CHECK"}
     geometry_hashes = {item.get("geometry_sha256") for item in data["candidates"]
