@@ -178,7 +178,7 @@ test("regional AI economy tracks all game resources and specialty production", (
 test("AI city districts use catalogue building types and collision-free tiles", () => {
   const { api, game } = harness();
   api.ensure();
-  const known = new Set(["hq","road","home","market","farm","water","foodplant","forest","solar","quarry","port","oilfield","refinery","goods","goldmine","ironmine","coalmine","steelmill","wind","base","machines","park","lab","airport","command"]);
+  const known = new Set(["hq","road","home","market","farm","water","foodplant","forest","solar","quarry","port","oilfield","refinery","goods","goldmine","ironmine","coalmine","steelmill","wind","base","machines","park","lab","airport","command","riverHydro","desertBazaar","oasisFarm","duneSolar","sandworks","mountainFort","resort","coastResearch","snowLab","shipyard","navalBase","capitalForum","university"]);
   for (const city of game.cities.slice(1)) {
     const tiles = city.buildings.map(b => b.x + "," + b.z);
     assert.equal(new Set(tiles).size, tiles.length, city.name + " has overlapping seeded buildings");
