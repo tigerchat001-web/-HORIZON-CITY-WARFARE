@@ -6,7 +6,7 @@ const vm = require("node:vm");
 
 function harness() {
   const cities = Array.from({ length: 11 }, (_, i) => ({
-    name: "City " + i, biome: i === 3 ? "Coast" : "Forest",
+    name: "City " + i, biome: ["Coast","Forest","River","Coast","Desert","Mountain","Island","Industrial","Snow","Island","Capital"][i],
     owned: i === 0, level: i + 1, population: 500 + i * 100,
     strength: 80 + i * 10, shield: 10, buildings: [], army: {},
     income: 20, happiness: 70, stock: {}
