@@ -60,14 +60,20 @@ test("creates only valid direct-neighbour routes and charges the treasury", () =
   assert.equal(api.createRoute(0, 2, "air").ok, false);
 });
 
-test("trade requires a route and transfers goods with an auditable transaction", () => {
+test("trade requires a route and delivers cargo only after its journey", () => {
   const { api, game } = harness();
   assert.equal(api.trade(0, 1, "food", 5).ok, false);
   assert.equal(api.createRoute(0, 1, "road").ok, true);
   const before = game.cities[1].region.stock.food;
   const result = api.trade(0, 1, "food", 5);
   assert.equal(result.ok, true);
-  assert.equal(game.cities[1].region.stock.food, before + 5);
+  assert.equal(result.status, "in_transit");
+  assert.equal(game.cities[1].region.stock.food, before);
+  assert.equal(game.regional.shipments.length, 1);
+  assert.equal(game.regional.totalTrade, 0);
+  api.advance(12);
+  assert.equal(game.regional.shipments.length, 0);
+  assert.ok(game.cities[1].region.stock.food >= before + 5);
   assert.equal(game.regional.totalTrade, 5);
   assert.equal(game.regional.routes[0].shipments, 1);
 });
@@ -95,6 +101,8 @@ test("trade enforces route cargo capacity and buyer solvency", () => {
   const { api, game } = harness();
   assert.equal(api.createRoute(0, 1, "road").ok, true);
   assert.equal(api.trade(0, 1, "food", 11).ok, false);
+  assert.equal(api.trade(0, 1, "food", 6).ok, true);
+  assert.equal(api.trade(0, 1, "food", 5).ok, false);
   game.cities[1].region.treasury = 0;
   assert.equal(api.trade(0, 1, "food", 5).ok, false);
 });
