@@ -29,7 +29,7 @@
   if(i===0||!Array.isArray(c.buildings)||c.buildings.length)return;
   const roads=[7,8,9,10,11,12,13,14].map(x=>({type:"road",x:x,z:16,level:1,active:true}));
   roads.push({type:"road",x:10,z:12,level:1,active:true},{type:"road",x:10,z:13,level:1,active:true},{type:"road",x:10,z:14,level:1,active:true},{type:"road",x:10,z:15,level:1,active:true});
-  const core=[{type:"hq",x:10,z:14,level:1,active:true},{type:"home",x:8,z:15,level:1,active:true},{type:"market",x:9,z:15,level:1,active:true},{type:"home",x:11,z:15,level:1,active:true}];
+  const core=[{type:"hq",x:10,z:11,level:1,active:true},{type:"home",x:8,z:15,level:1,active:true},{type:"market",x:9,z:15,level:1,active:true},{type:"home",x:11,z:15,level:1,active:true}];
   const special=[
    ["farm","water","foodplant","forest","solar"],
    ["quarry","water","farm","market","port"],
