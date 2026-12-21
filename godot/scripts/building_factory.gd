@@ -48,13 +48,20 @@ static func build(kind: String, level: int = 1) -> Node3D:
 			var z := -0.65 + float(tree / 2) * 1.2
 			_add_cylinder(root, "TimberTrunk_%d" % tree, Vector3(x, 0.45, z), 0.09, 0.9, Color("#70513a"))
 			_add_cylinder(root, "TimberCanopy_%d" % tree, Vector3(x, 1.0, z), 0.3, 0.6, GREEN)
-	elif kind == "road" or kind == "rail":
-		_add_box(root, "TransportSurface", Vector3(0, 0.04, 0), Vector3(3.0, 0.08, 0.65), Color("#343d42"))
-		if kind == "rail":
-			_add_box(root, "RailLeft", Vector3(0, 0.12, -0.18), Vector3(3.0, 0.08, 0.06), METAL)
-			_add_box(root, "RailRight", Vector3(0, 0.12, 0.18), Vector3(3.0, 0.08, 0.06), METAL)
-			for tie in range(7):
-				_add_box(root, "Sleeper_%d" % tie, Vector3(-1.3 + tie * 0.43, 0.1, 0), Vector3(0.12, 0.08, 0.55), ROOF)
+	elif kind == "road":
+		_add_box(root, "AsphaltCarriageway", Vector3(0, 0.06, 0), Vector3(3.0, 0.12, 0.72), Color("#343d42"))
+		_add_box(root, "LeftRaisedCurb", Vector3(0, 0.12, -0.43), Vector3(3.0, 0.16, 0.12), CONCRETE)
+		_add_box(root, "RightRaisedCurb", Vector3(0, 0.12, 0.43), Vector3(3.0, 0.16, 0.12), CONCRETE)
+		_add_box(root, "LeftSidewalk", Vector3(0, 0.08, -0.62), Vector3(3.0, 0.08, 0.24), WHITE)
+		_add_box(root, "RightSidewalk", Vector3(0, 0.08, 0.62), Vector3(3.0, 0.08, 0.24), WHITE)
+		for marker in range(5):
+			_add_box(root, "CenterLaneMark_%d" % marker, Vector3(-1.18 + marker * 0.58, 0.13, 0), Vector3(0.3, 0.025, 0.035), YELLOW)
+	elif kind == "rail":
+		_add_box(root, "RailBed", Vector3(0, 0.04, 0), Vector3(3.0, 0.08, 0.65), Color("#5c5147"))
+		_add_box(root, "RailLeft", Vector3(0, 0.12, -0.18), Vector3(3.0, 0.08, 0.06), METAL)
+		_add_box(root, "RailRight", Vector3(0, 0.12, 0.18), Vector3(3.0, 0.08, 0.06), METAL)
+		for tie in range(7):
+			_add_box(root, "Sleeper_%d" % tie, Vector3(-1.3 + tie * 0.43, 0.1, 0), Vector3(0.12, 0.08, 0.55), ROOF)
 	elif kind == "apartment":
 		_add_box(root, "ApartmentBase", Vector3(0, 0.28, 0), Vector3(1.55, 0.56, 1.3), CONCRETE)
 		_add_box(root, "ResidentialBlockA", Vector3(-0.42, 1.1, 0), Vector3(0.62, 1.65, 1.0), Color("#c6b9a1"))
