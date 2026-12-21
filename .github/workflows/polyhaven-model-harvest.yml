@@ -1,0 +1,41 @@
+name: Harvest Poly Haven GLB candidates
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Feature branch to add review-only assets to
+        required: true
+        default: feature/11-city-production-world
+permissions:
+  contents: write
+concurrency:
+  group: polyhaven-harvest-\${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ inputs.target_branch }}
+          fetch-depth: 1
+      - name: Discover and download CC0 candidates
+        run: python3 tools/polyhaven_model_harvester.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polyhaven-model-candidates
+          path: godot/assets/polyhaven_candidates/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit candidates to feature branch
+        run: |
+          if git status --porcelain | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add godot/assets/polyhaven_candidates/
+            git commit -m "Harvest review-only Poly Haven CC0 model candidates"
+            git push origin "HEAD:\${{ inputs.target_branch }}"
+          else
+            echo "No new candidate assets or manifest changes."
+          fi
