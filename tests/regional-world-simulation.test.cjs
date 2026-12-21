@@ -137,3 +137,24 @@ test("sea routes require water-access biomes and route endpoints must be valid",
   assert.equal(api.createRoute(-1, 1, "road").ok, false);
   assert.equal(api.createRoute(0, 3, "sea").ok, true);
 });
+
+test("AI cities create trade routes and settle inter-city cargo", () => {
+  const { api, game } = harness();
+  const seller = game.cities[1];
+  const buyer = game.cities[2];
+  seller.region.stock.food = 200;
+  buyer.region.stock.food = 0;
+  const sellerBefore = seller.region.treasury;
+  const buyerBefore = buyer.region.treasury;
+  api.simulateAITrade();
+  assert.equal(game.regional.routes.length, 1);
+  assert.equal(game.regional.routes[0].owner, "ai");
+  assert.equal(game.regional.shipments.length, 1);
+  assert.equal(game.regional.shipments[0].payer, "ai");
+  assert.ok(seller.region.stock.food < 200);
+  assert.ok(buyer.region.treasury < buyerBefore);
+  for (let i = 0; i < 12; i++) api.advance();
+  assert.equal(game.regional.shipments.length, 0);
+  assert.ok(buyer.region.stock.food > 0);
+  assert.ok(seller.region.treasury > sellerBefore - 350);
+});
