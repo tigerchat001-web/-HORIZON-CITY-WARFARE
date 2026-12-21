@@ -893,18 +893,44 @@ function buildingModel(b){
  const type=b.type;
 
  if(type==="road"){
-  box(g,0x525d63,0,.03,0,1,.05,1);
-  box(g,0xeee1ab,0,.06,0,.07,.01,.29);
+  // Detailed road tile shared by every city in the WebView world.
+  box(g,0x343d42,0,.035,0,.96,.07,.96);
+  for(const side of [-1,1]){
+   box(g,0x8d999b,side*.455,.075,0,.07,.08,.96);
+   box(g,0xc8c9bd,side*.405,.055,0,.025,.025,.96);
+   box(g,0xaaa99e,side*.485,.025,0,.025,.025,.96);
+   box(g,0x59666a,side*.36,.085,.39,.12,.018,.07);
+  }
+  box(g,0xf0dfa0,0,.078,0,.035,.018,.18);
+  box(g,0xe5e7df,0,.078,-.29,.018,.018,.12);
+  box(g,0xe5e7df,0,.078,.29,.018,.018,.12);
+  const north=at(b.x,b.z-1), south=at(b.x,b.z+1);
+  const east=at(b.x+1,b.z), west=at(b.x-1,b.z);
+  if((north&&north.type==="road"||south&&south.type==="road")&&
+     (east&&east.type==="road"||west&&west.type==="road")){
+   for(let stripe=0;stripe<5;stripe++){
+    box(g,0xf0f0e8,-.32+stripe*.16,.082,0,.075,.018,.62);
+   }
+  }
+  for(const side of [-1,1]){
+   for(let marker=0;marker<3;marker++){
+    box(g,0xd4d0b9,side*.455,.085,-.3+marker*.3,.018,.018,.09);
+   }
+  }
   return g;
  }
 
  if(type==="rail"){
-  box(g,0x775239,0,.04,0,.72,.06,1);
-
-  for(const x of [-.22,.22]){
-   box(g,0xb6bab9,x,.1,0,.055,.095,1);
+  box(g,0x67584a,0,.035,0,.86,.07,1);
+  box(g,0x4b4038,0,.075,0,.78,.025,.96);
+  for(let tie=0;tie<8;tie++){
+   box(g,0x55463b,-.42+tie*.12,.095,0,.075,.07,.88);
   }
-
+  for(const x of [-.22,.22]){
+   box(g,0xbfc5c4,x,.13,0,.065,.12,1);
+   box(g,0x747f82,x,.195,0,.035,.015,1);
+  }
+  box(g,0xe5b64b,.39,.19,-.38,.055,.3,.055);
   return g;
  }
 
