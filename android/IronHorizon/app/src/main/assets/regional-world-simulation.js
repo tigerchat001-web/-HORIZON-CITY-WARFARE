@@ -86,13 +86,24 @@
    Object.keys(d.stock).forEach(k=>{if(c.region.stock[k]===undefined)c.region.stock[k]=d.stock[k];});
    if(!c.region.ai)c.region.ai={};
    Object.keys(d.ai).forEach(k=>{if(c.region.ai[k]===undefined)c.region.ai[k]=d.ai[k];});
-   if(!Array.isArray(c.region.neighbors))c.region.neighbors=d.neighbors;
+   c.region.neighbors=d.neighbors.slice();
+   c.region.x=d.x;c.region.y=d.y;
+   if(!["road","rail","sea"].includes(c.region.mode))c.region.mode=d.mode;
+   if(typeof c.region.specialty!=="string"||!c.region.specialty)c.region.specialty=d.specialty;
    if(!Array.isArray(c.region.routes))c.region.routes=[];
    c.region.treasury=Math.max(0,num(c.region.treasury,d.treasury));
    c.region.stability=clamp(num(c.region.stability,70),0,100);
    c.region.relation=clamp(num(c.region.relation,25),-100,100);
   });
-  game.regional.routes=game.regional.routes.filter(r=>r&&Number.isInteger(r.from)&&Number.isInteger(r.to)&&r.from>=0&&r.from<11&&r.to>=0&&r.to<11&&r.from!==r.to);
+  game.regional.routes=game.regional.routes.filter(r=>r&&Number.isInteger(r.from)&&r.from>=0&&r.from<11&&Number.isInteger(r.to)&&r.to>=0&&r.to<11&&r.from!==r.to&&["road","rail","sea"].includes(r.mode));
+  game.regional.routes.forEach((r,i)=>{
+   if(!r.id)r.id="R"+(i+1);
+   if(!["active","suspended"].includes(r.status))r.status="active";
+   if(!Number.isFinite(Number(r.capacity)))r.capacity=r.mode==="sea"?24:r.mode==="rail"?18:10;
+   if(!Number.isFinite(Number(r.progress)))r.progress=0;
+   if(!Number.isFinite(Number(r.shipments)))r.shipments=0;
+   if(!Number.isFinite(Number(r.revenue)))r.revenue=0;
+  });
   return true;
  }
  function log(s){
