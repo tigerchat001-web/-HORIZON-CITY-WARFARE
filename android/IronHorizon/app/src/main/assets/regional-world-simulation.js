@@ -14,15 +14,15 @@
   {x:48,y:42,n:[3,6,7,10],mode:"sea",specialty:"Ocean shipping"},
   {x:39,y:7,n:[7,8,9],mode:"rail",specialty:"Federal capital"}
  ];
- const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machinery"];
- const PRICES={food:8,water:2,iron:5,coal:5,steel:15,fuel:12,timber:5,crops:4,electronics:25,machinery:45};
+ const GOODS=["food","water","iron","coal","steel","fuel","timber","crops","electronics","machinery","copper","oil","limestone","cement","gold","goods"];
+ const PRICES={food:8,water:2,iron:5,coal:5,steel:15,fuel:12,timber:5,crops:4,electronics:25,machinery:45,copper:8,oil:7,limestone:4,cement:10,gold:70,goods:20};
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const num=(v,d)=>Number.isFinite(Number(v))?Number(v):(d||0);
  function region(c,i){
   const m=META[i];
   return {x:m.x,y:m.y,neighbors:m.n.slice(),mode:m.mode,specialty:m.specialty,
    treasury:c.owned?1200:1800+i*230,income:0,expenses:0,stability:76+i*7%19,
-   relation:c.owned?100:25+i*3,stock:{food:90+i*7,water:120+i*5,iron:30,coal:24,steel:12,fuel:35,timber:25,crops:45,electronics:8,machinery:5},
+   relation:c.owned?100:25+i*3,stock:{food:90+i*7,water:120+i*5,iron:30,coal:24,steel:12,fuel:35,timber:25,crops:45,electronics:8,machinery:5,copper:15,oil:20,limestone:20,cement:10,gold:5,goods:10},
    tradeVolume:0,lastIncident:"None",ai:{policy:i%3===0?"balanced":i%3===1?"industry":"trade",military:45+i*8,threat:0},routes:[]};
  }
  function seedCity(c,i){
@@ -159,16 +159,22 @@
    const ironMade=count(["ironmine","coppermin"])*1.5+industrial*.12;
    const coalMade=count(["coalmine"])*1.5;
    const steelMade=count(["steelmill"])*.8;
-   const fuelMade=count(["refinery"])*.8+industrial*.15;
+   const fuelMade=.5+count(["refinery"])*4+count(["oilfield"])*1.5+industrial*.15;
    r.stock.food=clamp(num(r.stock.food)+foodMade-p*.022,0,9999);
    r.stock.water=clamp(num(r.stock.water)+waterMade-p*.028,0,9999);
-   r.stock.fuel=clamp(num(r.stock.fuel)+fuelMade-p*.0045,0,9999);
+   r.stock.fuel=clamp(num(r.stock.fuel)+fuelMade-p*.0005,0,9999);
    r.stock.iron=clamp(num(r.stock.iron)+ironMade,0,9999);
    r.stock.coal=clamp(num(r.stock.coal)+coalMade,0,9999);
    r.stock.steel=clamp(num(r.stock.steel)+steelMade,0,9999);
    r.stock.timber=clamp(num(r.stock.timber)+count(["forest"])*1.2,0,9999);
    r.stock.electronics=clamp(num(r.stock.electronics)+count(["electronics"])*.4,0,9999);
    r.stock.machinery=clamp(num(r.stock.machinery)+count(["machines"])*.3,0,9999);
+   r.stock.copper=clamp(num(r.stock.copper)+count(["coppermin"])*1.2,0,9999);
+   r.stock.oil=clamp(num(r.stock.oil)+count(["oilfield"])*1.2,0,9999);
+   r.stock.limestone=clamp(num(r.stock.limestone)+count(["quarry"])*1.5,0,9999);
+   r.stock.cement=clamp(num(r.stock.cement)+count(["cement"])*1.2,0,9999);
+   r.stock.gold=clamp(num(r.stock.gold)+count(["goldmine"])*.3,0,9999);
+   r.stock.goods=clamp(num(r.stock.goods)+count(["goods"])*1.2,0,9999);
    r.stock.crops=clamp(num(r.stock.crops)+foodMade*.45,0,9999);
    const tax=p*(.035+c.level*.0015),tradeIncome=r.stock.food>20&&r.stock.water>20?tradeBonus*(8+c.level*1.4):2;
    const wages=p*.012,upkeep=8+c.level*1.8+r.ai.military*.035;
@@ -189,7 +195,7 @@
   const bands={
    food:[120,45],water:[150,65],iron:[45,15],coal:[40,12],
    steel:[25,8],fuel:[45,12],timber:[40,12],crops:[65,20],
-   electronics:[15,4],machinery:[10,3]
+   electronics:[15,4],machinery:[10,3],copper:[35,12],oil:[30,10],limestone:[35,12],cement:[20,7],gold:[8,2],goods:[20,7]
   };
   for(let i=1;i<game.cities.length;i++){
    const a=game.cities[i];
