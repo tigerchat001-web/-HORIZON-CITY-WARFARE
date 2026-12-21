@@ -2,15 +2,16 @@ extends SceneTree
 
 const FACTORY = preload("res://scripts/building_factory.gd")
 const TYPES := [
-	"hq", "road", "rail", "home", "tower", "apartment", "market", "park",
+	"hq", "road", "rail", "station", "bus", "home", "tower", "apartment", "market", "park",
 	"hospital", "medical", "clinic", "ambulance", "stadium",
 	"ironmine", "coalmine", "coppermin", "goldmine", "oilfield", "quarry", "forest",
-	"steelmill", "cement", "refinery", "electronics", "machines", "vehicleFactory",
+	"steelmill", "cement", "refinery", "electronics", "machines", "vehicleFactory", "coalplant", "defence", "command", "lab",
 	"goods", "foodplant", "farm", "water", "solar", "backupPower", "reservoir",
 	"drainage", "sewage", "recycling", "landfill",
 	"police", "policeHQ", "fire", "rescue", "shelter", "disaster", "base", "airBase", "navalBase",
 	"kindergarten", "primary", "secondary", "college", "university", "library",
 	"court", "parliament", "bank", "post", "hotel", "resort", "mall", "cinema", "museum", "business",
+	"desertBazaar", "oasisFarm", "duneSolar", "sandworks", "riverHydro", "mountainFort", "coastResearch", "snowLab", "capitalForum",
 	"warehouse", "shipyard", "shipTerminal", "airport", "port"
 ]
 
@@ -43,6 +44,9 @@ func _geometry_signature(model: Node3D) -> String:
 				dimensions = str(mesh.size)
 			elif mesh is CylinderMesh:
 				dimensions = "%s/%s/%s" % [mesh.top_radius, mesh.bottom_radius, mesh.height]
-			parts.append("%s:%s:%s" % [shape, dimensions, child.position])
+			var material_signature := ""
+			if mesh.material is StandardMaterial3D:
+				material_signature = str(mesh.material.albedo_color)
+			parts.append("%s:%s:%s:%s:%s" % [shape, dimensions, child.position, child.rotation, material_signature])
 	parts.sort()
 	return "|".join(parts)
