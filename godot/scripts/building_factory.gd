@@ -423,6 +423,13 @@ static func build(kind: String, level: int = 1) -> Node3D:
 		for bay in range(2):
 			_add_box(root, "VehicleBay_%d" % bay, Vector3(0.48 + bay * 0.52, 0.28, 0.54), Vector3(0.36, 0.48, 0.04), GLASS)
 		_add_box(root, "ServiceSign", Vector3(-0.35, 1.0, 0.52), Vector3(0.42, 0.12, 0.04), RED if kind == "fire" else GLASS)
+	elif kind == "wind":
+		_add_box(root, "TurbineFoundation", Vector3(0, 0.12, 0), Vector3(0.7, 0.24, 0.7), CONCRETE)
+		_add_cylinder(root, "WindTower", Vector3(0, 1.1, 0), 0.12, 2.2, WHITE)
+		_add_cylinder(root, "RotorHub", Vector3(0, 2.25, 0), 0.2, 0.28, YELLOW)
+		_add_box(root, "RotorBladeNorth", Vector3(0, 2.85, 0), Vector3(0.12, 1.0, 0.08), WHITE)
+		_add_box(root, "RotorBladeEast", Vector3(0.48, 2.0, 0), Vector3(1.0, 0.12, 0.08), WHITE)
+		_add_box(root, "RotorBladeWest", Vector3(-0.48, 2.0, 0), Vector3(1.0, 0.12, 0.08), WHITE)
 	elif kind == "station":
 		_add_box(root, "RailConcourse", Vector3(0, 0.38, 0), Vector3(2.0, 0.76, 0.8), WHITE)
 		_add_box(root, "PlatformCanopy", Vector3(0, 0.92, 0), Vector3(2.4, 0.12, 1.1), ROOF)
