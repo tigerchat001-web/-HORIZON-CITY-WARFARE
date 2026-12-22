@@ -107,9 +107,43 @@ jobs:
           disable-linux-hw-accel: auto
           disable-animations: true
           script: |
-            adb install -r apk/app-debug.apk
+            set -euo pipefail
+            adb wait-for-device
+            # Wait for Android framework and Package Manager; boot_completed alone
+            # can become true before the package service is ready to accept installs.
+            for attempt in $(seq 1 90); do
+              booted="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\\r' || true)"
+              if [ "$booted" = "1" ] && adb shell pm list packages >/dev/null 2>&1; then
+                break
+              fi
+              if [ "$attempt" -eq 90 ]; then
+                echo "Android framework / Package Manager did not become ready."
+                adb logcat -d -t 1500 || true
+                exit 1
+              fi
+              sleep 3
+            done
+            # Retry transient emulator Binder/ADB disconnects without masking a real
+            # package or APK failure. Every failed attempt is reported in the log.
+            installed=0
+            for attempt in $(seq 1 5); do
+              if adb install -r apk/app-debug.apk; then
+                installed=1
+                break
+              fi
+              echo "APK install attempt $attempt failed; reconnecting ADB and retrying."
+              adb reconnect || true
+              adb wait-for-device
+              sleep 5
+            done
+            test "$installed" -eq 1
             adb shell am start -n com.ironhorizon.empire.debug/com.ironhorizon.empire.MainActivity
-            sleep 20
+            for attempt in $(seq 1 30); do
+              if adb shell pidof com.ironhorizon.empire.debug | grep -q '[0-9]'; then
+                break
+              fi
+              sleep 2
+            done
             adb shell pidof com.ironhorizon.empire.debug
             adb shell dumpsys activity activities | grep -q "com.ironhorizon.empire.debug"
             adb exec-out screencap -p > android-emulator-smoke.png
