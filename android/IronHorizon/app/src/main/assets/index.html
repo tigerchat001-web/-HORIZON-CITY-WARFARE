@@ -357,15 +357,6 @@ const prices={
 const B={
  hq:["City Hall","🏛",0,0,0,0,{},{}],
  road:["Road","🛣️",15,0,0,0,{},{}],
- roadAvenue:["Avenue","🏙️",45,3,2,0,{},{}],
- roadHighway:["Highway","🛣️",90,8,5,0,{},{}],
- roadDirt:["Dirt Road","🟤",8,0,0,0,{},{}],
- roadBridge:["Bridge","🌉",180,18,12,0,{},{}],
- roadMountain:["Mountain Pass","⛰️",55,4,4,0,{},{}],
- roadSnow:["Snow Road","❄️",55,4,3,0,{},{}],
- roadIndustrial:["Industrial Road","🏭",65,10,5,0,{},{}],
- roadCoastal:["Coastal Road","🌊",85,8,8,0,{},{}],
- runway:["Airport Runway","🛫",260,25,30,0,{},{}],
  home:["House","🏠",120,2,3,2,{},{}],
  tower:["Apartment","🏢",350,15,20,7,{},{}],
  market:["Market","🏬",280,8,12,4,{},{}],
@@ -426,12 +417,12 @@ const B={
 };
 
 const categories={
- City:["road","roadAvenue","roadHighway","roadDirt","roadBridge","roadMountain","roadSnow","roadIndustrial","roadCoastal","home","tower","market","park","hospital","stadium"],
+ City:["road","home","tower","market","park","hospital","stadium"],
  Mining:["ironmine","coalmine","coppermin","oilfield","quarry","forest","goldmine"],
  Industry:["steelmill","cement","refinery","electronics","machines","goods"],
  Farming:["farm","foodplant","water"],
  Energy:["solar","wind","coalplant"],
- Transport:["rail","station","bus","port","airport","runway"],
+ Transport:["rail","station","bus","port","airport"],
  Military:["base","defence","command","lab"]
 };
 
@@ -896,97 +887,24 @@ function at(x,z,c=current()){
  );
 }
 
-function isRoadType(type){
- return ["road","roadAvenue","roadHighway","roadDirt","roadBridge","roadMountain","roadSnow","roadIndustrial","roadCoastal"].includes(type);
-}
-
 function buildingModel(b){
  const g=group(b.x,.025,b.z);
 
  const type=b.type;
 
- if(isRoadType(type)){
-  const surface=type==="roadDirt"?0x9b7952:
-   type==="roadSnow"?0xdbe5e9:
-   type==="roadBridge"?0x59666b:
-   type==="roadIndustrial"?0x343a3d:
-   type==="roadCoastal"?0x505b60:0x343d42;
-  const width=type==="roadHighway"||type==="roadBridge"?1.0:.96;
-  box(g,surface,0,.045,0,.96,.09,width);
-  if(type==="roadDirt"){
-   for(const rut of [-1,1])box(g,0x70583f,0,.095,rut*.22,.96,.025,.1);
-   for(let stone=0;stone<4;stone++)cyl(g,0x887b68,-.36+stone*.24,.12,.37,.035,.04);
-  }else if(type==="roadBridge"){
-   for(const side of [-1,1]){
-    box(g,0x87999c,0,.22,side*.43,.96,.3,.08);
-    box(g,0xd6ad55,0,.42,side*.48,.96,.07,.05);
-   }
-   for(let pier=0;pier<3;pier++)box(g,0x687b80,-.32+pier*.32,-.28,0,.12,.62,.55);
-  }else if(type==="roadMountain"){
-   for(const side of [-1,1]){
-    box(g,0x827d72,0,.26,side*.48,.96,.42,.1);
-    box(g,0xd6ad55,0,.52,side*.53,.96,.06,.06);
-   }
-   box(g,0xe2e5df,0,.105,0,.84,.018,.025);
-  }else if(type==="roadSnow"){
-   box(g,0xdbe5e9,0,.105,0,.9,.025,.58);
-   for(const side of [-1,1])box(g,0xf3f5f4,0,.17,side*.43,.96,.16,.14);
-  }else if(type==="roadIndustrial"){
-   for(const side of [-1,1]){
-    box(g,0x87999c,0,.11,side*.45,.96,.04,.09);
-    box(g,0xd6ad55,0,.16,side*.52,.96,.16,.06);
-   }
-   box(g,0xe2e5df,0,.105,0,.9,.02,.03);
-  }else if(type==="roadCoastal"){
-   box(g,0x687b80,0,.22,.5,.96,.35,.1);
-   for(let post=0;post<4;post++)cyl(g,0xd6ad55,-.36+post*.24,.48,.5,.025,.3);
-   box(g,0xe2e5df,0,.1,-.5,.96,.08,.2);
-  }else{
-   for(const side of [-1,1]){
-    box(g,0x8d999b,side*.455,.09,0,.07,.08,.96);
-    box(g,0xc8c9bd,side*.405,.07,0,.025,.025,.96);
-   }
-   if(type==="roadAvenue"){
-    box(g,0x527b55,0,.12,0,.96,.12,.13);
-    for(const x of [-.32,.32]){
-     box(g,0x87999c,x,.12,-.43,.025,.025,.08);
-     box(g,0xd6ad55,x,.12,.43,.025,.025,.08);
-    }
-    for(const x of [-.32,.32]){
-     box(g,0x87999c,x,.42,-.44,.035,.55,.035);
-     box(g,0xd6ad55,x,.72,-.44,.2,.04,.1);
-    }
-   }else if(type==="roadHighway"){
-    for(const side of [-1,1]){
-     box(g,0x87999c,0,.25,side*.54,.96,.28,.06);
-     box(g,0xd6ad55,0,.42,side*.54,.96,.05,.06);
-    }
-   }else{
-    box(g,0xf0dfa0,0,.105,0,.035,.018,.18);
-    box(g,0xe5e7df,0,.105,-.29,.018,.018,.12);
-    box(g,0xe5e7df,0,.105,.29,.018,.018,.12);
-   }
-  }
+ if(type==="road"){
+  box(g,0x525d63,0,.03,0,1,.05,1);
+  box(g,0xeee1ab,0,.06,0,.07,.01,.29);
   return g;
  }
 
- if(type==="runway"){
-  box(g,0x454d52,0,.04,0,1,.08,1);
-  for(const side of [-1,1])box(g,0xe2e5df,0,.09,side*.43,.96,.02,.025);
-  for(let marker=0;marker<5;marker++)box(g,0xe2e5df,-.4+marker*.2,.09,0,.12,.02,.05);
-  return g;
- }
  if(type==="rail"){
-  box(g,0x67584a,0,.035,0,.86,.07,1);
-  box(g,0x4b4038,0,.075,0,.78,.025,.96);
-  for(let tie=0;tie<8;tie++){
-   box(g,0x55463b,-.42+tie*.12,.095,0,.075,.07,.88);
-  }
+  box(g,0x775239,0,.04,0,.72,.06,1);
+
   for(const x of [-.22,.22]){
-   box(g,0xbfc5c4,x,.13,0,.065,.12,1);
-   box(g,0x747f82,x,.195,0,.035,.015,1);
+   box(g,0xb6bab9,x,.1,0,.055,.095,1);
   }
-  box(g,0xe5b64b,.39,.19,-.38,.055,.3,.055);
+
   return g;
  }
 
@@ -1238,7 +1156,7 @@ function connectRoads(c){
 
    if(
     r&&!r.connected&&
-    (isRoadType(r.type)||r.type==="rail")
+    (r.type==="road"||r.type==="rail")
    ){
     r.connected=true;
     queue.push(r);
@@ -1247,13 +1165,13 @@ function connectRoads(c){
  }
 
  for(const b of c.buildings){
-  if((b.type==="hq"||isRoadType(b.type)||b.type==="rail"))continue;
+  if(["hq","road","rail"].includes(b.type))continue;
 
   b.connected=dirs.some(([dx,dz])=>{
    const r=at(b.x+dx,b.z+dz,c);
 
    return r&&r.connected&&
-    (isRoadType(r.type)||r.type==="rail");
+    ["road","rail"].includes(r.type);
   });
  }
 }
@@ -1450,9 +1368,9 @@ function build(type,x,z){
 
  const adjacent=c.buildings.some(b=>
   b.connected&&
-  (b.type==="hq"||isRoadType(b.type)||b.type==="rail")&&
+  ["hq","road","rail"].includes(b.type)&&
   Math.abs(b.x-x)+Math.abs(b.z-z)===1&&
-  (b.type!=="hq"||(isRoadType(type)||type==="rail"))
+  (b.type!=="hq"||["road","rail"].includes(type))
  );
 
  if(!adjacent){
