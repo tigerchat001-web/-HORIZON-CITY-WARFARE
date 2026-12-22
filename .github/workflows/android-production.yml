@@ -107,7 +107,7 @@ jobs:
           disable-linux-hw-accel: auto
           disable-animations: true
           script: |
-            set -euo pipefail
+            set -eu
             adb wait-for-device
             # Wait for Android framework and Package Manager; boot_completed alone
             # can become true before the package service is ready to accept installs.
