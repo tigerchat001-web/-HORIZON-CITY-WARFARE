@@ -1,4 +1,4 @@
-name: Harvest Poly Haven GLB candidates
+name: Harvest CC0 GLB candidates
 on:
   push:
     branches:
@@ -6,7 +6,7 @@ on:
     paths:
       - .github/workflows/polyhaven-model-harvest.yml
       - tools/polyhaven_model_harvester.py
-      - tools/sketchfab_cc0_harvester.py
+      - tools/kenney_cc0_harvester.py
       - tools/convert_candidates_to_glb.py
   workflow_dispatch:
     inputs:
@@ -26,7 +26,6 @@ jobs:
     timeout-minutes: 45
     env:
       TARGET_BRANCH: ${{ inputs.target_branch || github.ref_name }}
-      SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,16 +37,16 @@ jobs:
           sudo apt-get install -y blender python3-numpy
           PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" blender --background --python-expr "import numpy; print('NUMPY_READY', numpy.__version__)"
       - name: Check Python syntax
-        run: python3 -m py_compile tools/polyhaven_model_harvester.py tools/sketchfab_cc0_harvester.py tools/convert_candidates_to_glb.py
+        run: python3 -m py_compile tools/polyhaven_model_harvester.py tools/kenney_cc0_harvester.py tools/convert_candidates_to_glb.py
       - name: Discover and download Poly Haven CC0 candidates
         run: python3 tools/polyhaven_model_harvester.py
-      - name: Search and download Sketchfab CC0 candidates
-        run: python3 tools/sketchfab_cc0_harvester.py
+      - name: Download pinned official Kenney CC0 GLB candidates (no token required)
+        run: python3 tools/kenney_cc0_harvester.py
       - name: Convert downloaded glTF and GLB models and render exact previews
         run: PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" blender --background --python tools/convert_candidates_to_glb.py
       - uses: actions/upload-artifact@v4
         with:
-          name: multi-source-model-candidates
+          name: polyhaven-kenney-review-model-candidates
           path: godot/assets/polyhaven_candidates/
           if-no-files-found: error
           retention-days: 30
@@ -57,7 +56,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add godot/assets/polyhaven_candidates/
-            git commit -m "Harvest review-only CC0 model candidates from multiple sources"
+            git commit -m "Harvest review-only CC0 models from Poly Haven and Kenney"
             # Rebase on the latest feature branch before pushing. This avoids
             # losing harvested assets when a concurrent PR edit advances HEAD.
             for attempt in 1 2 3 4 5; do
