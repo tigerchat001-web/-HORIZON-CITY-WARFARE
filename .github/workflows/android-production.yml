@@ -29,6 +29,8 @@ jobs:
         run: |
           node --check city-expansion.js
           node --check gameplay-systems.js
+          node --check vendor/GLTFLoader.js
+          node --check android/IronHorizon/app/src/main/assets/vendor/GLTFLoader.js
           node --check regional-world-simulation.js
           node --check android/IronHorizon/app/src/main/assets/city-expansion.js
           node --check android/IronHorizon/app/src/main/assets/gameplay-systems.js
