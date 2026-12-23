@@ -115,7 +115,7 @@ def main():
         "errors": errors,
     }
     manifest["candidate_count"] = len(candidates)
-    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(manifest["kenney_last_run"], indent=2))
     if errors:
         raise SystemExit(1)
