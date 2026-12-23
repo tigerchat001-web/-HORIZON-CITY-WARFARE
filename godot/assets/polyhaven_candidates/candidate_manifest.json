@@ -1005,6 +1005,306 @@
       "thumbnail_status": "REJECTED_NOT_RENDERED",
       "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
       "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "parking_garage_kenney",
+      "name": "parking garage building",
+      "query": "parking garage building",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-garage.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-garage.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 19204,
+      "source_sha256": "7373b558fc9b1e27e60b60ca1ce53000af7e132d7304eeb6d49b47528a3b6806",
+      "source_glb_path": "godot/assets/polyhaven_candidates/parking_garage_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_a_kenney",
+      "name": "generic small city building A",
+      "query": "generic small city building A",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-a.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-a.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 39660,
+      "source_sha256": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_a_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_b_kenney",
+      "name": "generic small city building B",
+      "query": "generic small city building B",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-b.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-b.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 49764,
+      "source_sha256": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_b_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_c_kenney",
+      "name": "generic small city building C",
+      "query": "generic small city building C",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-c.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-c.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 70088,
+      "source_sha256": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_c_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_d_kenney",
+      "name": "generic small city building D",
+      "query": "generic small city building D",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-d.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-d.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 39348,
+      "source_sha256": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_d_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_corner_kenney",
+      "name": "road corner modular piece",
+      "query": "road corner modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-corner.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-corner.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 11096,
+      "source_sha256": "85aec60d66c5084bb658274a1468139a5def1e9e9575c01286ed6c2069916789",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_corner_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_intersection_kenney",
+      "name": "road intersection modular piece",
+      "query": "road intersection modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-intersection.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-intersection.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 13140,
+      "source_sha256": "0212ffe9945b933535503372855c54dee20d54ddfc07e1c72963e67558a14183",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_intersection_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_split_kenney",
+      "name": "road split modular piece",
+      "query": "road split modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-split.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-split.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 9400,
+      "source_sha256": "31bf582953db8315edfade4ba49d81145a78bda9757b6442dc417e14cc84b5ff",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_split_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_straight_kenney",
+      "name": "straight road modular piece",
+      "query": "straight road modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-straight.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-straight.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 6148,
+      "source_sha256": "008a6305de778439d1a99be78a3e0945c72a9bc9cc0bade1b51a666d5db01d0b",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_straight_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_straight_lights_kenney",
+      "name": "straight road with light posts",
+      "query": "straight road with light posts",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-straight-lightposts.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-straight-lightposts.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 18216,
+      "source_sha256": "fc5340621fefdd43ab0bbf4bdaa41de9822dc545ce787fbfd92b75ce85d51e62",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_straight_lights_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "motorcycle_kenney",
+      "name": "motorcycle vehicle",
+      "query": "motorcycle vehicle",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-motorcycle.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-motorcycle.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 97172,
+      "source_sha256": "c97911b8dbc2d5dd9d1961b46eb4d1f132b67a6c5a84f45593fea44e0595dd92",
+      "source_glb_path": "godot/assets/polyhaven_candidates/motorcycle_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_green_kenney",
+      "name": "green utility truck",
+      "query": "green utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-green.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-green.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 104228,
+      "source_sha256": "df362d027a09b19395be0e96abd7cc2dc54608dfb920b592e64357b589f9fcd6",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_green_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_purple_kenney",
+      "name": "purple utility truck",
+      "query": "purple utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-purple.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-purple.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 78552,
+      "source_sha256": "03e32f5abcbbd03da3591f42fdaae2cf7d27ed379df7ce0d1f233bea02998565",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_purple_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_red_kenney",
+      "name": "red utility truck",
+      "query": "red utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-red.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-red.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 92436,
+      "source_sha256": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_red_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_yellow_kenney",
+      "name": "yellow utility truck",
+      "query": "yellow utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-yellow.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-yellow.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 93480,
+      "source_sha256": "1ebd83174eab6d2fdf69eb5d8e32bd06a23a86d9edc4fe915a4160430a7c36a5",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_yellow_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERSION_OR_RENDER_FAILED",
+      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
     }
   ],
   "last_run": {
@@ -2874,17 +3174,165 @@
     ],
     "failures": []
   },
-  "conversion_failures": [],
+  "conversion_failures": [
+    {
+      "asset_id": "parking_garage_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_a_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_b_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_c_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "small_building_d_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_corner_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_intersection_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_split_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_straight_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "road_straight_lights_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "motorcycle_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_green_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_purple_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_red_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "asset_id": "truck_yellow_kenney",
+      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    }
+  ],
   "conversion_summary": {
     "converted_and_rendered": 0,
-    "failures": 0
+    "failures": 15
   },
   "sources": [
+    "Kenney official Godot Starter Kit City Builder (pinned commit; CC0 3D assets)",
+    "Kenney official Godot Starter Kit Racing (pinned commit; CC0 3D assets)",
     "Poly Haven (CC0)",
     "Sketchfab (CC0-filtered; downloadable API; requires token)"
   ],
   "sketchfab_last_run": {
     "status": "SKIPPED_TOKEN_NOT_CONFIGURED",
     "message": "Add repository Actions secret SKETCHFAB_API_TOKEN to enable Sketchfab downloads."
-  }
+  },
+  "kenney_last_run": {
+    "downloaded_count": 15,
+    "skipped_existing_count": 0,
+    "error_count": 0,
+    "downloaded": [
+      {
+        "asset_id": "parking_garage_kenney",
+        "bytes": 19204,
+        "sha256": "7373b558fc9b1e27e60b60ca1ce53000af7e132d7304eeb6d49b47528a3b6806"
+      },
+      {
+        "asset_id": "small_building_a_kenney",
+        "bytes": 39660,
+        "sha256": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07"
+      },
+      {
+        "asset_id": "small_building_b_kenney",
+        "bytes": 49764,
+        "sha256": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b"
+      },
+      {
+        "asset_id": "small_building_c_kenney",
+        "bytes": 70088,
+        "sha256": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f"
+      },
+      {
+        "asset_id": "small_building_d_kenney",
+        "bytes": 39348,
+        "sha256": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0"
+      },
+      {
+        "asset_id": "road_corner_kenney",
+        "bytes": 11096,
+        "sha256": "85aec60d66c5084bb658274a1468139a5def1e9e9575c01286ed6c2069916789"
+      },
+      {
+        "asset_id": "road_intersection_kenney",
+        "bytes": 13140,
+        "sha256": "0212ffe9945b933535503372855c54dee20d54ddfc07e1c72963e67558a14183"
+      },
+      {
+        "asset_id": "road_split_kenney",
+        "bytes": 9400,
+        "sha256": "31bf582953db8315edfade4ba49d81145a78bda9757b6442dc417e14cc84b5ff"
+      },
+      {
+        "asset_id": "road_straight_kenney",
+        "bytes": 6148,
+        "sha256": "008a6305de778439d1a99be78a3e0945c72a9bc9cc0bade1b51a666d5db01d0b"
+      },
+      {
+        "asset_id": "road_straight_lights_kenney",
+        "bytes": 18216,
+        "sha256": "fc5340621fefdd43ab0bbf4bdaa41de9822dc545ce787fbfd92b75ce85d51e62"
+      },
+      {
+        "asset_id": "motorcycle_kenney",
+        "bytes": 97172,
+        "sha256": "c97911b8dbc2d5dd9d1961b46eb4d1f132b67a6c5a84f45593fea44e0595dd92"
+      },
+      {
+        "asset_id": "truck_green_kenney",
+        "bytes": 104228,
+        "sha256": "df362d027a09b19395be0e96abd7cc2dc54608dfb920b592e64357b589f9fcd6"
+      },
+      {
+        "asset_id": "truck_purple_kenney",
+        "bytes": 78552,
+        "sha256": "03e32f5abcbbd03da3591f42fdaae2cf7d27ed379df7ce0d1f233bea02998565"
+      },
+      {
+        "asset_id": "truck_red_kenney",
+        "bytes": 92436,
+        "sha256": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c"
+      },
+      {
+        "asset_id": "truck_yellow_kenney",
+        "bytes": 93480,
+        "sha256": "1ebd83174eab6d2fdf69eb5d8e32bd06a23a86d9edc4fe915a4160430a7c36a5"
+      }
+    ],
+    "skipped_existing": [],
+    "errors": []
+  },
+  "candidate_count": 35
 }
