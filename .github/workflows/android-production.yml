@@ -78,6 +78,35 @@ jobs:
       - name: Build Android debug APK
         run: gradle -p android/IronHorizon assembleDebug --no-daemon
 
+      - name: Verify all 39 production GLBs and previews are packaged for runtime
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          root = pathlib.Path(".")
+          catalog = json.loads((root/"godot/assets/production_models/catalog.json").read_text())
+          assets = catalog["assets"]
+          assert len(assets) == 39, f"expected 39 assets, got {len(assets)}"
+          assert len({a["catalog_key"] for a in assets}) == 39, "duplicate catalog keys"
+          assert len({a["model_sha256"] for a in assets}) == 39, "duplicate model hashes"
+          for a in assets:
+              assert (root/"godot/assets/production_models"/a["model_path"]).is_file(), a["model_path"]
+              assert (root/"godot/assets/production_models"/a["thumbnail_path"]).is_file(), a["thumbnail_path"]
+          source = (root/"android/IronHorizon/app/src/main/assets/index.html").read_text()
+          assert "IH_PRODUCTION_ASSETS" in source and "IH_openModelHangar" in source
+          assert "vendor/GLTFLoader.js" in source
+          apk = root/"android/IronHorizon/app/build/outputs/apk/debug/app-debug.apk"
+          with zipfile.ZipFile(apk) as z:
+              names = set(z.namelist())
+              models = [n for n in names if n.startswith("assets/models/") and n.endswith(".glb")]
+              previews = [n for n in names if n.startswith("assets/previews/") and n.endswith(".png")]
+              assert len(models) == 39, f"APK contains {len(models)} GLBs, expected 39"
+              assert len(previews) == 39, f"APK contains {len(previews)} previews, expected 39"
+              assert "assets/vendor/GLTFLoader.js" in names, "GLTFLoader missing from APK"
+              assert "assets/index.html" in names, "game entrypoint missing from APK"
+          print("PASS: 39/39 GLBs + 39/39 thumbnails + GLTFLoader are packaged in APK.")
+          PY
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
