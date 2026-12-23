@@ -1041,10 +1041,11 @@
       "downloaded_bytes": 39660,
       "source_sha256": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07",
       "source_glb_path": "godot/assets/polyhaven_candidates/small_building_a_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "small_building_b_kenney",
@@ -1061,10 +1062,11 @@
       "downloaded_bytes": 49764,
       "source_sha256": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b",
       "source_glb_path": "godot/assets/polyhaven_candidates/small_building_b_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "small_building_c_kenney",
@@ -1081,10 +1083,11 @@
       "downloaded_bytes": 70088,
       "source_sha256": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f",
       "source_glb_path": "godot/assets/polyhaven_candidates/small_building_c_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "small_building_d_kenney",
@@ -1101,10 +1104,11 @@
       "downloaded_bytes": 39348,
       "source_sha256": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0",
       "source_glb_path": "godot/assets/polyhaven_candidates/small_building_d_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "road_corner_kenney",
@@ -1121,10 +1125,11 @@
       "downloaded_bytes": 11096,
       "source_sha256": "85aec60d66c5084bb658274a1468139a5def1e9e9575c01286ed6c2069916789",
       "source_glb_path": "godot/assets/polyhaven_candidates/road_corner_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "road_intersection_kenney",
@@ -1141,10 +1146,11 @@
       "downloaded_bytes": 13140,
       "source_sha256": "0212ffe9945b933535503372855c54dee20d54ddfc07e1c72963e67558a14183",
       "source_glb_path": "godot/assets/polyhaven_candidates/road_intersection_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "road_split_kenney",
@@ -1161,10 +1167,11 @@
       "downloaded_bytes": 9400,
       "source_sha256": "31bf582953db8315edfade4ba49d81145a78bda9757b6442dc417e14cc84b5ff",
       "source_glb_path": "godot/assets/polyhaven_candidates/road_split_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "road_straight_kenney",
@@ -1181,10 +1188,11 @@
       "downloaded_bytes": 6148,
       "source_sha256": "008a6305de778439d1a99be78a3e0945c72a9bc9cc0bade1b51a666d5db01d0b",
       "source_glb_path": "godot/assets/polyhaven_candidates/road_straight_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "road_straight_lights_kenney",
@@ -1201,10 +1209,11 @@
       "downloaded_bytes": 18216,
       "source_sha256": "fc5340621fefdd43ab0bbf4bdaa41de9822dc545ce787fbfd92b75ce85d51e62",
       "source_glb_path": "godot/assets/polyhaven_candidates/road_straight_lights_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "motorcycle_kenney",
@@ -1221,10 +1230,11 @@
       "downloaded_bytes": 97172,
       "source_sha256": "c97911b8dbc2d5dd9d1961b46eb4d1f132b67a6c5a84f45593fea44e0595dd92",
       "source_glb_path": "godot/assets/polyhaven_candidates/motorcycle_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "truck_green_kenney",
@@ -1241,10 +1251,11 @@
       "downloaded_bytes": 104228,
       "source_sha256": "df362d027a09b19395be0e96abd7cc2dc54608dfb920b592e64357b589f9fcd6",
       "source_glb_path": "godot/assets/polyhaven_candidates/truck_green_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "truck_purple_kenney",
@@ -1261,10 +1272,11 @@
       "downloaded_bytes": 78552,
       "source_sha256": "03e32f5abcbbd03da3591f42fdaae2cf7d27ed379df7ce0d1f233bea02998565",
       "source_glb_path": "godot/assets/polyhaven_candidates/truck_purple_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "truck_red_kenney",
@@ -1281,10 +1293,11 @@
       "downloaded_bytes": 92436,
       "source_sha256": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c",
       "source_glb_path": "godot/assets/polyhaven_candidates/truck_red_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     },
     {
       "asset_id": "truck_yellow_kenney",
@@ -1301,10 +1314,11 @@
       "downloaded_bytes": 93480,
       "source_sha256": "1ebd83174eab6d2fdf69eb5d8e32bd06a23a86d9edc4fe915a4160430a7c36a5",
       "source_glb_path": "godot/assets/polyhaven_candidates/truck_yellow_kenney/source.glb",
-      "review_status": "UNREVIEWED_NOT_ASSIGNED",
-      "glb_status": "CONVERSION_OR_RENDER_FAILED",
-      "thumbnail_status": "PENDING_RENDER_FROM_EXACT_MODEL",
-      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "glb_error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
     }
   ],
   "last_run": {
@@ -3178,67 +3192,11 @@
     {
       "asset_id": "parking_garage_kenney",
       "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "small_building_a_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "small_building_b_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "small_building_c_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "small_building_d_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "road_corner_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "road_intersection_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "road_split_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "road_straight_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "road_straight_lights_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "motorcycle_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "truck_green_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "truck_purple_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "truck_red_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
-    },
-    {
-      "asset_id": "truck_yellow_kenney",
-      "error": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
     }
   ],
   "conversion_summary": {
     "converted_and_rendered": 0,
-    "failures": 15
+    "failures": 1
   },
   "sources": [
     "Kenney official Godot Starter Kit City Builder (pinned commit; CC0 3D assets)",
@@ -3251,87 +3209,27 @@
     "message": "Add repository Actions secret SKETCHFAB_API_TOKEN to enable Sketchfab downloads."
   },
   "kenney_last_run": {
-    "downloaded_count": 15,
-    "skipped_existing_count": 0,
+    "downloaded_count": 0,
+    "skipped_existing_count": 15,
     "error_count": 0,
-    "downloaded": [
-      {
-        "asset_id": "parking_garage_kenney",
-        "bytes": 19204,
-        "sha256": "7373b558fc9b1e27e60b60ca1ce53000af7e132d7304eeb6d49b47528a3b6806"
-      },
-      {
-        "asset_id": "small_building_a_kenney",
-        "bytes": 39660,
-        "sha256": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07"
-      },
-      {
-        "asset_id": "small_building_b_kenney",
-        "bytes": 49764,
-        "sha256": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b"
-      },
-      {
-        "asset_id": "small_building_c_kenney",
-        "bytes": 70088,
-        "sha256": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f"
-      },
-      {
-        "asset_id": "small_building_d_kenney",
-        "bytes": 39348,
-        "sha256": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0"
-      },
-      {
-        "asset_id": "road_corner_kenney",
-        "bytes": 11096,
-        "sha256": "85aec60d66c5084bb658274a1468139a5def1e9e9575c01286ed6c2069916789"
-      },
-      {
-        "asset_id": "road_intersection_kenney",
-        "bytes": 13140,
-        "sha256": "0212ffe9945b933535503372855c54dee20d54ddfc07e1c72963e67558a14183"
-      },
-      {
-        "asset_id": "road_split_kenney",
-        "bytes": 9400,
-        "sha256": "31bf582953db8315edfade4ba49d81145a78bda9757b6442dc417e14cc84b5ff"
-      },
-      {
-        "asset_id": "road_straight_kenney",
-        "bytes": 6148,
-        "sha256": "008a6305de778439d1a99be78a3e0945c72a9bc9cc0bade1b51a666d5db01d0b"
-      },
-      {
-        "asset_id": "road_straight_lights_kenney",
-        "bytes": 18216,
-        "sha256": "fc5340621fefdd43ab0bbf4bdaa41de9822dc545ce787fbfd92b75ce85d51e62"
-      },
-      {
-        "asset_id": "motorcycle_kenney",
-        "bytes": 97172,
-        "sha256": "c97911b8dbc2d5dd9d1961b46eb4d1f132b67a6c5a84f45593fea44e0595dd92"
-      },
-      {
-        "asset_id": "truck_green_kenney",
-        "bytes": 104228,
-        "sha256": "df362d027a09b19395be0e96abd7cc2dc54608dfb920b592e64357b589f9fcd6"
-      },
-      {
-        "asset_id": "truck_purple_kenney",
-        "bytes": 78552,
-        "sha256": "03e32f5abcbbd03da3591f42fdaae2cf7d27ed379df7ce0d1f233bea02998565"
-      },
-      {
-        "asset_id": "truck_red_kenney",
-        "bytes": 92436,
-        "sha256": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c"
-      },
-      {
-        "asset_id": "truck_yellow_kenney",
-        "bytes": 93480,
-        "sha256": "1ebd83174eab6d2fdf69eb5d8e32bd06a23a86d9edc4fe915a4160430a7c36a5"
-      }
+    "downloaded": [],
+    "skipped_existing": [
+      "parking_garage_kenney",
+      "small_building_a_kenney",
+      "small_building_b_kenney",
+      "small_building_c_kenney",
+      "small_building_d_kenney",
+      "road_corner_kenney",
+      "road_intersection_kenney",
+      "road_split_kenney",
+      "road_straight_kenney",
+      "road_straight_lights_kenney",
+      "motorcycle_kenney",
+      "truck_green_kenney",
+      "truck_purple_kenney",
+      "truck_red_kenney",
+      "truck_yellow_kenney"
     ],
-    "skipped_existing": [],
     "errors": []
   },
   "candidate_count": 35
