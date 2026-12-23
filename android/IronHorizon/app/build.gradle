@@ -26,6 +26,14 @@ android {
         }
     }
 
+    // Package the verified production GLBs, exact-model previews and catalog
+    // inside the Android APK. These remain available offline through WebViewAssetLoader.
+    sourceSets {
+        main {
+            assets.srcDir("../../../godot/assets/production_models")
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
