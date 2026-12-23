@@ -23,12 +23,15 @@ for item in manifest.get("candidates", []):
         continue
 
     folder = ROOT / item["asset_id"]
+    # Accept source GLTF or already-binary GLB (e.g. Sketchfab CC0).
     source = next(iter(sorted(folder.glob("*.gltf"))), None)
     if source is None:
-        item["glb_status"] = "NO_ROOT_GLTF"
+        source = next(iter(sorted(folder.glob("*.glb"))), None)
+    if source is None:
+        item["glb_status"] = "NO_ROOT_GLTF_OR_GLB"
         continue
 
-    output = folder / (item["asset_id"] + ".glb")
+    output = folder / (item["asset_id"] + "_review.glb")
     preview = folder / (item["asset_id"] + "_preview.png")
     try:
         bpy.ops.wm.read_factory_settings(use_empty=True)
