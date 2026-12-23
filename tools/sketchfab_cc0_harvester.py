@@ -88,7 +88,7 @@ def main():
     results.append({"query":query,"uid":uid,"status":"NO_GLB_DOWNLOAD_URL"}); continue
    size,sha=download(model["url"],ROOT/uid/(uid+".glb"))
    lic=match.get("license",{})
-   item={"asset_id":"sketchfab_"+uid,"name":match.get("name",uid),"query":query,
+   item={"asset_id":uid,"name":match.get("name",uid),"query":query,
     "source_url":"https://sketchfab.com/3d-models/"+uid,
     "source":"Sketchfab","license":"CC0","license_evidence":"Sketchfab search API returned license=cc0; downloadable endpoint supplied model file.",
     "authors":match.get("user",{}),"downloaded_bytes":size,"glb_path":str(ROOT/uid/(uid+".glb")),
