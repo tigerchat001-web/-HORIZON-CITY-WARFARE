@@ -245,7 +245,7 @@ small{
   <span>◆ IRON HORIZON</span>
   <div>
    <button id="speed" onclick="changeSpeed()">1×</button>
-   <button onclick="inventory()">📦</button>
+   <button onclick="inventory()">📦</button>\n   <button onclick="IH_openModelHangar()">🧩 3D</button>
    <button onclick="world()">🌍</button>
    <button onclick="menu()">☰</button>
   </div>
@@ -276,7 +276,10 @@ small{
  <div id="window" class="panel"></div>
 </div>
 
-<script src="vendor/three.min.js"></script>
+<script src="vendor/three.min.js"></script>\n
+<!-- Loads the actual production GLB assets (Three.js r150-compatible legacy loader). -->
+<script src="vendor/GLTFLoader.js"></script>
+
 
 <script>
 "use strict";
@@ -1095,7 +1098,119 @@ function buildingModel(b){
  return g;
 }
 
-function rebuild(){
+
+/* =========================================================
+   PRODUCTION GLB RUNTIME + MODEL HANGAR
+   Loads the verified 39 catalog GLBs on demand and displays
+   their exact models in a rotatable 3D inspection hangar.
+   ========================================================= */
+const IH_PRODUCTION_ASSETS = [{"key":"city_hall","name":"City Hall Building","model":"models/city_hall.glb","thumb":"previews/city_hall_preview.png"},{"key":"hospital","name":"Hospital Building","model":"models/hospital.glb","thumb":"previews/hospital_preview.png"},{"key":"school","name":"Japanese School Building","model":"models/school.glb","thumb":"previews/school_preview.png"},{"key":"factory","name":"Industrial Factory Building","model":"models/factory.glb","thumb":"previews/factory_preview.png"},{"key":"power_plant","name":"Coal Power Plant","model":"models/power_plant.glb","thumb":"previews/power_plant_preview.png"},{"key":"refinery","name":"Oil Refinery Plant","model":"models/refinery.glb","thumb":"previews/refinery_preview.png"},{"key":"airport_terminal","name":"Airport Terminal Building","model":"models/airport_terminal.glb","thumb":"previews/airport_terminal_preview.png"},{"key":"port_terminal","name":"Container Port Terminal","model":"models/port_terminal.glb","thumb":"previews/port_terminal_preview.png"},{"key":"cargo_ship","name":"Cargo Container Ship","model":"models/cargo_ship.glb","thumb":"previews/cargo_ship_preview.png"},{"key":"helicopter","name":"Helicopter","model":"models/helicopter.glb","thumb":"previews/helicopter_preview.png"},{"key":"tank","name":"Tank2","model":"models/tank.glb","thumb":"previews/tank_preview.png"},{"key":"railway_station","name":"Brick Train Station","model":"models/railway_station.glb","thumb":"previews/railway_station_preview.png"},{"key":"warehouse","name":"Industrial Metal Warehouse","model":"models/warehouse.glb","thumb":"previews/warehouse_preview.png"},{"key":"farm_barn","name":"Low-Poly Red Barn","model":"models/farm_barn.glb","thumb":"previews/farm_barn_preview.png"},{"key":"wind_turbine","name":"Wind Turbine","model":"models/wind_turbine.glb","thumb":"previews/wind_turbine_preview.png"},{"key":"solar_farm","name":"Solar Power Farm","model":"models/solar_farm.glb","thumb":"previews/solar_farm_preview.png"},{"key":"wastewater_plant","name":"Sewage Treatment Plant","model":"models/wastewater_plant.glb","thumb":"previews/wastewater_plant_preview.png"},{"key":"lighthouse","name":"Lighthouse","model":"models/lighthouse.glb","thumb":"previews/lighthouse_preview.png"},{"key":"apartment","name":"Town Danchi Apartment Block","model":"models/apartment.glb","thumb":"previews/apartment_preview.png"},{"key":"market","name":"Supermarket with Parking Lot","model":"models/market.glb","thumb":"previews/market_preview.png"},{"key":"stadium","name":"Football Stadium","model":"models/stadium.glb","thumb":"previews/stadium_preview.png"},{"key":"road_segment","name":"Road Segment","model":"models/road_segment.glb","thumb":"previews/road_segment_preview.png"},{"key":"rail_track_curve","name":"Curved Railway Track","model":"models/rail_track_curve.glb","thumb":"previews/rail_track_curve_preview.png"},{"key":"diesel_locomotive","name":"Diesel Locomotive (Light)","model":"models/diesel_locomotive.glb","thumb":"previews/diesel_locomotive_preview.png"},{"key":"freight_container_car","name":"Container Car (Light)","model":"models/freight_container_car.glb","thumb":"previews/freight_container_car_preview.png"},{"key":"waterfall","name":"Rocky Waterfall","model":"models/waterfall.glb","thumb":"previews/waterfall_preview.png"},{"key":"oil_tanker_ship","name":"Oil Tanker Ship","model":"models/oil_tanker_ship.glb","thumb":"previews/oil_tanker_ship_preview.png"},{"key":"soldier","name":"Soldier (Light GLB)","model":"models/soldier.glb","thumb":"previews/soldier_preview.png"},{"key":"fighter_jet","name":"Modern Fighter Jet","model":"models/fighter_jet.glb","thumb":"previews/fighter_jet_preview.png"},{"key":"army_base","name":"Army Base","model":"models/army_base.glb","thumb":"previews/army_base_preview.png"},{"key":"aircraft_hangar","name":"Aircraft Hangar","model":"models/aircraft_hangar.glb","thumb":"previews/aircraft_hangar_preview.png"},{"key":"aircraft_carrier","name":"Aircraft Carrier","model":"models/aircraft_carrier.glb","thumb":"previews/aircraft_carrier_preview.png"},{"key":"military_submarine","name":"Black Military Submarine","model":"models/military_submarine.glb","thumb":"previews/military_submarine_preview.png"},{"key":"harbor_pier","name":"Wooden Dock Pier","model":"models/harbor_pier.glb","thumb":"previews/harbor_pier_preview.png"},{"key":"office_building","name":"Office03 Basic","model":"models/office_building.glb","thumb":"previews/office_building_preview.png"},{"key":"car_sedan","name":"Car Sedan","model":"models/car_sedan.glb","thumb":"previews/car_sedan_preview.png"},{"key":"armored_personnel_carrier","name":"Armored Personnel Carrier","model":"models/armored_personnel_carrier.glb","thumb":"previews/armored_personnel_carrier_preview.png"},{"key":"military_cargo_plane","name":"Military Cargo Plane","model":"models/military_cargo_plane.glb","thumb":"previews/military_cargo_plane_preview.png"},{"key":"military_transport_helicopter","name":"Military Transport Helicopter","model":"models/military_transport_helicopter.glb","thumb":"previews/military_transport_helicopter_preview.png"}];
+const IH_GLB_LOADER = new THREE.GLTFLoader();
+const IH_GLB_CACHE = new Map();
+const IH_BUILDING_MODEL_MAP = {
+  hq:"city_hall", home:"apartment", tower:"apartment", market:"market",
+  hospital:"hospital", factory:"factory", plant:"power_plant",
+  refinery:"refinery", farm:"farm_barn", wind:"wind_turbine",
+  solar:"solar_farm", airport:"airport_terminal", port:"port_terminal",
+  stadium:"stadium", base:"army_base", rail:"rail_track_curve",
+  station:"railway_station"
+};
+function IH_assetUrl(asset){
+  const android = location.hostname === "appassets.androidplatform.net";
+  return android ? asset.model : ("godot/assets/production_models/" + asset.model);
+}
+function IH_loadGLB(asset){
+  if(IH_GLB_CACHE.has(asset.key)) return IH_GLB_CACHE.get(asset.key);
+  const promise = new Promise((resolve,reject)=>{
+    IH_GLB_LOADER.load(IH_assetUrl(asset), gltf=>resolve(gltf.scene), undefined, reject);
+  });
+  IH_GLB_CACHE.set(asset.key,promise);
+  return promise;
+}
+function IH_fitModel(root, size){
+  const box3=new THREE.Box3().setFromObject(root);
+  const dims=box3.getSize(new THREE.Vector3());
+  const center=box3.getCenter(new THREE.Vector3());
+  const maxDim=Math.max(dims.x,dims.y,dims.z)||1;
+  const scale=size/maxDim;
+  root.scale.setScalar(scale);
+  root.position.set(-center.x*scale,-box3.min.y*scale,-center.z*scale);
+  root.traverse(o=>{
+    if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+  });
+  return root;
+}
+const IH_ORIGINAL_BUILDING_MODEL=buildingModel;
+buildingModel=function(b){
+  const fallback=IH_ORIGINAL_BUILDING_MODEL(b);
+  const key=IH_BUILDING_MODEL_MAP[b.type];
+  if(!key) return fallback;
+  const asset=IH_PRODUCTION_ASSETS.find(a=>a.key===key);
+  if(!asset) return fallback;
+  IH_loadGLB(asset).then(source=>{
+    if(!fallback.parent) return;
+    while(fallback.children.length) fallback.remove(fallback.children[0]);
+    const model=IH_fitModel(source.clone(true),1.65);
+    fallback.add(model);
+  }).catch(err=>console.warn("GLB load failed:",key,err));
+  return fallback;
+};
+let IH_HANGAR_RENDERER=null, IH_HANGAR_SCENE=null, IH_HANGAR_CAMERA=null;
+let IH_HANGAR_OBJECT=null, IH_HANGAR_FRAME=0, IH_HANGAR_INDEX=0;
+function IH_openModelHangar(){
+  const win=$("window"), modal=$("modal");
+  const rows=IH_PRODUCTION_ASSETS.map((a,i)=>
+    '<button data-model-index="'+i+'" style="display:flex;align-items:center;gap:7px;min-width:125px;text-align:left">'+
+    '<img loading="lazy" src="'+(location.hostname==="appassets.androidplatform.net"?a.thumb:"godot/assets/production_models/"+a.thumb)+
+    '" style="width:42px;height:42px;object-fit:contain;background:#dce5e8;border-radius:5px">'+
+    '<span style="font-size:10px">'+a.name+'</span></button>'
+  ).join("");
+  win.innerHTML='<h2>Production 3D Model Hangar · 39 Assets</h2>'+
+    '<p>Chagua modeli ili kuiona ikiwa 3D halisi. Buruta kuzungusha; tumia +/− kukuza.</p>'+
+    '<div id="ih-model-grid" style="display:flex;flex-wrap:wrap;gap:5px;max-height:170px;overflow:auto">'+rows+'</div>'+
+    '<h3 id="ih-model-title" style="color:#e8c777">Loading model…</h3>'+
+    '<div id="ih-model-view" style="width:100%;height:300px;background:#071724;border:1px solid #365a70;border-radius:9px;overflow:hidden;touch-action:none"></div>'+
+    '<p id="ih-model-status" style="font-size:11px;color:#9fc6d9">Modeli inasomwa kutoka kwenye APK.</p>'+
+    '<button id="ih-model-close">Funga</button>';
+  modal.style.display="flex";
+  const view=$("ih-model-view");
+  IH_HANGAR_SCENE=new THREE.Scene();
+  IH_HANGAR_SCENE.background=new THREE.Color(0x102638);
+  IH_HANGAR_CAMERA=new THREE.PerspectiveCamera(45,view.clientWidth/300,.01,100);
+  IH_HANGAR_CAMERA.position.set(3,2.2,3);
+  IH_HANGAR_RENDERER=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  IH_HANGAR_RENDERER.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  IH_HANGAR_RENDERER.setSize(view.clientWidth,300);
+  view.appendChild(IH_HANGAR_RENDERER.domElement);
+  IH_HANGAR_SCENE.add(new THREE.HemisphereLight(0xffffff,0x405060,2));
+  const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(3,6,4);IH_HANGAR_SCENE.add(keyLight);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x294354,roughness:1}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.015;IH_HANGAR_SCENE.add(floor);
+  const gridHelper=new THREE.GridHelper(10,20,0x8ba6b5,0x466071);gridHelper.position.y=.002;IH_HANGAR_SCENE.add(gridHelper);
+  const selectModel=async index=>{
+    IH_HANGAR_INDEX=(index+IH_PRODUCTION_ASSETS.length)%IH_PRODUCTION_ASSETS.length;
+    const asset=IH_PRODUCTION_ASSETS[IH_HANGAR_INDEX];
+    $("ih-model-title").textContent=asset.name+" ("+(IH_HANGAR_INDEX+1)+"/39)";
+    $("ih-model-status").textContent="Inapakia GLB halisi…";
+    try{
+      const source=await IH_loadGLB(asset);
+      if(IH_HANGAR_OBJECT)IH_HANGAR_SCENE.remove(IH_HANGAR_OBJECT);
+      IH_HANGAR_OBJECT=IH_fitModel(source.clone(true),2.4);
+      IH_HANGAR_SCENE.add(IH_HANGAR_OBJECT);
+      $("ih-model-status").textContent="GLB imepakiwa: "+asset.model;
+    }catch(err){$("ih-model-status").textContent="Imeshindwa kupakia: "+String(err);}
+  };
+  win.querySelectorAll("[data-model-index]").forEach(btn=>btn.addEventListener("click",()=>selectModel(Number(btn.dataset.modelIndex))));
+  $("ih-model-close").onclick=()=>{cancelAnimationFrame(IH_HANGAR_FRAME);modal.style.display="none";if(IH_HANGAR_RENDERER){IH_HANGAR_RENDERER.dispose();IH_HANGAR_RENDERER=null;}};
+  let dragging=false,lastX=0,lastY=0,rotY=0,rotX=0;
+  view.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;view.setPointerCapture(e.pointerId);});
+  view.addEventListener("pointermove",e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.01;rotX+=(e.clientY-lastY)*.01;lastX=e.clientX;lastY=e.clientY;if(IH_HANGAR_OBJECT){IH_HANGAR_OBJECT.rotation.y=rotY;IH_HANGAR_OBJECT.rotation.x=Math.max(-.8,Math.min(.8,rotX));}});
+  view.addEventListener("pointerup",()=>dragging=false);
+  view.addEventListener("wheel",e=>{IH_HANGAR_CAMERA.position.multiplyScalar(e.deltaY>0?1.1:.9);});
+  const animate=()=>{if(modal.style.display==="none")return;IH_HANGAR_FRAME=requestAnimationFrame(animate);if(IH_HANGAR_OBJECT&&!dragging)IH_HANGAR_OBJECT.rotation.y+=.003;IH_HANGAR_RENDERER.render(IH_HANGAR_SCENE,IH_HANGAR_CAMERA);};
+  animate();selectModel(0);
+}
+\nfunction rebuild(){
  for(const m of models)scene.remove(m);
 
  models=[];
