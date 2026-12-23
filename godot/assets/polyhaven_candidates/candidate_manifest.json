@@ -1806,6 +1806,1070 @@
             "name": "Boulder 01"
           }
         ]
+      },
+      {
+        "query": "artillery self propelled howitzer cannon",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "bolt_action_rifle_7_62",
+            "name": "Bolt Action Rifle 7.62"
+          },
+          {
+            "asset_id": "service_pistol",
+            "name": "Service Pistol"
+          },
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "portable_welding_cart",
+            "name": "Portable Welding Cart"
+          },
+          {
+            "asset_id": "bolt_cutters_01",
+            "name": "Bolt Cutters 01"
+          }
+        ]
+      },
+      {
+        "query": "multiple launch rocket system MLRS",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          },
+          {
+            "asset_id": "moon_rock_01",
+            "name": "Moon Rock 01"
+          },
+          {
+            "asset_id": "moon_rock_07",
+            "name": "Moon Rock 07"
+          },
+          {
+            "asset_id": "moon_rock_03",
+            "name": "Moon Rock 03"
+          },
+          {
+            "asset_id": "moon_rock_04",
+            "name": "Moon Rock 04"
+          },
+          {
+            "asset_id": "moon_rock_06",
+            "name": "Moon Rock 06"
+          },
+          {
+            "asset_id": "moon_rock_05",
+            "name": "Moon Rock 05"
+          },
+          {
+            "asset_id": "moon_rock_02",
+            "name": "Moon Rock 02"
+          }
+        ]
+      },
+      {
+        "query": "military radar mobile radar air defense radar",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "vintage_radio_transceiver",
+            "name": "Vintage Radio Transceiver"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          },
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "modular_airduct_circular_01",
+            "name": "Modular Airduct Circular 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          }
+        ]
+      },
+      {
+        "query": "surface to air missile launcher SAM",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "bunsen_burner",
+            "name": "Bunsen Burner"
+          },
+          {
+            "asset_id": "vintage_flashlight",
+            "name": "Vintage Flashlight"
+          },
+          {
+            "asset_id": "leather_cleaner_can",
+            "name": "Leather Cleaner Can"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "american_football",
+            "name": "American Football"
+          },
+          {
+            "asset_id": "industrial_microscope",
+            "name": "Industrial Microscope"
+          }
+        ]
+      },
+      {
+        "query": "military air base air force base",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "baseball_bat",
+            "name": "Baseball Bat"
+          },
+          {
+            "asset_id": "baseball_01",
+            "name": "Baseball 01"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "vintage_radio_transceiver",
+            "name": "Vintage Radio Transceiver"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          }
+        ]
+      },
+      {
+        "query": "airport air traffic control tower",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          },
+          {
+            "asset_id": "concrete_road_barrier_02",
+            "name": "Concrete Road Barrier 02"
+          },
+          {
+            "asset_id": "modular_airduct_circular_01",
+            "name": "Modular Airduct Circular 01"
+          },
+          {
+            "asset_id": "concrete_road_barrier",
+            "name": "Concrete Road Barrier"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          }
+        ]
+      },
+      {
+        "query": "naval base naval dockyard",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "seadogs_compass",
+            "name": "Seadogs Compass"
+          },
+          {
+            "asset_id": "coastal_cliff_02",
+            "name": "Coastal Cliff 02"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "baseball_01",
+            "name": "Baseball 01"
+          },
+          {
+            "asset_id": "coast_rocks_03",
+            "name": "Coast Rocks 03"
+          },
+          {
+            "asset_id": "coastal_cliff_01",
+            "name": "Coastal Cliff 01"
+          },
+          {
+            "asset_id": "baseball_bat",
+            "name": "Baseball Bat"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          }
+        ]
+      },
+      {
+        "query": "tugboat harbor tug",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "lateral_sea_marker",
+            "name": "Lateral Sea Marker"
+          },
+          {
+            "asset_id": "life_jacket",
+            "name": "Life Jacket"
+          },
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "lifebuoy",
+            "name": "Lifebuoy"
+          },
+          {
+            "asset_id": "dutch_ship_large_01",
+            "name": "Dutch Ship Large 01"
+          },
+          {
+            "asset_id": "dutch_ship_medium",
+            "name": "Dutch Ship Medium"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          }
+        ]
+      },
+      {
+        "query": "patrol boat coast guard vessel",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "coast_line_01",
+            "name": "Coast Line 01"
+          },
+          {
+            "asset_id": "coast_rocks_03",
+            "name": "Coast Rocks 03"
+          },
+          {
+            "asset_id": "coast_line_02",
+            "name": "Coast Line 02"
+          },
+          {
+            "asset_id": "coast_rocks_05",
+            "name": "Coast Rocks 05"
+          },
+          {
+            "asset_id": "coast_rocks_01",
+            "name": "Coast Rocks 01"
+          },
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "coastal_cliff_01",
+            "name": "Coastal Cliff 01"
+          },
+          {
+            "asset_id": "coast_land_rocks_03",
+            "name": "Coast Land Rocks 03"
+          }
+        ]
+      },
+      {
+        "query": "passenger ferry ship",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "ship_pinnace",
+            "name": "Ship Pinnace"
+          },
+          {
+            "asset_id": "dutch_ship_large_01",
+            "name": "Dutch Ship Large 01"
+          },
+          {
+            "asset_id": "dutch_ship_medium",
+            "name": "Dutch Ship Medium"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "modular_wooden_pier",
+            "name": "Modular Wooden Pier"
+          },
+          {
+            "asset_id": "life_jacket",
+            "name": "Life Jacket"
+          }
+        ]
+      },
+      {
+        "query": "container crane port gantry crane",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "wooden_crate_01",
+            "name": "Wooden Crate 01"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "wooden_crate_02",
+            "name": "Wooden Crate 02"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "plastic_crate_02",
+            "name": "Plastic Crate 02"
+          },
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "portable_welding_cart",
+            "name": "Portable Welding Cart"
+          }
+        ]
+      },
+      {
+        "query": "commercial passenger airplane airliner",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "modern_ceiling_lamp_01",
+            "name": "Modern Ceiling Lamp 01"
+          },
+          {
+            "asset_id": "ceiling_fan",
+            "name": "Ceiling Fan"
+          },
+          {
+            "asset_id": "classic_laptop",
+            "name": "Classic Laptop"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "projector_screen",
+            "name": "Projector Screen"
+          },
+          {
+            "asset_id": "kite_shield",
+            "name": "Kite Shield"
+          }
+        ]
+      },
+      {
+        "query": "airport aircraft fuel tanker truck",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "propane_tank",
+            "name": "Propane Tank"
+          },
+          {
+            "asset_id": "metal_jerrycan_green",
+            "name": "Metal Jerrycan Green"
+          },
+          {
+            "asset_id": "metal_jerrycan",
+            "name": "Metal Jerrycan"
+          },
+          {
+            "asset_id": "plastic_jerrycan",
+            "name": "Plastic Jerrycan"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "oil_tin",
+            "name": "Oil Tin"
+          },
+          {
+            "asset_id": "Barrel_01",
+            "name": "Barrel_01"
+          }
+        ]
+      },
+      {
+        "query": "airport baggage tractor tug",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "trashbag",
+            "name": "Trashbag"
+          },
+          {
+            "asset_id": "vintage_suitcase",
+            "name": "Vintage Suitcase"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "trowel_01",
+            "name": "Trowel 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "tire_pump",
+            "name": "Tire Pump"
+          },
+          {
+            "asset_id": "tool_cart",
+            "name": "Tool Cart"
+          }
+        ]
+      },
+      {
+        "query": "airport fire rescue engine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "barrel_stove",
+            "name": "Barrel Stove"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "wooden_axe_03",
+            "name": "Wooden Axe 03"
+          }
+        ]
+      },
+      {
+        "query": "police patrol car vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "old_tyre",
+            "name": "Old Tyre"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "tool_cart",
+            "name": "Tool Cart"
+          },
+          {
+            "asset_id": "CoffeeCart_01",
+            "name": "Coffee Cart 01"
+          },
+          {
+            "asset_id": "rusted_wheel_rim_01",
+            "name": "Rusted Wheel Rim 01"
+          }
+        ]
+      },
+      {
+        "query": "ambulance emergency medical vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "medical_box",
+            "name": "Medical Box"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "wheelchair_01",
+            "name": "Wheelchair 01"
+          },
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "rusted_wheel_rim_01",
+            "name": "Rusted Wheel Rim 01"
+          },
+          {
+            "asset_id": "medical_tape",
+            "name": "Medical Tape"
+          }
+        ]
+      },
+      {
+        "query": "fire engine fire truck vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "barrel_stove",
+            "name": "Barrel Stove"
+          }
+        ]
+      },
+      {
+        "query": "garbage collection refuse truck",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "trashbag",
+            "name": "Trashbag"
+          },
+          {
+            "asset_id": "metal_trash_can",
+            "name": "Metal Trash Can"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "old_tyre",
+            "name": "Old Tyre"
+          },
+          {
+            "asset_id": "picke_dirty_01",
+            "name": "Picke Dirty 01"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "multi_cleaner_bottle",
+            "name": "Multi Cleaner Bottle"
+          },
+          {
+            "asset_id": "metal_jerrycan_green",
+            "name": "Metal Jerrycan Green"
+          }
+        ]
+      },
+      {
+        "query": "excavator construction machine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "drill_press_01",
+            "name": "Drill Press 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "crowbar_01",
+            "name": "Crowbar 01"
+          },
+          {
+            "asset_id": "sledgehammer_01",
+            "name": "Sledgehammer 01"
+          },
+          {
+            "asset_id": "wooden_ladder",
+            "name": "Wooden Ladder"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "ratchet_wrench",
+            "name": "Ratchet Wrench"
+          }
+        ]
+      },
+      {
+        "query": "bulldozer construction machine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "drill_press_01",
+            "name": "Drill Press 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "sledgehammer_01",
+            "name": "Sledgehammer 01"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "wooden_ladder",
+            "name": "Wooden Ladder"
+          },
+          {
+            "asset_id": "ratchet_wrench",
+            "name": "Ratchet Wrench"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "cement_bag",
+            "name": "Cement Bag"
+          }
+        ]
+      },
+      {
+        "query": "dump truck construction vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "drill_press_01",
+            "name": "Drill Press 01"
+          },
+          {
+            "asset_id": "cement_bag",
+            "name": "Cement Bag"
+          },
+          {
+            "asset_id": "metal_trash_can",
+            "name": "Metal Trash Can"
+          },
+          {
+            "asset_id": "old_tyre",
+            "name": "Old Tyre"
+          }
+        ]
+      },
+      {
+        "query": "mobile construction crane",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "crowbar_01",
+            "name": "Crowbar 01"
+          },
+          {
+            "asset_id": "plastic_crate_02",
+            "name": "Plastic Crate 02"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "ratchet_wrench",
+            "name": "Ratchet Wrench"
+          },
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "wooden_ladder",
+            "name": "Wooden Ladder"
+          }
+        ]
+      },
+      {
+        "query": "police station building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "stationery_supplies",
+            "name": "Stationery Supplies"
+          },
+          {
+            "asset_id": "vintage_stapler",
+            "name": "Vintage Stapler"
+          }
+        ]
+      },
+      {
+        "query": "fire station building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "barrel_stove",
+            "name": "Barrel Stove"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          }
+        ]
+      },
+      {
+        "query": "bank building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "large_castle_door",
+            "name": "Large Castle Door"
+          },
+          {
+            "asset_id": "rollershutter_window_01",
+            "name": "Rollershutter Window 01"
+          }
+        ]
+      },
+      {
+        "query": "hotel building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "large_castle_door",
+            "name": "Large Castle Door"
+          },
+          {
+            "asset_id": "modern_ceiling_lamp_01",
+            "name": "Modern Ceiling Lamp 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          }
+        ]
+      },
+      {
+        "query": "parking garage multi storey car park",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          },
+          {
+            "asset_id": "tool_cart",
+            "name": "Tool Cart"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "industrial_storage_cart",
+            "name": "Industrial Storage Cart"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          },
+          {
+            "asset_id": "mounted_fluorescent_lights",
+            "name": "Mounted Fluorescent Lights"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "metal_tool_chest",
+            "name": "Metal Tool Chest"
+          }
+        ]
       }
     ],
     "failures": []
