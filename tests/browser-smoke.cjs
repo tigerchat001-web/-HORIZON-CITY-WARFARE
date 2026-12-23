@@ -42,10 +42,31 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const pageErrors = [];
     const pageConsoleErrors = [];
+    const failedRequests = [];
+    const scriptResponses = [];
     page.on("console", message => { if (message.type() === "error") pageConsoleErrors.push(message.text()); });
-    page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("pageerror", error => pageErrors.push(error.stack || error.message));
+    page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
+    page.on("response", response => {
+      if (/\\.js(?:\\?|$)/.test(response.url())) scriptResponses.push({ url: response.url(), status: response.status() });
+    });
     await page.goto("http://127.0.0.1:" + address.port + "/index.html", { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => !!window.IHRegional, null, { timeout: 10000 });
+    try {
+      await page.waitForFunction(() => !!window.IHRegional, null, { timeout: 10000 });
+    } catch (error) {
+      const diagnostics = await page.evaluate(() => ({
+        readyState: document.readyState,
+        scripts: Array.from(document.scripts).map(script => ({ src: script.src, type: script.type })),
+        regionalType: typeof window.IHRegional,
+        gameType: typeof game,
+        cityCount: typeof game !== "undefined" && game?.cities ? game.cities.length : null,
+        regionalInstalled: window.__IHRegionalInstalled === true
+      }));
+      throw new Error("Regional script failed to initialize: " + JSON.stringify({
+        diagnostics, pageErrors, pageConsoleErrors, failedRequests, scriptResponses,
+        waitError: error.message
+      }));
+    }
     const ready = await page.evaluate(() => {
       try { return { cityCount: typeof game !== "undefined" && game.cities ? game.cities.length : null, ensured: window.IHRegional.ensure() }; }
       catch (error) { return { cityCount: typeof game !== "undefined" && game.cities ? game.cities.length : null, ensureError: error.message }; }
