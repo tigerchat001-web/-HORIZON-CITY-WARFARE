@@ -2,6 +2,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
@@ -30,6 +31,12 @@ async function main() {
 
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const inlineScripts = Array.from(html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi));
+  for (let i = 0; i < inlineScripts.length; i++) {
+    try { new vm.Script(inlineScripts[i][1], { filename: "index.html:inline-script-" + (i + 1) }); }
+    catch (error) { throw new Error("Inline JavaScript syntax failure: " + (error.stack || error.message)); }
+  }
   let browser;
   try {
     browser = await chromium.launch({
