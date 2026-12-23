@@ -78,7 +78,17 @@ for item in manifest.get("candidates", []):
         scene.render.image_settings.file_format = "PNG"
         scene.render.film_transparent = False
         scene.render.filepath = str(preview.resolve())
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
+        # Select an engine supported by the installed Blender (3.x or 4.x).
+        available_engines = set(bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys())
+        if "BLENDER_EEVEE_NEXT" in available_engines:
+            scene.render.engine = "BLENDER_EEVEE_NEXT"
+        elif "BLENDER_EEVEE" in available_engines:
+            scene.render.engine = "BLENDER_EEVEE"
+        elif "CYCLES" in available_engines:
+            scene.render.engine = "CYCLES"
+            scene.cycles.samples = 16
+        else:
+            scene.render.engine = "BLENDER_WORKBENCH"
         bpy.ops.render.render(write_still=True)
 
         if not preview.exists() or preview.stat().st_size < 1024:
