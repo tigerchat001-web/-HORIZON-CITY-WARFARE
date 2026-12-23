@@ -2878,5 +2878,13 @@
   "conversion_summary": {
     "converted_and_rendered": 0,
     "failures": 0
+  },
+  "sources": [
+    "Poly Haven (CC0)",
+    "Sketchfab (CC0-filtered; downloadable API; requires token)"
+  ],
+  "sketchfab_last_run": {
+    "status": "SKIPPED_TOKEN_NOT_CONFIGURED",
+    "message": "Add repository Actions secret SKETCHFAB_API_TOKEN to enable Sketchfab downloads."
   }
 }
