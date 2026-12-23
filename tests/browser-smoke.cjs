@@ -68,10 +68,15 @@ async function main() {
       }));
     }
     const ready = await page.evaluate(() => {
-      try { return { cityCount: typeof game !== "undefined" && game.cities ? game.cities.length : null, ensured: window.IHRegional.ensure() }; }
-      catch (error) { return { cityCount: typeof game !== "undefined" && game.cities ? game.cities.length : null, ensureError: error.message }; }
+      let cityCount = null;
+      try { cityCount = typeof game !== "undefined" && game && Array.isArray(game.cities) ? game.cities.length : null; }
+      catch (error) { return { cityCount, stateError: error.message, regionalType: typeof window.IHRegional }; }
+      try { return { cityCount, ensured: window.IHRegional.ensure(), gameOnWindow: !!window.game, readyState: document.readyState }; }
+      catch (error) { return { cityCount, ensureError: error.stack || error.message, gameOnWindow: !!window.game, readyState: document.readyState }; }
     });
-    if (!ready.ensured) throw new Error("Regional bootstrap did not initialize: " + JSON.stringify(ready));
+    if (!ready.ensured) throw new Error("Regional bootstrap did not initialize: " + JSON.stringify({
+      ready, pageErrors, pageConsoleErrors, failedRequests, scriptResponses
+    }));
 
     const initial = await page.evaluate(() => {
       window.world();
