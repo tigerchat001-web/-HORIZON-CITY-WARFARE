@@ -34,11 +34,45 @@ TARGETS = [
     {"query":"apartment residential building", "match":["apartment","apartments","residential building","apartment building"]},
     {"query":"market shopping center supermarket building", "match":["market hall","market building","shopping center","shopping centre","supermarket"]},
     {"query":"stadium sports arena", "match":["stadium","sports arena"]},
+    # Additional missing military assets
+    {"query":"artillery self propelled howitzer cannon", "match":["artillery","self propelled howitzer","howitzer","field gun"]},
+    {"query":"multiple launch rocket system MLRS", "match":["multiple launch rocket","mlrs","rocket artillery"]},
+    {"query":"military radar mobile radar air defense radar", "match":["military radar","mobile radar","air defense radar","radar station"]},
+    {"query":"surface to air missile launcher SAM", "match":["surface to air missile","sam launcher","missile launcher"]},
+    {"query":"military air base air force base", "match":["air base","airbase","air force base"]},
+    {"query":"airport air traffic control tower", "match":["control tower","air traffic control tower"]},
+    # Missing naval and port craft/equipment
+    {"query":"naval base naval dockyard", "match":["naval base","naval dockyard","naval shipyard"]},
+    {"query":"tugboat harbor tug", "match":["tugboat","tug boat","harbor tug","harbour tug"]},
+    {"query":"patrol boat coast guard vessel", "match":["patrol boat","coast guard vessel"]},
+    {"query":"passenger ferry ship", "match":["passenger ferry","ferry boat","ferry ship"]},
+    {"query":"container crane port gantry crane", "match":["container crane","gantry crane","ship to shore crane"]},
+    # Airport aircraft and ground services
+    {"query":"commercial passenger airplane airliner", "match":["passenger airplane","passenger aircraft","commercial airliner","airliner"]},
+    {"query":"airport aircraft fuel tanker truck", "match":["airport fuel truck","aircraft refueler","fuel tanker truck"]},
+    {"query":"airport baggage tractor tug", "match":["baggage tractor","airport tug","baggage tug"]},
+    {"query":"airport fire rescue engine", "match":["airport fire engine","airport crash tender","airport rescue vehicle"]},
+    # City emergency and service fleet
+    {"query":"police patrol car vehicle", "match":["police car","police vehicle","patrol car"]},
+    {"query":"ambulance emergency medical vehicle", "match":["ambulance","emergency medical vehicle"]},
+    {"query":"fire engine fire truck vehicle", "match":["fire engine","fire truck"]},
+    {"query":"garbage collection refuse truck", "match":["garbage truck","refuse truck","waste collection truck"]},
+    # Construction equipment
+    {"query":"excavator construction machine", "match":["excavator"]},
+    {"query":"bulldozer construction machine", "match":["bulldozer","dozer"]},
+    {"query":"dump truck construction vehicle", "match":["dump truck","tipper truck"]},
+    {"query":"mobile construction crane", "match":["mobile crane","construction crane"]},
+    # Missing civic buildings
+    {"query":"police station building", "match":["police station"]},
+    {"query":"fire station building", "match":["fire station"]},
+    {"query":"bank building", "match":["bank building","bank"]},
+    {"query":"hotel building", "match":["hotel building","hotel"]},
+    {"query":"parking garage multi storey car park", "match":["parking garage","parking structure","multi storey car park","parking building"]},
 ]
 REJECT_TOKENS = {
     "desk","chair","table","crate","box","lamp","cliff","mountainside","dandelion",
-    "console","football","supplies","hand","truck","drill","press","pot",
-    "fire","escape","facade","furniture","prop"
+    "console","football","supplies","hand","drill","press","pot",
+    "escape","facade","furniture","prop"
 }
 
 def get(url):
