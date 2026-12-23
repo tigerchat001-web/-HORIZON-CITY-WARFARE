@@ -41,9 +41,16 @@ async function main() {
     });
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const pageErrors = [];
+    const pageConsoleErrors = [];
+    page.on("console", message => { if (message.type() === "error") pageConsoleErrors.push(message.text()); });
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto("http://127.0.0.1:" + address.port + "/index.html", { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => !!window.IHRegional && window.IHRegional.ensure(), null, { timeout: 30000 });
+    await page.waitForFunction(() => !!window.IHRegional, null, { timeout: 10000 });
+    const ready = await page.evaluate(() => {
+      try { return { cityCount: typeof game !== "undefined" && game.cities ? game.cities.length : null, ensured: window.IHRegional.ensure() }; }
+      catch (error) { return { cityCount: typeof game !== "undefined" && game.cities ? game.cities.length : null, ensureError: error.message }; }
+    });
+    if (!ready.ensured) throw new Error("Regional bootstrap did not initialize: " + JSON.stringify(ready));
 
     const initial = await page.evaluate(() => {
       window.world();
@@ -81,7 +88,7 @@ async function main() {
     if (restored.routes !== trade.routeCount || restored.trade !== 5 || restored.cities !== 11) {
       throw new Error("Saved world did not restore correctly: " + JSON.stringify(restored));
     }
-    if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
+    if (pageErrors.length || pageConsoleErrors.length) throw new Error("Browser runtime errors: " + pageErrors.concat(pageConsoleErrors).join(" | "));
     process.stdout.write(JSON.stringify({ initial, trade, restored, pageErrors }) + "\n");
   } finally {
     if (browser) await browser.close();
