@@ -1,0 +1,172 @@
+name: Iron Horizon Production Validation and Android Build
+
+on:
+  push:
+    branches:
+      - main
+      - feature/11-city-production-world
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check city-expansion.js
+          node --check gameplay-systems.js
+          node --check vendor/GLTFLoader.js
+          node --check android/IronHorizon/app/src/main/assets/vendor/GLTFLoader.js
+          node --check regional-world-simulation.js
+          node --check android/IronHorizon/app/src/main/assets/city-expansion.js
+          node --check android/IronHorizon/app/src/main/assets/gameplay-systems.js
+          node --check android/IronHorizon/app/src/main/assets/regional-world-simulation.js
+
+      - name: Run regional simulation regression tests
+        run: node --test tests/regional-world-simulation.test.cjs
+
+      - name: Install browser test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser end-to-end smoke test
+        run: npm run test:browser
+
+      - name: Verify Android assets match production web source
+        run: |
+          diff -q index.html android/IronHorizon/app/src/main/assets/index.html
+          diff -q city-expansion.js android/IronHorizon/app/src/main/assets/city-expansion.js
+          diff -q gameplay-systems.js android/IronHorizon/app/src/main/assets/gameplay-systems.js
+          diff -q regional-world-simulation.js android/IronHorizon/app/src/main/assets/regional-world-simulation.js
+          diff -q vendor/three.min.js android/IronHorizon/app/src/main/assets/vendor/three.min.js
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
+
+      - name: Install Android platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Android debug APK
+        run: gradle -p android/IronHorizon assembleDebug --no-daemon
+
+      - name: Verify all 39 production GLBs and previews are packaged for runtime
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          root = pathlib.Path(".")
+          catalog = json.loads((root/"godot/assets/production_models/catalog.json").read_text())
+          assets = catalog["assets"]
+          assert len(assets) == 39, f"expected 39 assets, got {len(assets)}"
+          assert len({a["catalog_key"] for a in assets}) == 39, "duplicate catalog keys"
+          assert len({a["model_sha256"] for a in assets}) == 39, "duplicate model hashes"
+          for a in assets:
+              assert (root/"godot/assets/production_models"/a["model_path"]).is_file(), a["model_path"]
+              assert (root/"godot/assets/production_models"/a["thumbnail_path"]).is_file(), a["thumbnail_path"]
+          source = (root/"android/IronHorizon/app/src/main/assets/index.html").read_text()
+          assert "IH_PRODUCTION_ASSETS" in source and "IH_openModelHangar" in source
+          assert "vendor/GLTFLoader.js" in source
+          apk = root/"android/IronHorizon/app/build/outputs/apk/debug/app-debug.apk"
+          with zipfile.ZipFile(apk) as z:
+              names = set(z.namelist())
+              models = [n for n in names if n.startswith("assets/models/") and n.endswith(".glb")]
+              previews = [n for n in names if n.startswith("assets/previews/") and n.endswith(".png")]
+              assert len(models) == 39, f"APK contains {len(models)} GLBs, expected 39"
+              assert len(previews) == 39, f"APK contains {len(previews)} previews, expected 39"
+              assert "assets/vendor/GLTFLoader.js" in names, "GLTFLoader missing from APK"
+              assert "assets/index.html" in names, "game entrypoint missing from APK"
+          print("PASS: 39/39 GLBs + 39/39 thumbnails + GLTFLoader are packaged in APK.")
+          PY
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: iron-horizon-debug-apk
+          path: android/IronHorizon/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  android-emulator-smoke:
+    needs: validate-and-build
+    runs-on: ubuntu-24.04
+    env:
+      ANDROID_I_WANT_MY_TCG: "yes"
+    steps:
+      - name: Download debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: iron-horizon-debug-apk
+          path: apk
+
+      - name: Install and launch on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-linux-hw-accel: auto
+          disable-animations: true
+          script: |
+            adb wait-for-device && adb install -r apk/app-debug.apk && adb shell am start -n com.ironhorizon.empire.debug/com.ironhorizon.empire.MainActivity && sleep 10 && adb shell pidof com.ironhorizon.empire.debug && adb shell dumpsys activity activities | grep -q "com.ironhorizon.empire.debug" && adb exec-out screencap -p > android-emulator-smoke.png && adb logcat -d -t 3000 > android-emulator-logcat.txt && test -s android-emulator-smoke.png && ! grep -q "FATAL EXCEPTION" android-emulator-logcat.txt
+
+      - name: Upload emulator smoke evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: iron-horizon-emulator-smoke
+          path: |
+            android-emulator-smoke.png
+            android-emulator-logcat.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  godot-headless:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Install Godot 4.8 Stable
+        shell: bash
+        run: |
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+      - name: Import and parse native project
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --editor --path godot --quit
+      - name: Launch building showcase scene
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path godot --quit-after 5
+      - name: Verify every building type has distinct multi-part geometry
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path godot --script res://tests/building_catalog_smoke.gd
+      - name: Verify native 11-city simulation and trade lifecycle
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path godot --script res://tests/regional_world_smoke.gd

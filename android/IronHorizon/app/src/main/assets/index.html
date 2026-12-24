@@ -1,334 +1,239 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="sw">
 <head>
-<meta charset="utf-8">
-
+<meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width,initial-scale=1,
 maximum-scale=1,user-scalable=no,viewport-fit=cover">
 
-<title>Iron Horizon</title>
+<title>Iron Horizon Global Empire</title>
 
 <style>
 *{
  box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
+ -webkit-tap-highlight-color:transparent
 }
 
 body{
  margin:0;
+ background:#071724;
  overflow:hidden;
- background:#071720;
- color:#e8f2f5;
  font-family:Arial,sans-serif;
- user-select:none;
+ color:white;
+ user-select:none
 }
 
 canvas{
  display:block;
- touch-action:none;
+ touch-action:none
 }
 
 button{
- color:#e8f6ff;
- font-weight:bold;
+ background:linear-gradient(#27485d,#102638);
+ border:1px solid #426478;
+ border-radius:8px;
+ color:#edf8ff;
+ padding:9px;
  font-size:12px;
- border:1px solid #3b5c70;
- border-radius:9px;
- padding:10px 12px;
- background:linear-gradient(#29475c,#142c3e);
+ font-weight:bold;
  cursor:pointer;
- flex:none;
- touch-action:manipulation;
+ flex-shrink:0
 }
 
 button:active{
- transform:scale(.96);
+ transform:scale(.95)
 }
 
 button.active{
- color:#a0ffe7;
- background:#13594c;
- border-color:#52e9bf;
+ background:#11644e;
+ border-color:#58efbf
 }
 
 button:disabled{
- opacity:.4;
+ opacity:.4
 }
 
 .panel{
- background:#0a1c2deb;
- border:1px solid #35566b;
- box-shadow:0 6px 24px #0005;
- border-radius:13px;
+ background:#091c2eef;
+ border:1px solid #365a70;
+ border-radius:12px;
+ box-shadow:0 5px 18px #0005
 }
 
 #top{
  position:fixed;
- top:8px;
- left:8px;
- width:min(610px,77vw);
- padding:9px;
+ top:5px;
+ left:5px;
+ width:min(650px,83vw);
  z-index:5;
+ padding:8px
 }
 
-#brand{
+#title{
  display:flex;
  justify-content:space-between;
  align-items:center;
- color:#6ceac9;
- font-weight:900;
- font-size:15px;
- letter-spacing:1.5px;
+ font-weight:bold;
+ color:#6ce5c4;
+ font-size:13px
 }
 
-#brand button{
- padding:5px 9px;
+#title button{
+ padding:5px 8px
 }
 
-#resources{
+#resources,#status{
  display:flex;
  justify-content:space-between;
- gap:8px;
- margin-top:8px;
+ gap:10px;
  overflow:auto;
  scrollbar-width:none;
  white-space:nowrap;
- font-size:13px;
+ margin-top:6px;
+ font-size:12px
 }
 
 #status{
- display:flex;
- justify-content:space-between;
- gap:8px;
  font-size:11px;
- color:#acc9d8;
- margin-top:7px;
- overflow:auto;
- white-space:nowrap;
- scrollbar-width:none;
+ color:#a9c7d9
 }
 
 #dock{
  position:fixed;
- bottom:6px;
+ bottom:5px;
  left:50%;
  transform:translateX(-50%);
- width:min(920px,92vw);
- padding:7px;
+ width:min(950px,90vw);
  z-index:6;
+ padding:7px
 }
 
 #tabs,#actions{
  display:flex;
- gap:6px;
- overflow-x:auto;
- scrollbar-width:none;
+ gap:5px;
+ overflow:auto;
+ scrollbar-width:none
 }
 
 #tabs button{
- padding:8px 12px;
- flex:1 0 auto;
+ flex:1 0 auto
 }
 
 #actions{
- margin-top:7px;
- min-height:61px;
+ margin-top:6px
 }
 
 #actions button{
- min-width:92px;
+ min-width:86px;
+ line-height:1.45;
  font-size:11px;
- line-height:1.5;
- padding:5px 9px;
-}
-
-small{
- color:#e8c477;
- font-size:10px;
+ padding:5px
 }
 
 .icon{
- font-size:21px;
+ font-size:20px
+}
+
+small{
+ color:#f3cc74;
+ font-size:10px
 }
 
 #hint{
  text-align:center;
  font-size:11px;
- margin-bottom:6px;
- color:#a9c9d8;
+ color:#b6d7e8;
+ margin-bottom:5px
 }
 
-#map{
+#camera{
  position:fixed;
+ right:6px;
  top:8px;
- right:8px;
- width:min(135px,18vw);
- height:min(135px,18vw);
- border:2px solid #6a8b9d;
- border-radius:12px;
- z-index:4;
-}
-
-#tools{
- position:fixed;
- right:8px;
- top:min(155px,21vw);
- display:grid;
- gap:5px;
  z-index:5;
+ display:grid;
+ gap:4px
 }
 
-#tools button{
- font-size:17px;
+#camera button{
  width:38px;
- height:38px;
+ height:36px;
  padding:0;
- background:#122b3ceb;
-}
-
-#toast{
- position:fixed;
- top:32%;
- left:50%;
- transform:translateX(-50%);
- border:1px solid #52dfbc;
- background:#102738f5;
- padding:13px 20px;
- border-radius:12px;
- opacity:0;
- z-index:30;
- pointer-events:none;
- transition:opacity .2s;
- text-align:center;
+ font-size:18px
 }
 
 #modal{
  position:fixed;
  inset:0;
  display:none;
+ background:#020b15bc;
  align-items:center;
  justify-content:center;
- background:#020c17b8;
  z-index:20;
- padding:15px;
+ padding:12px
 }
 
 #window{
- width:min(520px,96vw);
- max-height:93vh;
+ width:min(600px,97vw);
+ max-height:94vh;
  overflow:auto;
- padding:22px;
+ padding:18px;
  line-height:1.55;
- font-size:14px;
+ font-size:14px
 }
 
-#window h1,#window h2{
- margin-top:0;
- color:#66edca;
+#window h2{
+ color:#67e8c6;
+ margin-top:0
 }
 
 #window button{
- margin:4px;
+ margin:4px
 }
 
-.gold{
- color:#edc771;
-}
-
-.good{
- color:#68e8a3;
-}
-
-.bad{
- color:#ff7e77;
+#toast{
+ position:fixed;
+ top:30%;
+ left:50%;
+ transform:translateX(-50%);
+ background:#112c40f5;
+ padding:12px 18px;
+ border:1px solid #56d9b8;
+ border-radius:12px;
+ opacity:0;
+ pointer-events:none;
+ z-index:30;
+ max-width:85vw;
+ text-align:center;
+ font-size:13px;
+ transition:opacity .2s
 }
 
 .row{
  display:flex;
  justify-content:space-between;
- gap:8px;
+ gap:12px;
  border-bottom:1px solid #294458;
- padding:6px 0;
+ padding:6px
 }
 
-.mission{
- display:block;
- width:96%;
- text-align:left;
- padding:13px;
-}
+.good{color:#64e9a2}
+.bad{color:#ff766e}
+.gold{color:#efc46a}
 
 @media(max-height:500px){
-
- #top{
-  padding:6px;
-  top:4px;
+ #top{padding:6px}
+ #resources{font-size:11px}
+ #status{font-size:10px}
+ #tabs button{padding:6px 9px}
+ #actions button{padding:3px 6px}
+ #dock{padding:5px}
+ #camera button{
+  height:31px;
+  width:34px;
+  font-size:15px
  }
-
- #brand{
-  font-size:12px;
- }
-
- #resources{
-  font-size:11px;
-  margin-top:5px;
- }
-
- #status{
-  font-size:10px;
-  margin-top:4px;
- }
-
- #map{
-  width:87px;
-  height:87px;
- }
-
- #tools{
-  top:100px;
-  gap:3px;
- }
-
- #tools button{
-  width:32px;
-  height:32px;
-  font-size:15px;
- }
-
- #dock{
-  padding:5px;
-  bottom:3px;
-  width:88vw;
- }
-
- #hint{
-  font-size:10px;
-  margin-bottom:3px;
- }
-
- #tabs button{
-  padding:6px 9px;
-  font-size:11px;
- }
-
- #actions{
-  min-height:49px;
-  margin-top:5px;
- }
-
- #actions button{
-  min-width:80px;
-  padding:3px 7px;
- }
-
- .icon{
-  font-size:17px;
- }
-
- #window{
-  padding:15px;
- }
+ .icon{font-size:17px}
 }
 </style>
 </head>
@@ -336,30 +241,27 @@ small{
 <body>
 
 <div id="top" class="panel">
-
- <div id="brand">
+ <div id="title">
   <span>◆ IRON HORIZON</span>
-
   <div>
-   <button onclick="changeSpeed()" id="speed">1×</button>
-   <button onclick="dashboard()">📊</button>
+   <button id="speed" onclick="changeSpeed()">1×</button>
+   <button onclick="inventory()">📦</button>\n   <button onclick="IH_openModelHangar()">🧩 3D</button>
+   <button onclick="world()">🌍</button>
    <button onclick="menu()">☰</button>
   </div>
  </div>
 
  <div id="resources"></div>
  <div id="status"></div>
-
 </div>
 
-<canvas id="map" width="200" height="200"></canvas>
-
-<div id="tools">
+<div id="camera">
  <button onclick="zoom(.8)">＋</button>
  <button onclick="zoom(1.25)">−</button>
- <button onclick="rotateCamera()">↻</button>
- <button onclick="focusBase(0)">⌂</button>
- <button onclick="focusBase(1)">🎯</button>
+ <button onclick="turn(-.35)">↺</button>
+ <button onclick="turn(.35)">↻</button>
+ <button onclick="tiltCamera()">◩</button>
+ <button onclick="home()">⌂</button>
 </div>
 
 <div id="dock" class="panel">
@@ -374,8 +276,2394 @@ small{
  <div id="window" class="panel"></div>
 </div>
 
-<script src="three.min.js"></script>
-<script src="game.js"></script>
+<script src="vendor/three.min.js"></script>\n
+<!-- Loads the actual production GLB assets (Three.js r150-compatible legacy loader). -->
+<script src="vendor/GLTFLoader.js"></script>
 
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+const N=26;
+const KEY="IronHorizonGlobalV2";
+
+let paused=true;
+let speed=1;
+let tab="City";
+let mode=null;
+let city=0;
+let game;
+let models=[];
+let toastTimer;
+let terrain;
+let grid;
+let trees=[];
+let rain;
+let autosave=0;
+let accumulator=0;
+let selected=null;
+
+const cityNames=[
+ "New Horizon",
+ "Greenvale",
+ "Riverstone",
+ "Port Azure",
+ "Golden Dunes",
+ "Highland",
+ "Emerald Island",
+ "Industrial Bay",
+ "Frost City",
+ "Ocean Dominion",
+ "Imperial Capital"
+];
+
+const biomes=[
+ "Coast","Forest","River","Coast",
+ "Desert","Mountain","Island",
+ "Industrial","Snow","Island","Capital"
+];
+
+const resourceNames={
+ iron:"Iron ore",
+ coal:"Coal",
+ copper:"Copper",
+ oil:"Crude oil",
+ limestone:"Limestone",
+ timber:"Timber",
+ crops:"Crops",
+ food:"Food",
+ water:"Water",
+ steel:"Steel",
+ cement:"Cement",
+ fuel:"Fuel",
+ electronics:"Electronics",
+ machinery:"Machinery",
+ goods:"Consumer goods",
+ gold:"Gold"
+};
+
+const prices={
+ iron:5,coal:5,copper:8,oil:7,
+ limestone:4,timber:5,crops:4,
+ food:8,water:2,steel:15,
+ cement:10,fuel:12,electronics:25,
+ machinery:45,goods:20,gold:70
+};
+
+// name, icon, credits, steel, cement, power,
+// input resources, output resources
+
+const B={
+ hq:["City Hall","🏛",0,0,0,0,{},{}],
+ road:["Road","🛣️",15,0,0,0,{},{}],
+ home:["House","🏠",120,2,3,2,{},{}],
+ tower:["Apartment","🏢",350,15,20,7,{},{}],
+ market:["Market","🏬",280,8,12,4,{},{}],
+ park:["Park","🌳",150,0,0,0,{},{}],
+ hospital:["Hospital","🏥",380,15,15,6,{},{}],
+ stadium:["Stadium","🏟️",950,60,80,15,{},{}],
+
+ ironmine:["Iron Mine","⛏️",250,3,3,3,{}, {iron:3}],
+ coalmine:["Coal Mine","🪨",230,3,3,3,{}, {coal:3}],
+ coppermin:["Copper Mine","⛏️",300,4,4,4,{}, {copper:2}],
+ oilfield:["Oil Field","🛢️",350,6,5,5,{}, {oil:3}],
+ quarry:["Quarry","🪨",220,2,3,3,{}, {limestone:3}],
+ forest:["Forestry","🌲",180,2,2,2,{}, {timber:3}],
+ goldmine:["Gold Mine","🪙",650,15,10,8,{}, {gold:.3}],
+
+ steelmill:["Steel Mill","🏭",420,8,10,8,
+ {iron:2,coal:1},{steel:2}],
+
+ cement:["Cement","🏭",350,5,5,6,
+ {limestone:2},{cement:3}],
+
+ refinery:["Refinery","🛢️",500,15,12,9,
+ {oil:2},{fuel:2}],
+
+ electronics:["Electronics","🔌",550,18,15,9,
+ {copper:2},{electronics:1.5}],
+
+ machines:["Machinery","⚙️",680,25,20,10,
+ {steel:2,electronics:1},{machinery:1}],
+
+ goods:["Goods","📦",380,10,10,5,
+ {timber:2},{goods:2}],
+
+ farm:["Farm","🌾",170,1,2,2,
+ {water:1},{crops:4}],
+
+ foodplant:["Food Plant","🍞",230,4,4,4,
+ {crops:2},{food:3}],
+
+ water:["Water Pump","💧",180,2,3,3,
+ {},{water:7}],
+
+ solar:["Solar","☀️",350,10,5,0,{},{}],
+ wind:["Wind","🌬️",420,12,8,0,{},{}],
+ coalplant:["Coal Power","⚡",480,15,10,0,
+ {coal:1},{}],
+
+ rail:["Railway","🛤️",60,3,1,0,{},{}],
+ station:["Station","🚉",450,20,25,5,{},{}],
+ bus:["Bus Depot","🚌",360,14,10,4,{},{}],
+ port:["Port","⚓",750,35,40,8,{},{}],
+ airport:["Airport","✈️",1200,65,75,15,{},{}],
+
+ base:["Army Base","🪖",550,25,20,7,{},{}],
+ defence:["Air Shield","🛡️",700,35,30,10,{},{}],
+ command:["Command","📡",900,45,35,12,{},{}],
+ lab:["Research","🔬",500,18,15,8,{},{}]
+};
+
+const categories={
+ City:["road","home","tower","market","park","hospital","stadium"],
+ Mining:["ironmine","coalmine","coppermin","oilfield","quarry","forest","goldmine"],
+ Industry:["steelmill","cement","refinery","electronics","machines","goods"],
+ Farming:["farm","foodplant","water"],
+ Energy:["solar","wind","coalplant"],
+ Transport:["rail","station","bus","port","airport"],
+ Military:["base","defence","command","lab"]
+};
+
+const squads={
+ infantry:["Infantry",90,1,12],
+ guards:["Guards",130,2,16],
+ engineer:["Engineers",160,2,10],
+ medic:["Medical Corps",160,2,10],
+ recon:["Recon",180,2,14],
+ heavy:["Heavy Infantry",260,4,26],
+ mountain:["Mountain Corps",200,3,20],
+ desert:["Desert Corps",200,3,20],
+ marine:["Marines",230,3,23],
+ airborne:["Airborne",280,4,28]
+};
+
+// =====================================================
+// GAME STATE
+// =====================================================
+
+function createCity(index){
+ return{
+  name:cityNames[index],
+  biome:biomes[index],
+  owned:index===0,
+  level:index+1,
+  population:index===0?40:250+index*100,
+  strength:index===0?0:80+index*65,
+  shield:index===0?0:10+index*5,
+  buildings:[],
+  army:{},
+  power:0,
+  demand:0,
+  income:0,
+  happiness:85,
+  active:{},
+  vehicles:{
+   truck:0,bus:0,train:0,ship:0,plane:0
+  }
+ };
+}
+
+function createGame(){
+ const stock={};
+
+ for(const k of Object.keys(resourceNames)){
+  stock[k]=0;
+ }
+
+ Object.assign(stock,{
+  iron:40,
+  coal:60,
+  steel:350,
+  cement:400,
+  water:800,
+  food:800,
+  crops:100,
+  fuel:250,
+  electronics:30,
+  machinery:20,
+  timber:50
+ });
+
+ game={
+  cash:6500,
+  stock,
+  cities:cityNames.map((_,i)=>createCity(i)),
+  day:1,
+  hour:8,
+  tax:10,
+  science:0,
+  level:1,
+  technology:0,
+  xp:0,
+  attackTimer:240,
+  cooldown:0,
+  activeCity:0
+ };
+
+ const c=game.cities[0];
+
+ const add=(type,x,z)=>{
+  c.buildings.push({type,x,z,level:1,active:true});
+ };
+
+ add("hq",8,15);
+
+ for(let x=4;x<=15;x++)add("road",x,16);
+
+ for(let z=10;z<=15;z++)add("road",9,z);
+
+ add("home",6,15);
+ add("home",7,15);
+ add("solar",10,15);
+ add("water",11,15);
+ add("farm",12,15);
+ add("foodplant",13,15);
+ add("ironmine",6,17);
+ add("coalmine",7,17);
+ add("steelmill",8,17);
+ add("quarry",9,17);
+ add("cement",10,17);
+
+ city=0;
+}
+
+function save(silent=false){
+ if(!game)return;
+
+ try{
+  game.activeCity=city;
+
+  localStorage.setItem(KEY,JSON.stringify(game));
+
+  if(!silent)notify("Game saved");
+ }catch(e){
+  notify("Storage unavailable");
+ }
+}
+
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(KEY));
+
+  if(!data||!data.cities)return false;
+
+  game=data;
+  city=game.activeCity||0;
+
+  return true;
+ }catch(e){
+  return false;
+ }
+}
+
+function current(){
+ return game.cities[city];
+}
+
+function season(){
+ return Math.floor((game.day-1)/30)%2===0?
+  "Rainy":"Dry";
+}
+
+// =====================================================
+// THREE.JS
+// =====================================================
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0xa4cfdf);
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:false,
+ powerPreference:"high-performance"
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+document.body.prepend(renderer.domElement);
+
+const camera=new THREE.OrthographicCamera(
+ -10,10,10,-10,.1,200
+);
+
+const center=new THREE.Vector3(9,0,15);
+
+let yaw=.4;
+let pitch=.88;
+let view=17;
+
+function updateCamera(){
+ const aspect=innerWidth/innerHeight;
+
+ camera.left=-view*aspect/2;
+ camera.right=view*aspect/2;
+ camera.top=view/2;
+ camera.bottom=-view/2;
+
+ const radius=55;
+
+ camera.position.set(
+  center.x+Math.sin(yaw)*Math.cos(pitch)*radius,
+  Math.sin(pitch)*radius,
+  center.z+Math.cos(yaw)*Math.cos(pitch)*radius
+ );
+
+ camera.lookAt(center);
+
+ camera.updateProjectionMatrix();
+ camera.updateMatrixWorld();
+}
+
+function zoom(factor){
+ view=clamp(view*factor,5,45);
+ updateCamera();
+}
+
+function turn(amount){
+ yaw+=amount;
+ updateCamera();
+}
+
+function tiltCamera(){
+ pitch+=.22;
+
+ if(pitch>1.4)pitch=.45;
+
+ updateCamera();
+}
+
+function home(){
+ center.set(9,0,15);
+ view=17;
+ updateCamera();
+}
+
+addEventListener("resize",()=>{
+ renderer.setSize(innerWidth,innerHeight);
+ updateCamera();
+});
+
+updateCamera();
+
+const hemi=new THREE.HemisphereLight(
+ 0xe3f6ff,0x738650,2
+);
+
+const sun=new THREE.DirectionalLight(0xffefc4,2.2);
+
+sun.position.set(-12,25,15);
+
+scene.add(hemi,sun);
+
+const cube=new THREE.BoxGeometry(1,1,1);
+
+const cylinder=new THREE.CylinderGeometry(1,1,1,8);
+
+const cone=new THREE.ConeGeometry(1,1,7);
+
+const sphere=new THREE.SphereGeometry(1,8,6);
+
+const materials=new Map();
+
+function mat(color){
+ if(!materials.has(color)){
+  materials.set(color,
+   new THREE.MeshStandardMaterial({
+    color,
+    roughness:.9
+   })
+  );
+ }
+
+ return materials.get(color);
+}
+
+function shape(g,geometry,color,x,y,z,w,h,d){
+ const mesh=new THREE.Mesh(geometry,mat(color));
+
+ mesh.position.set(x,y,z);
+ mesh.scale.set(w,h,d);
+
+ g.add(mesh);
+
+ return mesh;
+}
+
+function box(g,color,x,y,z,w,h,d){
+ return shape(g,cube,color,x,y,z,w,h,d);
+}
+
+function cyl(g,color,x,y,z,r,h){
+ return shape(g,cylinder,color,x,y,z,r,h,r);
+}
+
+function group(x,y,z){
+ const g=new THREE.Group();
+
+ g.position.set(x,y,z);
+
+ scene.add(g);
+
+ return g;
+}
+
+const sea=box(
+ scene,0x217fae,12,-.32,12,140,.44,140
+);
+
+const waveMeshes=[];
+
+for(let i=0;i<24;i++){
+ const wave=box(
+  scene,0x83c9dc,
+  -2-Math.random()*6,
+  -.075,
+  Math.random()*32,
+  .75+Math.random()*1.5,
+  .02,.08
+ );
+
+ waveMeshes.push(wave);
+}
+
+function isWater(x,z){
+ if(x<0||z<0||x>=N||z>=N)return true;
+
+ const biome=current().biome;
+
+ if(x<2.5+Math.sin(z*.55)*.8)return true;
+
+ if(biome==="Island"){
+  return Math.hypot(x-13,z-13)>12;
+ }
+
+ if(biome==="River"){
+  return Math.abs(z-8-Math.sin(x*.4)*1.4)<.75;
+ }
+
+ return false;
+}
+
+function inside(x,z){
+ return x>=0&&z>=0&&x<N&&z<N;
+}
+
+function tileColor(x,z){
+ const biome=current().biome;
+
+ if(
+  isWater(x-1,z)||isWater(x+1,z)||
+  isWater(x,z-1)||isWater(x,z+1)
+ )return 0xe0cc94;
+
+ if(biome==="Desert")return 0xd9b675;
+
+ if(biome==="Snow")return 0xe2ebed;
+
+ if(biome==="Mountain")return 0x8c9a79;
+
+ if(biome==="Industrial")return 0x829775;
+
+ if(season()==="Dry")return 0xb0ab65;
+
+ return (x+z)%2===0?0x76a863:0x7dac68;
+}
+
+function updateTerrainColors(){
+ if(!terrain)return;
+
+ let i=0;
+
+ for(let x=0;x<N;x++){
+  for(let z=0;z<N;z++){
+   if(isWater(x,z))continue;
+
+   terrain.setColorAt(
+    i++,new THREE.Color(tileColor(x,z))
+   );
+  }
+ }
+
+ if(terrain.instanceColor){
+  terrain.instanceColor.needsUpdate=true;
+ }
+}
+
+function generateTerrain(){
+ if(terrain){
+  scene.remove(terrain);
+  terrain.dispose();
+  terrain.material.dispose();
+ }
+
+ if(grid){
+  scene.remove(grid);
+  grid.geometry.dispose();
+  grid.material.dispose();
+ }
+
+ for(const tree of trees)scene.remove(tree);
+
+ trees=[];
+
+ const tiles=[];
+
+ for(let x=0;x<N;x++){
+  for(let z=0;z<N;z++){
+   if(isWater(x,z))continue;
+
+   const m=new THREE.Matrix4();
+
+   m.makeScale(.995,.27,.995);
+   m.setPosition(x,-.13,z);
+
+   tiles.push({m,x,z});
+
+   const random=Math.abs(
+    Math.sin(x*123.45+z*78.31+city*7)
+   );
+
+   if(
+    random>.985&&
+    !at(x,z)&&
+    current().biome!=="Desert"
+   ){
+    const g=group(x,.02,z);
+
+    cyl(g,0x795535,0,.2,0,.05,.4);
+
+    shape(
+     g,cone,0x287b48,
+     0,.55,0,.27,.75,.27
+    );
+
+    g.userData={x,z};
+
+    trees.push(g);
+   }
+  }
+ }
+
+ terrain=new THREE.InstancedMesh(
+  cube,
+  new THREE.MeshStandardMaterial({roughness:1}),
+  tiles.length
+ );
+
+ tiles.forEach((t,i)=>{
+  terrain.setMatrixAt(i,t.m);
+
+  terrain.setColorAt(
+   i,new THREE.Color(tileColor(t.x,t.z))
+  );
+ });
+
+ scene.add(terrain);
+
+ grid=new THREE.GridHelper(
+  N,N,0x4d704c,0x4d704c
+ );
+
+ grid.position.set(12.5,.018,12.5);
+
+ grid.material.transparent=true;
+ grid.material.opacity=.23;
+
+ scene.add(grid);
+}
+
+// =====================================================
+// BUILDING MODELS
+// =====================================================
+
+function at(x,z,c=current()){
+ return c.buildings.find(
+  b=>b.x===x&&b.z===z
+ );
+}
+
+function buildingModel(b){
+ const g=group(b.x,.025,b.z);
+
+ const type=b.type;
+
+ if(type==="road"){
+  box(g,0x525d63,0,.03,0,1,.05,1);
+  box(g,0xeee1ab,0,.06,0,.07,.01,.29);
+  return g;
+ }
+
+ if(type==="rail"){
+  box(g,0x775239,0,.04,0,.72,.06,1);
+
+  for(const x of [-.22,.22]){
+   box(g,0xb6bab9,x,.1,0,.055,.095,1);
+  }
+
+  return g;
+ }
+
+ box(g,0x8b999d,0,.07,0,.94,.14,.94);
+
+ const biome=current().biome;
+
+ const wall=biome==="Desert"?0xe5c497:
+  biome==="Snow"?0xdce5e8:
+  biome==="Island"?0xf1dfb5:
+  0xc7d2d5;
+
+ switch(type){
+
+ case "hq":
+  box(g,0x7893a7,0,.58,0,.82,.9,.82);
+  box(g,wall,0,1.2,0,.67,.5,.67);
+  box(g,0x2989c6,0,1.49,0,.79,.12,.79);
+  cyl(g,0xe3edf2,-.16,1.92,0,.025,.85);
+  box(g,0x3aabd2,.03,2.13,0,.4,.22,.04);
+  break;
+
+ case "home":
+ case "tower":
+ case "market":
+ case "hospital":
+  const levels=type==="tower"?7:
+   type==="home"?2:3;
+
+  const height=levels*.26+.18;
+
+  box(g,wall,0,height/2+.14,0,.71,height,.71);
+
+  for(let i=0;i<levels;i++){
+   const y=.32+i*.26;
+
+   box(g,0x68aec8,0,y,.365,.55,.12,.02);
+
+   box(g,0x68aec8,.365,y,0,.02,.12,.55);
+  }
+
+  box(
+   g,type==="home"?0xb95236:0x3c6179,
+   0,height+.2,0,.8,.12,.8
+  );
+
+  if(type==="hospital"){
+   box(g,0xe34743,0,height+.28,0,.46,.04,.13);
+   box(g,0xe34743,0,height+.29,0,.13,.04,.46);
+  }
+  break;
+
+ case "solar":
+  for(let i=0;i<3;i++){
+   const panel=box(
+    g,0x244e80,0,.32,-.28+i*.28,
+    .81,.06,.21
+   );
+
+   panel.rotation.x=-.25;
+
+   cyl(g,0x939da1,0,.21,-.28+i*.28,.03,.2);
+  }
+  break;
+
+ case "wind":
+  cyl(g,0xe4ecf0,0,.84,0,.07,1.55);
+
+  const rotor=new THREE.Group();
+
+  rotor.position.set(0,1.65,.08);
+
+  g.add(rotor);
+
+  for(let i=0;i<3;i++){
+   const arm=new THREE.Group();
+
+   arm.rotation.z=i*Math.PI*2/3;
+
+   box(arm,0xeef3ed,0,.33,0,.075,.68,.055);
+
+   rotor.add(arm);
+  }
+
+  g.userData.rotor=rotor;
+  break;
+
+ case "farm":
+ case "forest":
+ case "park":
+  box(g,0x618c42,0,.17,0,.91,.1,.91);
+
+  for(let i=0;i<5;i++){
+   box(
+    g,type==="farm"?0xb8cf56:0x39884b,
+    -.34+i*.17,.28,0,.1,.18,.72
+   );
+  }
+
+  if(type!=="farm"){
+   for(const x of [-.23,.23]){
+    cyl(g,0x745330,x,.38,0,.04,.4);
+
+    shape(
+     g,sphere,0x358850,
+     x,.64,0,.2,.24,.2
+    );
+   }
+  }
+  break;
+
+ case "water":
+  for(const x of [-.2,.2]){
+   cyl(g,0x4b6574,x,.54,0,.04,.91);
+  }
+
+  cyl(g,0x419ac4,0,1.06,0,.36,.52);
+  break;
+
+ case "stadium":
+  cyl(g,0xa3b1b7,0,.3,0,.45,.36);
+  cyl(g,0x378b52,0,.5,0,.32,.05);
+  box(g,0xececec,0,.54,0,.03,.02,.52);
+  break;
+
+ case "airport":
+  box(g,0x435663,0,.17,0,.85,.08,.9);
+  box(g,0xcccccc,0,.23,0,.07,.02,.8);
+  cyl(g,0x8da0ae,.27,.63,-.24,.075,.82);
+  cyl(g,0x5e9bb3,.27,1.03,-.24,.15,.19);
+  break;
+
+ case "port":
+  box(g,0x70848a,0,.21,0,.88,.15,.88);
+  box(g,0xd5a038,-.2,.72,0,.1,1,.1);
+  box(g,0xd5a038,.02,1.2,0,.7,.12,.1);
+  box(g,0xb54a39,.1,.4,.2,.53,.22,.25);
+  break;
+
+ case "defence":
+ case "command":
+  cyl(g,0x435961,0,.46,0,.33,.65);
+  cyl(g,0x318eb9,0,.83,0,.36,.1);
+  cyl(g,0x778c9a,0,1.16,0,.04,.6);
+
+  const dish=cyl(
+   g,0xc9d9de,0,1.5,0,.31,.07
+  );
+
+  dish.rotation.z=.7;
+  break;
+
+ case "base":
+  box(g,0x62795c,0,.45,0,.81,.6,.78);
+  box(g,0x415644,0,.8,0,.87,.12,.86);
+  box(g,0x233a30,0,.35,.41,.36,.35,.05);
+  break;
+
+ case "lab":
+  cyl(g,0xd9e5e8,0,.55,0,.35,.8);
+
+  shape(
+   g,sphere,0x6cbfd4,
+   0,1,0,.32,.32,.32
+  );
+  break;
+
+ default:
+  if(categories.Mining.includes(type)){
+   box(g,0x90734d,0,.25,0,.86,.24,.86);
+   box(g,0x4c5151,0,.39,0,.49,.08,.49);
+
+   box(g,0xba9137,-.28,.74,0,.11,.91,.11);
+   box(g,0xba9137,.02,1.14,0,.68,.11,.11);
+  }else{
+   box(g,0x8a9398,0,.44,0,.78,.62,.78);
+   box(g,0x526773,0,.8,0,.85,.12,.86);
+
+   for(const x of [-.2,.2]){
+    cyl(g,0x808d96,x,1.04,-.17,.1,.79);
+    cyl(g,0xd05741,x,1.41,-.17,.11,.11);
+   }
+  }
+ }
+
+ g.scale.y=1+(b.level-1)*.12;
+
+ return g;
+}
+
+
+/* =========================================================
+   PRODUCTION GLB RUNTIME + MODEL HANGAR
+   Loads the verified 39 catalog GLBs on demand and displays
+   their exact models in a rotatable 3D inspection hangar.
+   ========================================================= */
+const IH_PRODUCTION_ASSETS = [{"key":"city_hall","name":"City Hall Building","model":"models/city_hall.glb","thumb":"previews/city_hall_preview.png"},{"key":"hospital","name":"Hospital Building","model":"models/hospital.glb","thumb":"previews/hospital_preview.png"},{"key":"school","name":"Japanese School Building","model":"models/school.glb","thumb":"previews/school_preview.png"},{"key":"factory","name":"Industrial Factory Building","model":"models/factory.glb","thumb":"previews/factory_preview.png"},{"key":"power_plant","name":"Coal Power Plant","model":"models/power_plant.glb","thumb":"previews/power_plant_preview.png"},{"key":"refinery","name":"Oil Refinery Plant","model":"models/refinery.glb","thumb":"previews/refinery_preview.png"},{"key":"airport_terminal","name":"Airport Terminal Building","model":"models/airport_terminal.glb","thumb":"previews/airport_terminal_preview.png"},{"key":"port_terminal","name":"Container Port Terminal","model":"models/port_terminal.glb","thumb":"previews/port_terminal_preview.png"},{"key":"cargo_ship","name":"Cargo Container Ship","model":"models/cargo_ship.glb","thumb":"previews/cargo_ship_preview.png"},{"key":"helicopter","name":"Helicopter","model":"models/helicopter.glb","thumb":"previews/helicopter_preview.png"},{"key":"tank","name":"Tank2","model":"models/tank.glb","thumb":"previews/tank_preview.png"},{"key":"railway_station","name":"Brick Train Station","model":"models/railway_station.glb","thumb":"previews/railway_station_preview.png"},{"key":"warehouse","name":"Industrial Metal Warehouse","model":"models/warehouse.glb","thumb":"previews/warehouse_preview.png"},{"key":"farm_barn","name":"Low-Poly Red Barn","model":"models/farm_barn.glb","thumb":"previews/farm_barn_preview.png"},{"key":"wind_turbine","name":"Wind Turbine","model":"models/wind_turbine.glb","thumb":"previews/wind_turbine_preview.png"},{"key":"solar_farm","name":"Solar Power Farm","model":"models/solar_farm.glb","thumb":"previews/solar_farm_preview.png"},{"key":"wastewater_plant","name":"Sewage Treatment Plant","model":"models/wastewater_plant.glb","thumb":"previews/wastewater_plant_preview.png"},{"key":"lighthouse","name":"Lighthouse","model":"models/lighthouse.glb","thumb":"previews/lighthouse_preview.png"},{"key":"apartment","name":"Town Danchi Apartment Block","model":"models/apartment.glb","thumb":"previews/apartment_preview.png"},{"key":"market","name":"Supermarket with Parking Lot","model":"models/market.glb","thumb":"previews/market_preview.png"},{"key":"stadium","name":"Football Stadium","model":"models/stadium.glb","thumb":"previews/stadium_preview.png"},{"key":"road_segment","name":"Road Segment","model":"models/road_segment.glb","thumb":"previews/road_segment_preview.png"},{"key":"rail_track_curve","name":"Curved Railway Track","model":"models/rail_track_curve.glb","thumb":"previews/rail_track_curve_preview.png"},{"key":"diesel_locomotive","name":"Diesel Locomotive (Light)","model":"models/diesel_locomotive.glb","thumb":"previews/diesel_locomotive_preview.png"},{"key":"freight_container_car","name":"Container Car (Light)","model":"models/freight_container_car.glb","thumb":"previews/freight_container_car_preview.png"},{"key":"waterfall","name":"Rocky Waterfall","model":"models/waterfall.glb","thumb":"previews/waterfall_preview.png"},{"key":"oil_tanker_ship","name":"Oil Tanker Ship","model":"models/oil_tanker_ship.glb","thumb":"previews/oil_tanker_ship_preview.png"},{"key":"soldier","name":"Soldier (Light GLB)","model":"models/soldier.glb","thumb":"previews/soldier_preview.png"},{"key":"fighter_jet","name":"Modern Fighter Jet","model":"models/fighter_jet.glb","thumb":"previews/fighter_jet_preview.png"},{"key":"army_base","name":"Army Base","model":"models/army_base.glb","thumb":"previews/army_base_preview.png"},{"key":"aircraft_hangar","name":"Aircraft Hangar","model":"models/aircraft_hangar.glb","thumb":"previews/aircraft_hangar_preview.png"},{"key":"aircraft_carrier","name":"Aircraft Carrier","model":"models/aircraft_carrier.glb","thumb":"previews/aircraft_carrier_preview.png"},{"key":"military_submarine","name":"Black Military Submarine","model":"models/military_submarine.glb","thumb":"previews/military_submarine_preview.png"},{"key":"harbor_pier","name":"Wooden Dock Pier","model":"models/harbor_pier.glb","thumb":"previews/harbor_pier_preview.png"},{"key":"office_building","name":"Office03 Basic","model":"models/office_building.glb","thumb":"previews/office_building_preview.png"},{"key":"car_sedan","name":"Car Sedan","model":"models/car_sedan.glb","thumb":"previews/car_sedan_preview.png"},{"key":"armored_personnel_carrier","name":"Armored Personnel Carrier","model":"models/armored_personnel_carrier.glb","thumb":"previews/armored_personnel_carrier_preview.png"},{"key":"military_cargo_plane","name":"Military Cargo Plane","model":"models/military_cargo_plane.glb","thumb":"previews/military_cargo_plane_preview.png"},{"key":"military_transport_helicopter","name":"Military Transport Helicopter","model":"models/military_transport_helicopter.glb","thumb":"previews/military_transport_helicopter_preview.png"}];
+const IH_GLB_LOADER = new THREE.GLTFLoader();
+const IH_GLB_CACHE = new Map();
+const IH_BUILDING_MODEL_MAP = {
+  hq:"city_hall", home:"apartment", tower:"apartment", market:"market",
+  hospital:"hospital", factory:"factory", plant:"power_plant",
+  refinery:"refinery", farm:"farm_barn", wind:"wind_turbine",
+  solar:"solar_farm", airport:"airport_terminal", port:"port_terminal",
+  stadium:"stadium", base:"army_base", rail:"rail_track_curve",
+  station:"railway_station"
+};
+function IH_assetUrl(asset){
+  const android = location.hostname === "appassets.androidplatform.net";
+  return android ? asset.model : ("godot/assets/production_models/" + asset.model);
+}
+function IH_loadGLB(asset){
+  if(IH_GLB_CACHE.has(asset.key)) return IH_GLB_CACHE.get(asset.key);
+  const promise = new Promise((resolve,reject)=>{
+    IH_GLB_LOADER.load(IH_assetUrl(asset), gltf=>resolve(gltf.scene), undefined, reject);
+  });
+  IH_GLB_CACHE.set(asset.key,promise);
+  return promise;
+}
+function IH_fitModel(root, size){
+  const box3=new THREE.Box3().setFromObject(root);
+  const dims=box3.getSize(new THREE.Vector3());
+  const center=box3.getCenter(new THREE.Vector3());
+  const maxDim=Math.max(dims.x,dims.y,dims.z)||1;
+  const scale=size/maxDim;
+  root.scale.setScalar(scale);
+  root.position.set(-center.x*scale,-box3.min.y*scale,-center.z*scale);
+  root.traverse(o=>{
+    if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+  });
+  return root;
+}
+const IH_ORIGINAL_BUILDING_MODEL=buildingModel;
+buildingModel=function(b){
+  const fallback=IH_ORIGINAL_BUILDING_MODEL(b);
+  const key=IH_BUILDING_MODEL_MAP[b.type];
+  if(!key) return fallback;
+  const asset=IH_PRODUCTION_ASSETS.find(a=>a.key===key);
+  if(!asset) return fallback;
+  IH_loadGLB(asset).then(source=>{
+    if(!fallback.parent) return;
+    while(fallback.children.length) fallback.remove(fallback.children[0]);
+    const model=IH_fitModel(source.clone(true),1.65);
+    fallback.add(model);
+  }).catch(err=>console.warn("GLB load failed:",key,err));
+  return fallback;
+};
+let IH_HANGAR_RENDERER=null, IH_HANGAR_SCENE=null, IH_HANGAR_CAMERA=null;
+let IH_HANGAR_OBJECT=null, IH_HANGAR_FRAME=0, IH_HANGAR_INDEX=0;
+function IH_openModelHangar(){
+  const win=$("window"), modal=$("modal");
+  const rows=IH_PRODUCTION_ASSETS.map((a,i)=>
+    '<button data-model-index="'+i+'" style="display:flex;align-items:center;gap:7px;min-width:125px;text-align:left">'+
+    '<img loading="lazy" src="'+(location.hostname==="appassets.androidplatform.net"?a.thumb:"godot/assets/production_models/"+a.thumb)+
+    '" style="width:42px;height:42px;object-fit:contain;background:#dce5e8;border-radius:5px">'+
+    '<span style="font-size:10px">'+a.name+'</span></button>'
+  ).join("");
+  win.innerHTML='<h2>Production 3D Model Hangar · 39 Assets</h2>'+
+    '<p>Chagua modeli ili kuiona ikiwa 3D halisi. Buruta kuzungusha; tumia +/− kukuza.</p>'+
+    '<div id="ih-model-grid" style="display:flex;flex-wrap:wrap;gap:5px;max-height:170px;overflow:auto">'+rows+'</div>'+
+    '<h3 id="ih-model-title" style="color:#e8c777">Loading model…</h3>'+
+    '<div id="ih-model-view" style="width:100%;height:300px;background:#071724;border:1px solid #365a70;border-radius:9px;overflow:hidden;touch-action:none"></div>'+
+    '<p id="ih-model-status" style="font-size:11px;color:#9fc6d9">Modeli inasomwa kutoka kwenye APK.</p>'+
+    '<button id="ih-model-close">Funga</button>';
+  modal.style.display="flex";
+  const view=$("ih-model-view");
+  IH_HANGAR_SCENE=new THREE.Scene();
+  IH_HANGAR_SCENE.background=new THREE.Color(0x102638);
+  IH_HANGAR_CAMERA=new THREE.PerspectiveCamera(45,view.clientWidth/300,.01,100);
+  IH_HANGAR_CAMERA.position.set(3,2.2,3);
+  IH_HANGAR_RENDERER=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  IH_HANGAR_RENDERER.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  IH_HANGAR_RENDERER.setSize(view.clientWidth,300);
+  view.appendChild(IH_HANGAR_RENDERER.domElement);
+  IH_HANGAR_SCENE.add(new THREE.HemisphereLight(0xffffff,0x405060,2));
+  const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(3,6,4);IH_HANGAR_SCENE.add(keyLight);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x294354,roughness:1}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.015;IH_HANGAR_SCENE.add(floor);
+  const gridHelper=new THREE.GridHelper(10,20,0x8ba6b5,0x466071);gridHelper.position.y=.002;IH_HANGAR_SCENE.add(gridHelper);
+  const selectModel=async index=>{
+    IH_HANGAR_INDEX=(index+IH_PRODUCTION_ASSETS.length)%IH_PRODUCTION_ASSETS.length;
+    const asset=IH_PRODUCTION_ASSETS[IH_HANGAR_INDEX];
+    $("ih-model-title").textContent=asset.name+" ("+(IH_HANGAR_INDEX+1)+"/39)";
+    $("ih-model-status").textContent="Inapakia GLB halisi…";
+    try{
+      const source=await IH_loadGLB(asset);
+      if(IH_HANGAR_OBJECT)IH_HANGAR_SCENE.remove(IH_HANGAR_OBJECT);
+      IH_HANGAR_OBJECT=IH_fitModel(source.clone(true),2.4);
+      IH_HANGAR_SCENE.add(IH_HANGAR_OBJECT);
+      $("ih-model-status").textContent="GLB imepakiwa: "+asset.model;
+    }catch(err){$("ih-model-status").textContent="Imeshindwa kupakia: "+String(err);}
+  };
+  win.querySelectorAll("[data-model-index]").forEach(btn=>btn.addEventListener("click",()=>selectModel(Number(btn.dataset.modelIndex))));
+  $("ih-model-close").onclick=()=>{cancelAnimationFrame(IH_HANGAR_FRAME);modal.style.display="none";if(IH_HANGAR_RENDERER){IH_HANGAR_RENDERER.dispose();IH_HANGAR_RENDERER=null;}};
+  let dragging=false,lastX=0,lastY=0,rotY=0,rotX=0;
+  view.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;view.setPointerCapture(e.pointerId);});
+  view.addEventListener("pointermove",e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.01;rotX+=(e.clientY-lastY)*.01;lastX=e.clientX;lastY=e.clientY;if(IH_HANGAR_OBJECT){IH_HANGAR_OBJECT.rotation.y=rotY;IH_HANGAR_OBJECT.rotation.x=Math.max(-.8,Math.min(.8,rotX));}});
+  view.addEventListener("pointerup",()=>dragging=false);
+  view.addEventListener("wheel",e=>{IH_HANGAR_CAMERA.position.multiplyScalar(e.deltaY>0?1.1:.9);});
+  const animate=()=>{if(modal.style.display==="none")return;IH_HANGAR_FRAME=requestAnimationFrame(animate);if(IH_HANGAR_OBJECT&&!dragging)IH_HANGAR_OBJECT.rotation.y+=.003;IH_HANGAR_RENDERER.render(IH_HANGAR_SCENE,IH_HANGAR_CAMERA);};
+  animate();selectModel(0);
+}
+\nfunction rebuild(){
+ for(const m of models)scene.remove(m);
+
+ models=[];
+
+ generateTerrain();
+
+ for(const b of current().buildings){
+  models.push(buildingModel(b));
+ }
+}
+
+// =====================================================
+// LOGISTICS AND ECONOMY
+// =====================================================
+
+function count(c,type){
+ return c.buildings.filter(
+  b=>b.type===type&&b.active
+ ).reduce((sum,b)=>sum+b.level,0);
+}
+
+function hasStock(cost,mult=1){
+ return Object.entries(cost).every(
+  ([k,v])=>game.stock[k]>=v*mult
+ );
+}
+
+function consume(cost,mult=1){
+ for(const [k,v] of Object.entries(cost)){
+  game.stock[k]-=v*mult;
+ }
+}
+
+function produce(output,mult=1){
+ for(const [k,v] of Object.entries(output)){
+  game.stock[k]=Math.min(
+   999999,game.stock[k]+v*mult
+  );
+ }
+}
+
+function connectRoads(c){
+ const h=c.buildings.find(b=>b.type==="hq");
+
+ for(const b of c.buildings){
+  b.connected=b===h;
+ }
+
+ const queue=h?[h]:[];
+
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+
+ while(queue.length){
+  const b=queue.shift();
+
+  for(const [dx,dz] of dirs){
+   const r=at(b.x+dx,b.z+dz,c);
+
+   if(
+    r&&!r.connected&&
+    (r.type==="road"||r.type==="rail")
+   ){
+    r.connected=true;
+    queue.push(r);
+   }
+  }
+ }
+
+ for(const b of c.buildings){
+  if(["hq","road","rail"].includes(b.type))continue;
+
+  b.connected=dirs.some(([dx,dz])=>{
+   const r=at(b.x+dx,b.z+dz,c);
+
+   return r&&r.connected&&
+    ["road","rail"].includes(r.type);
+  });
+ }
+}
+
+function economicTick(c){
+ connectRoads(c);
+
+ const wet=season()==="Rainy";
+
+ let supply=25;
+ let demand=0;
+
+ for(const b of c.buildings){
+  b.active=false;
+
+  if(!b.connected)continue;
+
+  const l=b.level;
+
+  if(b.type==="solar"){
+   supply+=(wet?30:48)*l;
+  }
+
+  if(b.type==="wind"){
+   supply+=(wet?45:35)*l;
+  }
+
+  if(b.type==="coalplant"&&
+     hasStock({coal:1},l)){
+   consume({coal:1},l);
+
+   supply+=95*l;
+   b.active=true;
+  }
+
+  demand+=B[b.type][5];
+ }
+
+ let remaining=supply;
+
+ let housing=0;
+ let pollution=0;
+ let bonuses=0;
+
+ for(const b of c.buildings){
+  if(!b.connected)continue;
+
+  const d=B[b.type];
+
+  if(b.type==="coalplant"){
+   if(b.active)pollution+=12*b.level;
+   continue;
+  }
+
+  if(d[5]>remaining)continue;
+
+  remaining-=d[5];
+
+  const l=b.level;
+
+  if(!hasStock(d[6],l)){
+   continue;
+  }
+
+  consume(d[6],l);
+
+  let rate=l;
+
+  if(b.type==="farm")rate*=wet?1.5:.68;
+
+  if(b.type==="water")rate*=wet?1.35:.75;
+
+  if(categories.Industry.includes(b.type)){
+   rate*=1+game.technology*.1;
+   pollution+=4*l;
+  }
+
+  if(categories.Mining.includes(b.type)){
+   pollution+=2*l;
+  }
+
+  produce(d[7],rate);
+
+  b.active=true;
+
+  if(b.type==="home")housing+=32*l;
+  if(b.type==="tower")housing+=85*l;
+
+  if(b.type==="park"){
+   pollution-=8*l;
+   bonuses+=4*l;
+  }
+
+  if(b.type==="hospital")bonuses+=5*l;
+
+  if(b.type==="lab"){
+   game.science+=l*.7;
+  }
+ }
+
+ const people=c.population;
+
+ const foodNeed=people*.008;
+ const waterNeed=people*(wet?.009:.015);
+
+ const foodOK=game.stock.food>=foodNeed;
+ const waterOK=game.stock.water>=waterNeed;
+
+ game.stock.food=Math.max(
+  0,game.stock.food-foodNeed
+ );
+
+ game.stock.water=Math.max(
+  0,game.stock.water-waterNeed
+ );
+
+ c.happiness=clamp(
+  88+Math.min(20,bonuses)
+  -Math.max(0,pollution)*.45
+  -Math.max(0,game.tax-10)*3
+  -(foodOK?0:25)
+  -(waterOK?0:25)
+  -(demand>supply?15:0),
+  5,100
+ );
+
+ if(foodOK&&waterOK&&c.happiness>45){
+  c.population=Math.min(
+   housing,c.population+1
+  );
+ }else{
+  c.population=Math.max(0,c.population-1);
+ }
+
+ let revenue=
+  5+c.population*.1*game.tax/10;
+
+ revenue+=count(c,"market")*6;
+ revenue+=count(c,"stadium")*12;
+
+ revenue*=.45+c.happiness*.0055;
+
+ const vehicles=c.vehicles;
+
+ let transportRevenue=0;
+
+ const fleets=[
+  ["truck","road",1.5,.03],
+  ["bus","bus",2,.04],
+  ["train","station",5,.08],
+  ["ship","port",9,.14],
+  ["plane","airport",13,.22]
+ ];
+
+ for(const [type,building,value,fuel] of fleets){
+  const amount=vehicles[type];
+
+  if(amount<=0||!count(c,building))continue;
+
+  if(type==="train"&&count(c,"rail")<3)continue;
+
+  const cost=fuel*amount;
+
+  if(game.stock.fuel>=cost){
+   game.stock.fuel-=cost;
+
+   transportRevenue+=amount*value*(wet?.9:1);
+  }
+ }
+
+ c.power=supply;
+ c.demand=demand;
+ c.income=revenue+transportRevenue;
+ c.pollution=Math.max(0,pollution);
+
+ game.cash+=c.income;
+}
+
+// =====================================================
+// CONSTRUCTION
+// =====================================================
+
+function build(type,x,z){
+ const c=current();
+
+ const d=B[type];
+
+ if(!inside(x,z)||isWater(x,z)||at(x,z)){
+  notify("Select empty land");
+  return;
+ }
+
+ connectRoads(c);
+
+ const adjacent=c.buildings.some(b=>
+  b.connected&&
+  ["hq","road","rail"].includes(b.type)&&
+  Math.abs(b.x-x)+Math.abs(b.z-z)===1&&
+  (b.type!=="hq"||["road","rail"].includes(type))
+ );
+
+ if(!adjacent){
+  notify("Connect a road or railway first");
+  return;
+ }
+
+ if(type==="port"){
+  const coast=[
+   [1,0],[-1,0],[0,1],[0,-1]
+  ].some(([dx,dz])=>isWater(x+dx,z+dz));
+
+  if(!coast){
+   notify("Ports must be built beside water");
+   return;
+  }
+ }
+
+ if(
+  game.cash<d[2]||
+  game.stock.steel<d[3]||
+  game.stock.cement<d[4]
+ ){
+  notify("Insufficient credits, steel or cement");
+  return;
+ }
+
+ game.cash-=d[2];
+ game.stock.steel-=d[3];
+ game.stock.cement-=d[4];
+
+ const b={type,x,z,level:1,active:false};
+
+ c.buildings.push(b);
+
+ for(const tree of trees){
+  if(
+   tree.userData.x===x&&
+   tree.userData.z===z
+  ){
+   scene.remove(tree);
+  }
+ }
+
+ models.push(buildingModel(b));
+
+ game.xp+=10;
+
+ if(!["road","rail"].includes(type))mode=null;
+
+ renderMenu();
+ hud();
+
+ notify(d[0]+" constructed");
+}
+
+function inspect(b){
+ selected=b;
+
+ const d=B[b.type];
+
+ show(`
+  <h2>${d[1]} ${d[0]}</h2>
+
+  <p>Level: ${b.level}</p>
+
+  <p>Status:
+   <b class="${b.active?"good":"bad"}">
+    ${b.active?"Operational":"Waiting for connection or resources"}
+   </b>
+  </p>
+
+  <p>Power demand: ${d[5]}</p>
+
+  <p>Inputs: ${JSON.stringify(d[6])}</p>
+  <p>Outputs: ${JSON.stringify(d[7])}</p>
+
+  ${b.type!=="hq"?`
+    <button onclick="upgrade()">Upgrade</button>
+    <button onclick="demolish()">Demolish</button>
+  `:""}
+
+  <button onclick="resume()">Close</button>
+ `);
+}
+
+function upgrade(){
+ const b=selected;
+
+ if(!b)return;
+
+ const max=b.type==="base"?10:5;
+
+ if(b.level>=max){
+  notify("Maximum level");
+  return;
+ }
+
+ const cost=Math.ceil(B[b.type][2]*.65*b.level);
+
+ if(game.cash<cost||
+    !hasStock({steel:5,cement:5},b.level)){
+  notify("Insufficient construction resources");
+  return;
+ }
+
+ game.cash-=cost;
+
+ consume({steel:5,cement:5},b.level);
+
+ b.level++;
+
+ game.xp+=25;
+
+ rebuild();
+ resume();
+
+ notify("Building upgraded");
+}
+
+function demolish(){
+ const b=selected;
+
+ if(!b||b.type==="hq")return;
+
+ game.cash+=B[b.type][2]*.35;
+
+ current().buildings=current().buildings.filter(
+  item=>item!==b
+ );
+
+ rebuild();
+ resume();
+}
+
+// =====================================================
+// TRANSPORT FLEET
+// =====================================================
+
+const fleetDefs={
+ truck:["Truck","🚛",240,3],
+ bus:["Bus","🚌",300,4],
+ train:["Train","🚆",700,10],
+ ship:["Cargo Ship","🚢",1100,15],
+ plane:["Aircraft","✈️",1600,20]
+};
+
+function buyVehicle(type){
+ const d=fleetDefs[type];
+
+ if(game.cash<d[2]||
+    !hasStock({machinery:d[3],steel:d[3]})){
+  notify("Insufficient money or machinery");
+  return;
+ }
+
+ game.cash-=d[2];
+
+ consume({machinery:d[3],steel:d[3]});
+
+ current().vehicles[type]++;
+
+ game.xp+=15;
+
+ notify(d[0]+" manufactured");
+
+ renderMenu();
+}
+
+// =====================================================
+// STRATEGIC GAME SYSTEM
+// =====================================================
+
+function train(type){
+ const c=current();
+
+ const d=squads[type];
+
+ if(!count(c,"base")){
+  notify("Build an operational Army Base");
+  return;
+ }
+
+ if(game.cash<d[1]||
+   !hasStock({food:5,goods:d[2]})){
+  notify("Requires credits, food and consumer goods");
+  return;
+ }
+
+ game.cash-=d[1];
+
+ consume({food:5,goods:d[2]});
+
+ c.army[type]=(c.army[type]||0)+1;
+
+ game.xp+=8;
+
+ notify(d[0]+" recruited");
+
+ renderMenu();
+}
+
+function armyPower(c,targetBiome=""){
+ let power=0;
+
+ for(const [type,n] of Object.entries(c.army)){
+  let value=squads[type][3];
+
+  if(type==="mountain"&&targetBiome==="Mountain")
+   value*=1.4;
+
+  if(type==="desert"&&targetBiome==="Desert")
+   value*=1.4;
+
+  if(type==="marine"&&targetBiome==="Island")
+   value*=1.4;
+
+  power+=value*n;
+ }
+
+ return power*(1+game.technology*.12);
+}
+
+function shieldChance(c){
+ const points=count(c,"defence");
+
+ return clamp(
+  .08+points*.12+game.technology*.035,
+  .08,.85
+ );
+}
+
+function distantAction(index){
+ const target=game.cities[index];
+
+ if(target.owned)return;
+
+ if(!count(current(),"command")){
+  notify("Build an operational Command Center");
+  return;
+ }
+
+ if(game.cooldown>0){
+  notify("Strategic action is cooling down");
+  return;
+ }
+
+ if(game.cash<500||!hasStock({electronics:5})){
+  notify("Requires $500 and 5 electronics");
+  return;
+ }
+
+ game.cash-=500;
+
+ consume({electronics:5});
+
+ game.cooldown=45;
+
+ const blocked=Math.random()<
+  clamp(target.shield/100,.1,.8);
+
+ if(blocked){
+  notify("Enemy shield intercepted the game attack");
+ }else{
+  target.strength=Math.max(
+   10,target.strength-35-game.technology*6
+  );
+
+  notify("Enemy strength reduced");
+ }
+
+ world();
+}
+
+function invade(index){
+ const c=current();
+ const enemy=game.cities[index];
+
+ if(enemy.owned)return;
+
+ const power=armyPower(c,enemy.biome);
+
+ if(power<=0){
+  notify("Recruit troops first");
+  return;
+ }
+
+ if(game.cash<300||
+    !hasStock({food:30,fuel:20})){
+  notify("Requires $300, food and fuel");
+  return;
+ }
+
+ game.cash-=300;
+
+ consume({food:30,fuel:20});
+
+ const score=power*(.9+Math.random()*.2);
+
+ const win=score>enemy.strength;
+
+ const loss=win?.12:.3;
+
+ for(const key of Object.keys(c.army)){
+  c.army[key]=Math.max(
+   0,
+   Math.floor(c.army[key]*(1-loss))
+  );
+ }
+
+ if(win){
+  enemy.owned=true;
+  enemy.population=30;
+  enemy.strength=0;
+
+  enemy.buildings=[
+   {type:"hq",x:10,z:15,level:1,active:true},
+   {type:"road",x:10,z:16,level:1,active:true},
+   {type:"road",x:11,z:16,level:1,active:true},
+   {type:"home",x:11,z:15,level:1,active:true},
+   {type:"solar",x:10,z:17,level:1,active:true}
+  ];
+
+  game.xp+=250;
+  game.cash+=1000;
+
+  save(true);
+
+  notify(enemy.name+" captured!");
+
+  if(game.cities.every(c=>c.owned)){
+   show(`
+    <h2>🏆 GLOBAL EMPIRE</h2>
+    <p>You now own all eleven cities.</p>
+    <button onclick="resume()">Continue building</button>
+   `);
+
+   return;
+  }
+ }else{
+  enemy.strength=Math.max(
+   20,enemy.strength-power*.2
+  );
+
+  notify("Campaign failed. Rebuild your forces.");
+ }
+
+ world();
+}
+
+function enemyEvent(){
+ const enemies=game.cities.filter(c=>!c.owned);
+
+ if(!enemies.length)return;
+
+ const c=current();
+
+ const blocked=Math.random()<shieldChance(c);
+
+ if(blocked){
+  notify("🛡️ Air defence protected your city");
+ }else{
+  const penalty=Math.min(
+   game.cash*.08,400
+  );
+
+  game.cash-=penalty;
+
+  notify("⚠ Strategic event: economic damage");
+ }
+}
+
+function research(){
+ if(!count(current(),"lab")){
+  notify("Build a laboratory first");
+  return;
+ }
+
+ const cost=30+game.technology*25;
+
+ if(game.technology>=10){
+  notify("Technology maximum reached");
+  return;
+ }
+
+ if(game.science<cost||game.cash<400){
+  notify("Requires "+cost+" research points and $400");
+  return;
+ }
+
+ game.science-=cost;
+ game.cash-=400;
+
+ game.technology++;
+ game.xp+=50;
+
+ notify("Technology improved");
+
+ renderMenu();
+}
+
+// =====================================================
+// SIMULATION
+// =====================================================
+
+function tick(){
+ const oldSeason=season();
+
+ game.hour+=.25;
+
+ if(game.hour>=24){
+  game.hour-=24;
+  game.day++;
+ }
+
+ for(const c of game.cities){
+  if(c.owned){
+   economicTick(c);
+  }else{
+   c.population+=.05;
+
+   c.strength=Math.min(
+    c.level*200,
+    c.strength+.025*c.level
+   );
+  }
+ }
+
+ game.level=Math.min(
+  100,
+  1+Math.floor(game.xp/100)
+ );
+
+ game.cooldown=Math.max(0,game.cooldown-1);
+
+ game.attackTimer--;
+
+ if(game.attackTimer<=0){
+  enemyEvent();
+  game.attackTimer=180;
+ }
+
+ if(oldSeason!==season()){
+  updateTerrainColors();
+
+  notify(season()==="Rainy"?
+   "🌧️ Rainy season started":
+   "☀️ Dry season started"
+  );
+ }
+
+ autosave++;
+
+ if(autosave>=15){
+  autosave=0;
+  save(true);
+ }
+
+ hud();
+}
+
+// =====================================================
+// WEATHER AND LIGHT
+// =====================================================
+
+function createRain(){
+ const geometry=new THREE.BufferGeometry();
+
+ const p=new Float32Array(600*3);
+
+ for(let i=0;i<600;i++){
+  p[i*3]=Math.random()*N;
+  p[i*3+1]=Math.random()*12;
+  p[i*3+2]=Math.random()*N;
+ }
+
+ geometry.setAttribute(
+  "position",
+  new THREE.BufferAttribute(p,3)
+ );
+
+ rain=new THREE.Points(
+  geometry,
+  new THREE.PointsMaterial({
+   color:0xd5edff,
+   size:.055,
+   transparent:true,
+   opacity:.65
+  })
+ );
+
+ scene.add(rain);
+}
+
+createRain();
+
+const dayColor=new THREE.Color(0xa6d1e1);
+const nightColor=new THREE.Color(0x14243c);
+
+function environment(dt,time){
+ const light=clamp(
+  Math.sin((game.hour-6)/24*Math.PI*2)*.7+.35,
+  .13,1
+ );
+
+ scene.background.copy(nightColor).lerp(dayColor,light);
+
+ hemi.intensity=.85+light*1.2;
+ sun.intensity=.3+light*2.1;
+
+ rain.visible=season()==="Rainy";
+
+ if(rain.visible){
+  const pos=rain.geometry.attributes.position;
+
+  for(let i=0;i<pos.count;i++){
+   const index=i*3+1;
+
+   pos.array[index]-=dt*7;
+
+   if(pos.array[index]<0)pos.array[index]=12;
+  }
+
+  pos.needsUpdate=true;
+ }
+
+ for(let i=0;i<waveMeshes.length;i++){
+  const m=waveMeshes[i];
+
+  m.position.y=-.065+
+   Math.sin(time*.002+i)*.025;
+
+  m.position.x+=dt*.15;
+
+  if(m.position.x>1.4)m.position.x=-7;
+ }
+
+ for(const m of models){
+  if(m.userData.rotor){
+   m.userData.rotor.rotation.z+=dt*2;
+  }
+ }
+}
+
+// =====================================================
+// MENUS
+// =====================================================
+
+function notify(text){
+ $("toast").textContent=text;
+ $("toast").style.opacity=1;
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  $("toast").style.opacity=0;
+ },2500);
+}
+
+function show(html){
+ paused=true;
+
+ $("window").innerHTML=html;
+ $("modal").style.display="flex";
+}
+
+function resume(){
+ paused=false;
+ $("modal").style.display="none";
+}
+
+function changeSpeed(){
+ speed=speed===1?2:speed===2?3:1;
+
+ $("speed").textContent=speed+"×";
+}
+
+function changeTax(n){
+ game.tax=clamp(game.tax+n,1,25);
+ menu();
+}
+
+function menu(){
+ show(`
+  <h2>◆ Global Empire</h2>
+
+  <p class="gold">
+   ${current().name} · Level ${game.level}
+  </p>
+
+  <p>
+   Population: ${Math.floor(current().population)}<br>
+   National credits: $${Math.floor(game.cash)}<br>
+   Technology: ${game.technology}/10<br>
+   Research: ${Math.floor(game.science)}<br>
+   Cities owned: ${game.cities.filter(c=>c.owned).length}/11<br>
+   Citizen happiness: ${Math.floor(current().happiness)}%<br>
+   Pollution: ${current().pollution||0}<br>
+   Defense rating: ${Math.round(shieldChance(current())*100)}%
+  </p>
+
+  <h3>Tax: ${game.tax}%</h3>
+
+  <button onclick="changeTax(-1)">− Tax</button>
+  <button onclick="changeTax(1)">+ Tax</button>
+
+  <br>
+
+  <button onclick="resume()">▶ Resume</button>
+  <button onclick="save()">💾 Save</button>
+  <button onclick="inventory()">📦 Resources</button>
+  <button onclick="world()">🌍 World</button>
+  <button onclick="guide()">Guide</button>
+  <button onclick="restartConfirm()">New Game</button>
+ `);
+}
+
+function restartConfirm(){
+ show(`
+  <h2>Start a new empire?</h2>
+
+  <p>This replaces the current saved game.</p>
+
+  <button onclick="restart()">Start new game</button>
+  <button onclick="menu()">Cancel</button>
+ `);
+}
+
+function restart(){
+ createGame();
+ rebuild();
+ home();
+ renderMenu();
+ tick();
+ save(true);
+ resume();
+}
+
+function guide(){
+ show(`
+  <h2>Commander guide</h2>
+
+  <p>
+   1. Extend roads from the city hall.<br>
+   2. Build mines and industrial structures.<br>
+   3. Maintain water, food and electricity.<br>
+   4. Manufacture machinery and consumer goods.<br>
+   5. Build a military base and recruit squads.<br>
+   6. Research technology and develop defenses.<br>
+   7. Capture enemy cities through World Map.
+  </p>
+
+  <p>
+   Use one finger to move the camera.
+   Pinch to zoom and twist two fingers to rotate.
+  </p>
+
+  <button onclick="resume()">Play</button>
+ `);
+}
+
+function trade(k,amount){
+ const price=prices[k];
+
+ if(amount>0){
+  const cost=price*amount;
+
+  if(game.cash<cost){
+   notify("Insufficient credits");
+   return;
+  }
+
+  game.cash-=cost;
+  game.stock[k]+=amount;
+ }else{
+  if(game.stock[k]<-amount){
+   notify("Insufficient stock");
+   return;
+  }
+
+  game.stock[k]+=amount;
+  game.cash+=price*(-amount)*.75;
+ }
+
+ inventory();
+}
+
+function inventory(){
+ show(`
+  <h2>📦 National Resources</h2>
+
+  <p class="gold">
+   Credits: $${Math.floor(game.cash)}
+  </p>
+
+  ${Object.entries(resourceNames).map(([k,name])=>`
+   <div class="row">
+    <span>${name}: ${Math.floor(game.stock[k])}</span>
+
+    <span>
+     <button onclick="trade('${k}',10)">
+      +10 $${prices[k]*10}
+     </button>
+
+     <button onclick="trade('${k}',-10)">
+      Sell 10
+     </button>
+    </span>
+   </div>
+  `).join("")}
+
+  <button onclick="resume()">Close</button>
+ `);
+}
+
+function visit(i){
+ if(!game.cities[i].owned)return;
+
+ city=i;
+ game.activeCity=i;
+
+ mode=null;
+
+ rebuild();
+ renderMenu();
+ home();
+ hud();
+
+ resume();
+
+ notify("Welcome to "+current().name);
+}
+
+function world(){
+ show(`
+  <h2>🌍 World Conquest</h2>
+
+  <p>
+   Your army rating:
+   ${Math.floor(armyPower(current()))}
+  </p>
+
+  <p>
+   Strategic cooldown:
+   ${Math.ceil(game.cooldown)}s
+  </p>
+
+  ${game.cities.map((c,i)=>`
+   <div style="
+    margin:8px 0;
+    padding:9px;
+    background:#182f40;
+    border-radius:9px">
+
+    <b class="${c.owned?"good":"bad"}">
+     ${c.owned?"🔵":"🔴"}
+     ${c.name}
+    </b>
+
+    <br>
+
+    <small>
+     ${c.biome} · Level ${c.level}
+     · Population ${Math.floor(c.population)}
+    </small>
+
+    <br>
+
+    ${c.owned?
+     `<button onclick="visit(${i})">Enter city</button>`:
+     `
+      <span>Strength: ${Math.floor(c.strength)}</span>
+
+      <br>
+
+      <button onclick="distantAction(${i})">
+       Strategic action
+      </button>
+
+      <button onclick="invade(${i})">
+       Invade
+      </button>
+     `
+    }
+   </div>
+  `).join("")}
+
+  <button onclick="resume()">Close</button>
+ `);
+}
+
+function action(icon,label,cost,fn,active=false){
+ const b=document.createElement("button");
+
+ b.innerHTML=`
+  <span class="icon">${icon}</span>
+  <br>${label}
+  <br><small>${cost}</small>
+ `;
+
+ if(active)b.className="active";
+
+ b.onclick=fn;
+
+ $("actions").appendChild(b);
+}
+
+function renderMenu(){
+ $("tabs").innerHTML="";
+ $("actions").innerHTML="";
+
+ const tabs=[
+  ...Object.keys(categories),
+  "Vehicles","Army","Science"
+ ];
+
+ for(const name of tabs){
+  const b=document.createElement("button");
+
+  b.textContent=name;
+
+  if(name===tab)b.className="active";
+
+  b.onclick=()=>{
+   tab=name;
+   mode=null;
+   renderMenu();
+  };
+
+  $("tabs").appendChild(b);
+ }
+
+ if(categories[tab]){
+  for(const type of categories[tab]){
+   const d=B[type];
+
+   action(
+    d[1],d[0],
+    "$"+d[2]+" · S"+d[3]+" C"+d[4],
+    ()=>{
+     mode=mode===type?null:type;
+     renderMenu();
+    },
+    mode===type
+   );
+  }
+ }
+
+ if(tab==="Vehicles"){
+  for(const [type,d] of Object.entries(fleetDefs)){
+   action(
+    d[1],
+    d[0]+" ×"+current().vehicles[type],
+    "$"+d[2]+" M"+d[3],
+    ()=>buyVehicle(type)
+   );
+  }
+ }
+
+ if(tab==="Army"){
+  for(const [type,d] of Object.entries(squads)){
+   action(
+    "🪖",
+    d[0]+" ×"+(current().army[type]||0),
+    "$"+d[1]+" G"+d[2],
+    ()=>train(type)
+   );
+  }
+
+  action("🌍","Campaign","11 cities",world);
+ }
+
+ if(tab==="Science"){
+  action(
+   "🔬",
+   "Technology "+game.technology+"/10",
+   "$400 · RP "+(30+game.technology*25),
+   research
+  );
+ }
+
+ $("hint").textContent=mode?
+  "Place "+B[mode][0]+" beside a connected road":
+  "Drag • Pinch zoom • Twist for 360° rotation";
+}
+
+function hud(){
+ const c=current();
+
+ $("resources").innerHTML=`
+  <span>💰 ${Math.floor(game.cash)}</span>
+  <span>⚙️ ${Math.floor(game.stock.steel)}</span>
+  <span>🧱 ${Math.floor(game.stock.cement)}</span>
+  <span>👥 ${Math.floor(c.population)}</span>
+
+  <span class="${c.demand>c.power?"bad":"good"}">
+   ⚡ ${c.demand}/${c.power}
+  </span>
+
+  <span>🍎 ${Math.floor(game.stock.food)}</span>
+  <span>💧 ${Math.floor(game.stock.water)}</span>
+ `;
+
+ $("status").innerHTML=`
+  <span>${c.name}</span>
+  <span>Lv.${game.level}</span>
+  <span>Day ${game.day}</span>
+  <span>${season()==="Rainy"?"🌧️ Masika":"☀️ Kiangazi"}</span>
+  <span>😊 ${Math.floor(c.happiness)}%</span>
+  <span>+$${c.income.toFixed(1)}/s</span>
+ `;
+}
+
+// =====================================================
+// MULTITOUCH 360 DEGREE CAMERA
+// =====================================================
+
+const surface=renderer.domElement;
+
+const raycaster=new THREE.Raycaster();
+
+const plane=new THREE.Plane(
+ new THREE.Vector3(0,1,0),0
+);
+
+function worldPoint(x,y){
+ raycaster.setFromCamera(
+  new THREE.Vector2(
+   x/innerWidth*2-1,
+   -(y/innerHeight)*2+1
+  ),
+  camera
+ );
+
+ const p=new THREE.Vector3();
+
+ raycaster.ray.intersectPlane(plane,p);
+
+ return p;
+}
+
+const pointers=new Map();
+
+let dragging=false;
+let startX=0;
+let startY=0;
+let previousDistance=0;
+let previousAngle=0;
+
+function gesture(){
+ const [a,b]=[...pointers.values()];
+
+ return{
+  distance:Math.hypot(a.x-b.x,a.y-b.y),
+  angle:Math.atan2(b.y-a.y,b.x-a.x)
+ };
+}
+
+surface.addEventListener("pointerdown",e=>{
+ if(paused)return;
+
+ surface.setPointerCapture(e.pointerId);
+
+ pointers.set(e.pointerId,{
+  x:e.clientX,
+  y:e.clientY
+ });
+
+ if(pointers.size===1){
+  dragging=false;
+  startX=e.clientX;
+  startY=e.clientY;
+ }
+
+ if(pointers.size===2){
+  dragging=true;
+
+  const g=gesture();
+
+  previousDistance=g.distance;
+  previousAngle=g.angle;
+ }
+});
+
+surface.addEventListener("pointermove",e=>{
+ if(paused||!pointers.has(e.pointerId))return;
+
+ const old=pointers.get(e.pointerId);
+
+ pointers.set(e.pointerId,{
+  x:e.clientX,
+  y:e.clientY
+ });
+
+ if(pointers.size===2){
+  const g=gesture();
+
+  if(g.distance>12&&previousDistance>12){
+   view=clamp(
+    view*previousDistance/g.distance,
+    5,45
+   );
+
+   const delta=Math.atan2(
+    Math.sin(g.angle-previousAngle),
+    Math.cos(g.angle-previousAngle)
+   );
+
+   yaw-=delta;
+
+   updateCamera();
+  }
+
+  previousDistance=g.distance;
+  previousAngle=g.angle;
+
+  dragging=true;
+
+  return;
+ }
+
+ if(Math.hypot(
+  e.clientX-startX,
+  e.clientY-startY
+ )>7)dragging=true;
+
+ if(dragging){
+  const a=worldPoint(old.x,old.y);
+
+  const b=worldPoint(e.clientX,e.clientY);
+
+  center.x=clamp(center.x+a.x-b.x,-2,N+2);
+  center.z=clamp(center.z+a.z-b.z,-2,N+2);
+
+  updateCamera();
+ }
+});
+
+surface.addEventListener("pointerup",e=>{
+ if(!pointers.has(e.pointerId))return;
+
+ if(!dragging&&pointers.size===1&&!paused){
+  const p=worldPoint(e.clientX,e.clientY);
+
+  const x=Math.round(p.x);
+  const z=Math.round(p.z);
+
+  if(mode){
+   build(mode,x,z);
+  }else{
+   const b=at(x,z);
+
+   if(b)inspect(b);
+  }
+ }
+
+ pointers.delete(e.pointerId);
+});
+
+surface.addEventListener("pointercancel",e=>{
+ pointers.delete(e.pointerId);
+ dragging=true;
+});
+
+surface.addEventListener("wheel",e=>{
+ e.preventDefault();
+
+ if(!paused){
+  zoom(e.deltaY>0?1.12:.89);
+ }
+},{passive:false});
+
+// =====================================================
+// LIFECYCLE
+// =====================================================
+
+window.suspendGame=function(){
+ if(!paused){
+  save(true);
+  menu();
+ }
+};
+
+window.androidBack=function(){
+ if(paused)return false;
+
+ if(mode){
+  mode=null;
+  renderMenu();
+  return true;
+ }
+
+ save(true);
+ menu();
+
+ return true;
+};
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)window.suspendGame();
+});
+
+// =====================================================
+// INITIALIZATION
+// =====================================================
+
+const restored=load();
+
+if(!restored)createGame();
+
+rebuild();
+
+renderMenu();
+
+if(!restored)tick();
+
+hud();
+
+show(`
+ <h2>◆ IRON HORIZON</h2>
+
+ <h3 class="gold">GLOBAL EMPIRE</h3>
+
+ <p>Build your cities, grow your industries
+ and expand your empire.</p>
+
+ <p>
+  🌍 Eleven cities<br>
+  🏭 Industrial production<br>
+  ⛏️ Mining resources<br>
+  🌧️ Seasonal economy<br>
+  🪖 Strategic military system<br>
+  🎥 360° camera
+ </p>
+
+ <button onclick="resume()">
+  ${restored?"Continue empire":"Start game"}
+ </button>
+
+ <button onclick="guide()">Guide</button>
+`);
+
+let previous=performance.now();
+let lastFrame=0;
+
+function loop(now){
+ requestAnimationFrame(loop);
+
+ // Approximately 30 FPS for mobile performance.
+ if(now-lastFrame<32)return;
+
+ lastFrame=now;
+
+ const dt=Math.min(
+  (now-previous)/1000,.12
+ );
+
+ previous=now;
+
+ if(!paused){
+  accumulator+=dt*speed;
+
+  while(accumulator>=1){
+   tick();
+   accumulator-=1;
+  }
+
+  environment(dt,now);
+ }
+
+ renderer.render(scene,camera);
+}
+
+requestAnimationFrame(loop);
+
+</script>
+<script src="city-expansion.js"></script>
+<script src="gameplay-systems.js"></script>
+<script src="regional-world-simulation.js"></script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+name: Harvest CC0 GLB candidates
+on:
+  push:
+    branches:
+      - feature/11-city-production-world
+    paths:
+      - .github/workflows/polyhaven-model-harvest.yml
+      - tools/polyhaven_model_harvester.py
+      - tools/kenney_cc0_harvester.py
+      - tools/convert_candidates_to_glb.py
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Feature branch to add review-only assets to
+        required: true
+        default: feature/11-city-production-world
+permissions:
+  contents: write
+concurrency:
+  group: polyhaven-harvest-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  harvest:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TARGET_BRANCH: ${{ inputs.target_branch || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch || github.ref_name }}
+          fetch-depth: 1
+      - name: Install Blender for GLB conversion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy libegl1 libgl1
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" blender --background --python-expr "import numpy; print('NUMPY_READY', numpy.__version__)"
+      - name: Check Python syntax
+        run: python3 -m py_compile tools/polyhaven_model_harvester.py tools/kenney_cc0_harvester.py tools/convert_candidates_to_glb.py
+      - name: Discover and download Poly Haven CC0 candidates
+        run: python3 tools/polyhaven_model_harvester.py
+      - name: Download pinned official Kenney CC0 GLB candidates (no token required)
+        run: python3 tools/kenney_cc0_harvester.py
+      - name: Convert downloaded glTF and GLB models and render exact previews
+        run: PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" blender --background --python tools/convert_candidates_to_glb.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polyhaven-kenney-review-model-candidates
+          path: godot/assets/polyhaven_candidates/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit candidates to feature branch
+        run: |
+          if git status --porcelain | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add godot/assets/polyhaven_candidates/
+            git commit -m "Harvest review-only CC0 models from Poly Haven and Kenney"
+            # Rebase on the latest feature branch before pushing. This avoids
+            # losing harvested assets when a concurrent PR edit advances HEAD.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin "${TARGET_BRANCH}"
+              if ! git rebase "origin/${TARGET_BRANCH}"; then
+                git rebase --abort || true
+                echo "Could not safely rebase harvested candidates; refusing a force-push."
+                exit 1
+              fi
+              if git push origin "HEAD:${TARGET_BRANCH}"; then
+                exit 0
+              fi
+              echo "Branch advanced during push; retrying rebase (${attempt}/5)."
+            done
+            echo "Push retries exhausted; no force-push attempted."
+            exit 1
+          else
+            echo "No new candidate assets or manifest changes."
+          fi

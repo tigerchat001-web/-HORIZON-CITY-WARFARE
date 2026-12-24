@@ -1,0 +1,3222 @@
+{
+  "source": "Poly Haven",
+  "license": "CC0 1.0",
+  "candidates": [
+    {
+      "asset_id": "modular_urban_apartments_facade",
+      "name": "Modular Urban Apartments Facade",
+      "query": "modern city hall government building",
+      "source_url": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "ce1ef4af29b37ca558ca05c29f0b1cc65d5a51dd66627f9d979b5ffc948b5333",
+      "downloaded_bytes": 41427124,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/model.gltf",
+          "bytes": 270799,
+          "sha256": "ce1ef4af29b37ca558ca05c29f0b1cc65d5a51dd66627f9d979b5ffc948b5333"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_trim_01_arm_2k.jpg",
+          "bytes": 2559719,
+          "sha256": "c34c3eb081a60a8d5daacc217bdca889c945225be79b272135abd08fb6b8aa85"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_trim_02_diff_2k.jpg",
+          "bytes": 1991640,
+          "sha256": "9fa34f2f5c1c421f700b16bd21e143d34c0b5e65423b8d7b5203d2b8761594e4"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_diff_2k.jpg",
+          "bytes": 2238064,
+          "sha256": "56189b59a07675924e8c82d2aa963f861c60191fef337e29cca8f09b47767f72"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_trim_02_nor_gl_2k.jpg",
+          "bytes": 3427345,
+          "sha256": "eef1cf6efafd3cb92a23d382d09db5817f51dd3f1c09b5785e192bf4561e70c5"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_trim_01_diff_2k.jpg",
+          "bytes": 2198191,
+          "sha256": "6446a76c4b45a88101f2ba14723ca53f5f2269721249461fcff4c666914b626a"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_nor_gl_2k.jpg",
+          "bytes": 4895944,
+          "sha256": "582ac0de84d07e45d467ac898d2c14492db2258d06fbeba65644c25a346564ec"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_arm_2k.jpg",
+          "bytes": 2352206,
+          "sha256": "0658b150074321691cdd81e04d0c42966034f45f4c74b501ec497a29c4144375"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_trim_02_arm_2k.jpg",
+          "bytes": 2887047,
+          "sha256": "bab306cc2a40a9f699e5c33fd97e0f3a4ac1817e71afa47518861fb452011e86"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_objects_diff_2k.jpg",
+          "bytes": 2013153,
+          "sha256": "0fe0a7ef75c49a7f4f16699b6bfe99f8455f384aefe256d5d0f568fd730c4a26"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_trim_01_nor_gl_2k.jpg",
+          "bytes": 3610799,
+          "sha256": "cecff1160db9801e7c7d7eb2be4cae63cc883f8e1af9e496a0025a0776610813"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_objects_nor_gl_2k.jpg",
+          "bytes": 2064585,
+          "sha256": "8c3cfb763c1343eed3082ba5f256f9d9c80775f6199aca9dc6434843e7b7a9dd"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_objects_arm_2k.jpg",
+          "bytes": 2748860,
+          "sha256": "8573bb7a15e809f635aa71fb0348355f93195394f1788bf05ea68ca4daa2e887"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_urban_apartments_facade/modular_urban_apartments_facade.bin",
+          "bytes": 8168772,
+          "sha256": "f041e71b6bd31864f20dd64d3a82519454a603c300686161e0349ff44f838bf2"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "power_box_01",
+      "name": "Power Box 01",
+      "query": "power plant electricity station",
+      "source_url": "https://polyhaven.com/a/power_box_01",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Rico Cilliers": "Modeling & Texturing",
+        "Yann Kervran": "Rigging"
+      },
+      "resolution": "2k",
+      "model_sha256": "c440e5e7f51cb148a5eb8d00f4d973f806817434a675168110cd2bb9cb0a7060",
+      "downloaded_bytes": 8415922,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/power_box_01/model.gltf",
+          "bytes": 4417,
+          "sha256": "c440e5e7f51cb148a5eb8d00f4d973f806817434a675168110cd2bb9cb0a7060"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/power_box_01/textures/power_box_01_nor_gl_2k.jpg",
+          "bytes": 2733825,
+          "sha256": "fff3e5b9037375226c10e7625b2d7735029cdae4d926ddc90567e02de61420e0"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/power_box_01/textures/power_box_01_arm_2k.jpg",
+          "bytes": 3011906,
+          "sha256": "792a1e04f9ab4740cbde8a70c1b720f4e411afc42d1359b24ab6602ef52d1c33"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/power_box_01/power_box_01.bin",
+          "bytes": 782096,
+          "sha256": "b46efdf668ec2d4e04ff51604b5f1486caf20df632f442aab62601718058db05"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/power_box_01/textures/power_box_01_diff_2k.jpg",
+          "bytes": 1883678,
+          "sha256": "045f04100a6a95bf6d43ea0989545b52008c84dd1d1d238ad0d7fa89789f8d0b"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "industrial_pipe_lamp",
+      "name": "Industrial Pipe Lamp",
+      "query": "oil refinery industrial facility",
+      "source_url": "https://polyhaven.com/a/industrial_pipe_lamp",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "e525f4b8bf1a7a77b312e65e3a0d6c69c403e221170d8e1424c15178305c7fe5",
+      "downloaded_bytes": 8748717,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/industrial_pipe_lamp/model.gltf",
+          "bytes": 7419,
+          "sha256": "e525f4b8bf1a7a77b312e65e3a0d6c69c403e221170d8e1424c15178305c7fe5"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/industrial_pipe_lamp/textures/industrial_pipe_lamp_emission_2k.jpg",
+          "bytes": 84333,
+          "sha256": "263d49ae2ec0c969132888cee1e4075162bfe81872768f3b0bcf38a155870d50"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/industrial_pipe_lamp/textures/industrial_pipe_lamp_nor_gl_2k.jpg",
+          "bytes": 2458808,
+          "sha256": "5aae8bae45d76744f3bbdf322d76c49872e03a349ba7327dde9616220fda68aa"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/industrial_pipe_lamp/textures/industrial_pipe_lamp_diff_2k.jpg",
+          "bytes": 2817767,
+          "sha256": "050658b8db7400f49c1b6d256d7c621be33680c21d260733e1d0e2caf3d331b2"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/industrial_pipe_lamp/textures/industrial_pipe_lamp_arm_2k.jpg",
+          "bytes": 3097914,
+          "sha256": "8b350f9faad05b770cc0b63024ac86ab3896ca85aeabfdc49626a055b9837d7f"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/industrial_pipe_lamp/industrial_pipe_lamp.bin",
+          "bytes": 282476,
+          "sha256": "75690aa977d3bb011633ed649e058eb43ffef283f3a374f4842e411b25f82775"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "medical_box",
+      "name": "Medical Box",
+      "query": "hospital medical building",
+      "source_url": "https://polyhaven.com/a/medical_box",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "ec45d44c872c8ccb963018d84a505738db095ab982b74d979a1d044166404a5e",
+      "downloaded_bytes": 7022999,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/medical_box/model.gltf",
+          "bytes": 8820,
+          "sha256": "ec45d44c872c8ccb963018d84a505738db095ab982b74d979a1d044166404a5e"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/medical_box/textures/medical_box_nor_gl_2k.jpg",
+          "bytes": 1368602,
+          "sha256": "aefdb919cf0ea1ac3d5f3216a5460c6d4bc45c0f4b9150963f2d1efceb2053e4"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/medical_box/textures/medical_box_diff_2k.jpg",
+          "bytes": 2536442,
+          "sha256": "589255b0a99ea2dfa931474bf16041e1fda6cd353c299006a0f7292f35c3af5d"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/medical_box/textures/medical_box_arm_2k.jpg",
+          "bytes": 2981163,
+          "sha256": "e8534aa869866d2135ea004f87685d0c983e0e4ab7eb46b0c958ee3c3f8f0ae9"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/medical_box/medical_box.bin",
+          "bytes": 127972,
+          "sha256": "0104f7edd5da4cd1847bf4b3c23d6d4af14c16670827387b1f33048c554da189"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "SchoolDesk_01",
+      "name": "School Desk 01",
+      "query": "school university campus building",
+      "source_url": "https://polyhaven.com/a/SchoolDesk_01",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Ethan Place": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "98eb40d3ed2992d73d6e9150d5d5b8acd64937f4a832c1018eb668b72caabea6",
+      "downloaded_bytes": 1131079,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/SchoolDesk_01/model.gltf",
+          "bytes": 2686,
+          "sha256": "98eb40d3ed2992d73d6e9150d5d5b8acd64937f4a832c1018eb668b72caabea6"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/SchoolDesk_01/textures/SchoolDesk_01_diff_2k.jpg",
+          "bytes": 259340,
+          "sha256": "e02cca7645b4ac33aec1d13457d6346fc44bc23e31c321ff1484f32d2523fbf3"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/SchoolDesk_01/textures/SchoolDesk_01_nor_gl_2k.jpg",
+          "bytes": 298581,
+          "sha256": "6c01d397344d262802516455a70347a668a00e4e73ae39f413ec13c1ba3f8110"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/SchoolDesk_01/textures/SchoolDesk_01_arm_2k.jpg",
+          "bytes": 442908,
+          "sha256": "de68c0fa738d75992e36a9ae5cd1dffeed8db3fa16b1bbb3e30cbb2d754e9f40"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/SchoolDesk_01/SchoolDesk_01.bin",
+          "bytes": 127564,
+          "sha256": "80d0ece097fde9b1efe15a9babfb6bb1573d228bab6e02e3806cb5eca39c2c0c"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "mountainside",
+      "name": "Mountainside",
+      "query": "airport terminal passenger airport",
+      "source_url": "https://polyhaven.com/a/mountainside",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Dario Barresi": "Photography",
+        "Rico Cilliers": "processing"
+      },
+      "resolution": "2k",
+      "model_sha256": "ccdbbb75744b764b19c8868e5f47b6a85e62961fa2f7fe3dc9b73b219c89834d",
+      "downloaded_bytes": 15367256,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/mountainside/model.gltf",
+          "bytes": 2776,
+          "sha256": "ccdbbb75744b764b19c8868e5f47b6a85e62961fa2f7fe3dc9b73b219c89834d"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/mountainside/textures/mountainside_nor_gl_2k.jpg",
+          "bytes": 4568125,
+          "sha256": "dbfd022b4dad44a2d6fb30b7bd68d44a7349a22c06a9701bcfbedc8e73400a87"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/mountainside/textures/mountainside_diff_2k.jpg",
+          "bytes": 3557566,
+          "sha256": "3fe1a61dc38423b07a757fc74e1dce5d02a5ea0b4fbab52b5bcddece052df811"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/mountainside/mountainside.bin",
+          "bytes": 4409280,
+          "sha256": "08e4ca60e050045de8224d12d23af84f9406bc558943038114d81e184158d953"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/mountainside/textures/mountainside_arm_2k.jpg",
+          "bytes": 2829509,
+          "sha256": "a494e404df96eb43df11ae7b4c14901461d129af0ae6b3ecc8f75390c3b41c35"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "overhead_crane",
+      "name": "Overhead Crane",
+      "query": "seaport harbor dock crane",
+      "source_url": "https://polyhaven.com/a/overhead_crane",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Timothy3D": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "d5d963f2cf54006a9931e9d68274c1135c0528e2f5f832009b188f7d0d617c71",
+      "downloaded_bytes": 19433250,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/model.gltf",
+          "bytes": 9310,
+          "sha256": "d5d963f2cf54006a9931e9d68274c1135c0528e2f5f832009b188f7d0d617c71"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/textures/overhead_crane_trim_nor_gl_2k.jpg",
+          "bytes": 3264905,
+          "sha256": "5661f301ddb3380581bacab81c01630a8ac36029fe5baeb730216dc64c3d9696"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/textures/overhead_crane_trim_diff_2k.jpg",
+          "bytes": 1884375,
+          "sha256": "87c49f0abd50367bce0964f89e4d2a7a842a5cdfbe0131b5a5fde6dce430fd90"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/textures/overhead_crane_trim_arm_2k.jpg",
+          "bytes": 2993980,
+          "sha256": "28810c7016b496ecab47cd20e7ee7d29eb368d4d10223a6f44a10dceda69e941"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/textures/overhead_crane_nor_gl_2k.jpg",
+          "bytes": 3246311,
+          "sha256": "b63798b5a2e3dc58a215cf1ef35451242f5e31f02ccfeb5d9323c096072017ab"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/textures/overhead_crane_diff_2k.jpg",
+          "bytes": 2244557,
+          "sha256": "796347fde192bf73317c88bd169e04c9d4c7b7e75d111b4ab63e835d603cc962"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/textures/overhead_crane_arm_2k.jpg",
+          "bytes": 2767592,
+          "sha256": "36700ea0d48af2f70f58976492736ac14733eb05b0c0e15a88f45d2f77542724"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/overhead_crane/overhead_crane.bin",
+          "bytes": 3022220,
+          "sha256": "6fcbc59c9b2e563c08206d0d3ff2560872e7697991c33997eecf882315ef9b47"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "wooden_crate_01",
+      "name": "Wooden Crate 01",
+      "query": "cargo ship container vessel",
+      "source_url": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "747c26810ddcca99454ccd27fa0079b3718edda34c75d2a792b2c9bd28772a20",
+      "downloaded_bytes": 8285970,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_crate_01/model.gltf",
+          "bytes": 5612,
+          "sha256": "747c26810ddcca99454ccd27fa0079b3718edda34c75d2a792b2c9bd28772a20"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_crate_01/wooden_crate_01.bin",
+          "bytes": 189408,
+          "sha256": "85f381f8035f7a6f2f3b848640894c6d3333b261946dd8a338c0fe19e0bea21e"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_crate_01/textures/wooden_crate_01_arm_2k.jpg",
+          "bytes": 2808807,
+          "sha256": "00568882a62e4870a3ca9bbaad72606381bf3da857f0cb7a71b004edde39653c"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_crate_01/textures/wooden_crate_01_nor_gl_2k.jpg",
+          "bytes": 2553649,
+          "sha256": "d163fac0801aa15a6153a8b19de898442b849f82bd720ce1418e300fee9f2c75"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_crate_01/textures/wooden_crate_01_diff_2k.jpg",
+          "bytes": 2728494,
+          "sha256": "0ba1a7745837c7b5495b6a90051ddb92b25224476526ebd19418286afc3d429b"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "old_military_crate",
+      "name": "Old Military Crate",
+      "query": "military helicopter aircraft",
+      "source_url": "https://polyhaven.com/a/old_military_crate",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Jack Mava": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "ef7f99f44965ba06f96f9e3269dddd0f7f5e945f4b375d5693d5bb038074d1c5",
+      "downloaded_bytes": 9301193,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/old_military_crate/model.gltf",
+          "bytes": 10126,
+          "sha256": "ef7f99f44965ba06f96f9e3269dddd0f7f5e945f4b375d5693d5bb038074d1c5"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/old_military_crate/textures/old_military_crate_nor_gl_2k.jpg",
+          "bytes": 3184154,
+          "sha256": "121a513b6d70be49f6ff17ddb0a04e8ff217f7a580ed93cacebae907e4907c98"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/old_military_crate/textures/old_military_crate_diff_2k.jpg",
+          "bytes": 2968985,
+          "sha256": "ebc666e42a5d276195f2589243e2c202f3cd166216c96e7d6a776feada85002d"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/old_military_crate/textures/old_military_crate_arm_2k.jpg",
+          "bytes": 2808924,
+          "sha256": "9ebf54402762793d4b95165702be28c3579a9f2ed7a75865a8be3cd1931099dc"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/old_military_crate/old_military_crate.bin",
+          "bytes": 329004,
+          "sha256": "80eb5ad690aaa6f4f401df0f8e323666bf8f3f9943c7cb703eb37002f5084ce1"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "wooden_military_crate",
+      "name": "Wooden Military Crate",
+      "query": "military tank armored vehicle",
+      "source_url": "https://polyhaven.com/a/wooden_military_crate",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Prabhjinder Singh": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "fad7b7456afe90d095aabb2b29fc4cd27ade014408e04d4313295cdf1640d066",
+      "downloaded_bytes": 10222527,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_military_crate/model.gltf",
+          "bytes": 6002,
+          "sha256": "fad7b7456afe90d095aabb2b29fc4cd27ade014408e04d4313295cdf1640d066"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_military_crate/textures/wooden_military_crate_nor_gl_2k.jpg",
+          "bytes": 3257305,
+          "sha256": "5c687629f2b05b6acdf8b6a022e24e545765ea167cae7d2dff5bbd4b6c383499"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_military_crate/textures/wooden_military_crate_diff_2k.jpg",
+          "bytes": 3301328,
+          "sha256": "4ee1f3a07071d2b58296c140f6e1cd0e897bf49a5c909022fe49d481d94b60da"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_military_crate/textures/wooden_military_crate_arm_2k.jpg",
+          "bytes": 2970344,
+          "sha256": "e56692c52460d0b29cf9675c5edacca4d1760c27955f01495c961e5786f5b1ea"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/wooden_military_crate/wooden_military_crate.bin",
+          "bytes": 687548,
+          "sha256": "cf6fd469a476d834f9724f8b8f762630040d8e785e8697c5d7994ae3e840e727"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "stationery_supplies",
+      "name": "Stationery Supplies",
+      "query": "railway train station",
+      "source_url": "https://polyhaven.com/a/stationery_supplies",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "9a68722a3ea303d8a8740bd967151e60c3905d76c465083a19205b6c3ba86b55",
+      "downloaded_bytes": 7254223,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/stationery_supplies/model.gltf",
+          "bytes": 15220,
+          "sha256": "9a68722a3ea303d8a8740bd967151e60c3905d76c465083a19205b6c3ba86b55"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/stationery_supplies/textures/stationery_supplies_nor_gl_2k.jpg",
+          "bytes": 1827238,
+          "sha256": "d9aae83a96d10cee7dcb4ded7690117f09cb48bf1d3e3bcc8f91b6d131a81a34"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/stationery_supplies/textures/stationery_supplies_diff_2k.jpg",
+          "bytes": 2509290,
+          "sha256": "4d40fcf5ca2538a7b3224a016129fb1b14cf4677e67b0f186f91335ae47f5979"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/stationery_supplies/textures/stationery_supplies_arm_2k.jpg",
+          "bytes": 2773535,
+          "sha256": "317172b1ba55f656bcf60c1ec90cd432dd1beb1f48a6b677b21a3df27fc32184"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/stationery_supplies/stationery_supplies.bin",
+          "bytes": 128940,
+          "sha256": "475d839c3569551710607cfc71416aa50a3715cd02d56da8c86271982feacb6e"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "hand_truck",
+      "name": "Hand Truck",
+      "query": "warehouse logistics distribution center",
+      "source_url": "https://polyhaven.com/a/hand_truck",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Mutanzom3D": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "4df65e741e4891d54ff223af42badcff364ccd5ea3d50b03be9b9a7123209dff",
+      "downloaded_bytes": 10898743,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/hand_truck/model.gltf",
+          "bytes": 2754,
+          "sha256": "4df65e741e4891d54ff223af42badcff364ccd5ea3d50b03be9b9a7123209dff"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/hand_truck/textures/hand_truck_nor_gl_2k.jpg",
+          "bytes": 4191348,
+          "sha256": "f8029aa5a1a8425e46899d0c99beac238b5185ef7d40f7ee04a062c5ee1c5409"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/hand_truck/textures/hand_truck_diff_2k.jpg",
+          "bytes": 2936808,
+          "sha256": "1c1f239efcafe762616d6f7b5da507b09ed8f4b07f80999b49360754757938f2"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/hand_truck/textures/hand_truck_arm_2k.jpg",
+          "bytes": 3232129,
+          "sha256": "59bcd407ed5fc86e66e3f280e4f90a0b9ad60511510aafefbfad81f80eac441e"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/hand_truck/hand_truck.bin",
+          "bytes": 535704,
+          "sha256": "2a7ca50cdfac207defa68f71600f37e7cdd05d35bc94139df5269ea7d8b7a214"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "drill_press_01",
+      "name": "Drill Press 01",
+      "query": "farm barn agricultural machinery",
+      "source_url": "https://polyhaven.com/a/drill_press_01",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Viktor": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "6e571b9f644f5095d3e201efabfed29e7be12eee34d5445c22ae30b7f5389789",
+      "downloaded_bytes": 9614020,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/drill_press_01/model.gltf",
+          "bytes": 21382,
+          "sha256": "6e571b9f644f5095d3e201efabfed29e7be12eee34d5445c22ae30b7f5389789"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/drill_press_01/textures/drill_press_01_nor_gl_2k.jpg",
+          "bytes": 2585573,
+          "sha256": "d0afa4be93caba253defcea91b11885f7616316df02f229030df946baa8e0036"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/drill_press_01/textures/drill_press_01_diff_2k.jpg",
+          "bytes": 2230040,
+          "sha256": "0cc01376306d6231c79bd0c6e87764871479489094c34984644015456473be02"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/drill_press_01/textures/drill_press_01_arm_2k.jpg",
+          "bytes": 2865889,
+          "sha256": "5acb3962a4edfe30a478cca2c877937b2c558ecf63d2d4bdc81528df28f88da2"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/drill_press_01/drill_press_01.bin",
+          "bytes": 1911136,
+          "sha256": "3c786cf21c206d1edb7df970067421fa692bbc1a941b279cd21605c33057f9ad"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "dandelion_01",
+      "name": "Dandelion 01",
+      "query": "wind turbine",
+      "source_url": "https://polyhaven.com/a/dandelion_01",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Rob Tuytel": "Photography",
+        "Rico Cilliers": "Modeling"
+      },
+      "resolution": "2k",
+      "model_sha256": "06f560226c9a54fa29c60cb7cb3f6b508c07f5787ceaf0ab9146da291d00ed57",
+      "downloaded_bytes": 6335863,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/dandelion_01/model.gltf",
+          "bytes": 8915,
+          "sha256": "06f560226c9a54fa29c60cb7cb3f6b508c07f5787ceaf0ab9146da291d00ed57"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/dandelion_01/dandelion_01.bin",
+          "bytes": 1676648,
+          "sha256": "ccff5a564f56a69374c09c25ae86c3684c46329309b4eef4569255b1ad54bdd0"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/dandelion_01/textures/dandelion_01_arm_2k.jpg",
+          "bytes": 1499438,
+          "sha256": "3bee6803f9b0775901524da1a7feb711c0857c0305eef4cd2d721ae3d3e50a60"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/dandelion_01/textures/dandelion_01_nor_gl_2k.jpg",
+          "bytes": 1684671,
+          "sha256": "d709fa1f58abc1d3e6c3b5b023122a06bf10f7b3e32f6ea547dd7e2e1c155f96"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/dandelion_01/textures/dandelion_01_diff_2k.jpg",
+          "bytes": 1466191,
+          "sha256": "565a926562a7a2e7b4af99b85da2a7aabff70d7e2238511245a601901fab182f"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "utility_box_02",
+      "name": "Utility Box 02",
+      "query": "solar panel photovoltaic array",
+      "source_url": "https://polyhaven.com/a/utility_box_02",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "31abfd95a081532fcba40239cb9aa499c62394ae9b18e756ab49e8c4e1c5e4a7",
+      "downloaded_bytes": 7097039,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/utility_box_02/model.gltf",
+          "bytes": 2764,
+          "sha256": "31abfd95a081532fcba40239cb9aa499c62394ae9b18e756ab49e8c4e1c5e4a7"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/utility_box_02/utility_box_02.bin",
+          "bytes": 199784,
+          "sha256": "0f0a3f8ecc0358e36e97120aa752c2456a78bf922671e6f77e402b0aa58ecfce"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/utility_box_02/textures/utility_box_02_nor_gl_2k.jpg",
+          "bytes": 2335447,
+          "sha256": "e8963358ce46a96cd63e78a5a950f06043231dfd2a7e31e4a9ed9d176ceac638"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/utility_box_02/textures/utility_box_02_diff_2k.jpg",
+          "bytes": 1960930,
+          "sha256": "59554c019e3bf270cd59eae1ff4f105ba92383174d9b706120cc92de872751a6"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/utility_box_02/textures/utility_box_02_arm_2k.jpg",
+          "bytes": 2598114,
+          "sha256": "e767bef42b431106db00cfb50374dd399f8acfe8a8d05045ab2590593920a177"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "potted_plant_02",
+      "name": "Potted Plant 02",
+      "query": "water treatment plant",
+      "source_url": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "80ab49cb61737244f50b805ddde3dd64e461b2a244817f8882e95a97c916d158",
+      "downloaded_bytes": 4876997,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/model.gltf",
+          "bytes": 6653,
+          "sha256": "80ab49cb61737244f50b805ddde3dd64e461b2a244817f8882e95a97c916d158"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/textures/potted_plant_02_leaves_diff_2k.jpg",
+          "bytes": 584084,
+          "sha256": "f70de9a4b735b740e79d4e7720a47eae5e2bb4a289880cdae5905d156223bd7d"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_2k.jpg",
+          "bytes": 481780,
+          "sha256": "2ae648b12ea457fb720f9adc6f8dc9feb8d5409e43f3b9f2ce7f089b3eef12f6"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/textures/potted_plant_02_pot_diff_2k.jpg",
+          "bytes": 596006,
+          "sha256": "21672040b5de49e7dae07452431b4fe5cf401494f5ab5157b5f54a146cc68383"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/potted_plant_02.bin",
+          "bytes": 1852244,
+          "sha256": "9c9812482c78a59789ed32fa842b4cbd9365e09c900c31ebb998e5efe627fe97"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/textures/potted_plant_02_leaves_rough_2k.jpg",
+          "bytes": 435284,
+          "sha256": "399e61a82069b3e344cece76c128f84a664dd44719331450877b671906e01e27"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/textures/potted_plant_02_pot_nor_gl_2k.jpg",
+          "bytes": 494387,
+          "sha256": "8e8c2e96de90e793712a9db8a6cea7a38f7fd5ec489b8134b586a42ebbbfcb11"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/potted_plant_02/textures/potted_plant_02_pot_rough_2k.jpg",
+          "bytes": 426559,
+          "sha256": "c1f341bfa5e610dab2fd31aad4068fa20cf957b098912da5949bca996d7649bf"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "coastal_cliff_01",
+      "name": "Coastal Cliff 01",
+      "query": "lighthouse coastal tower",
+      "source_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Rob Tuytel": "Photography, processing",
+        "Rico Cilliers": "cleanup"
+      },
+      "resolution": "2k",
+      "model_sha256": "8e82762ae04616a4c383cf9b91ee42d01852c07445c7b66fcc199fc635024d47",
+      "downloaded_bytes": 20884923,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/coastal_cliff_01/model.gltf",
+          "bytes": 2825,
+          "sha256": "8e82762ae04616a4c383cf9b91ee42d01852c07445c7b66fcc199fc635024d47"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/coastal_cliff_01/coastal_cliff_01.bin",
+          "bytes": 13179840,
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_2k.jpg",
+          "bytes": 3054804,
+          "sha256": "fea5db5ea6e3ae3f8dcaeb759b8a2395685c92f460e2f30c8edaef7216b1c027"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/coastal_cliff_01/textures/coastal_cliff_01_diff_2k.jpg",
+          "bytes": 2465846,
+          "sha256": "ff7b68ec580561f0c5abeb3b269d746428f69260fc353e637a3cc69953a736b6"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/coastal_cliff_01/textures/coastal_cliff_01_arm_2k.jpg",
+          "bytes": 2181608,
+          "sha256": "1627b66d30b7a4b557856daa77a0d6f3d62bd722f3d79fa7a0b82fa9f03e0bd3"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "modular_fire_escape",
+      "name": "Modular Fire Escape",
+      "query": "apartment residential building",
+      "source_url": "https://polyhaven.com/a/modular_fire_escape",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Juniix": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "f928224d622e2e518ae917ab92fcef341693a2c32a839f6c814b1f8dff531133",
+      "downloaded_bytes": 16777301,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/model.gltf",
+          "bytes": 13672,
+          "sha256": "f928224d622e2e518ae917ab92fcef341693a2c32a839f6c814b1f8dff531133"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/modular_fire_escape.bin",
+          "bytes": 515356,
+          "sha256": "5173033f47b33cbfe47fb38fb18ad99e6d78070ab7e1faf6fcc5a002afe98728"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/textures/modular_fire_escape_01_diff_2k.jpg",
+          "bytes": 2123381,
+          "sha256": "6890195b554f7d3bc9caa098be30673b7c21d08af8ce49f8379d93e56dd3438a"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/textures/modular_fire_escape_01_nor_gl_2k.jpg",
+          "bytes": 2451897,
+          "sha256": "967001955d1a3049ac90e26c87920199c281e709749961bb83838fa0e7cf4614"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/textures/modular_fire_escape_02_nor_gl_2k.jpg",
+          "bytes": 3800107,
+          "sha256": "8277e70a2695b237c168a332831a1fe0daadb4f9ba300988873e4eb421c9ae04"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/textures/modular_fire_escape_01_arm_2k.jpg",
+          "bytes": 2727166,
+          "sha256": "afabe05d73d27cb7079f9acf8bf05ba21460dd92ecea7b6eca4d2b395644b8e6"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/textures/modular_fire_escape_02_diff_2k.jpg",
+          "bytes": 2271643,
+          "sha256": "f2dfa6154feec86d2eb9e72a16695614ffa337487af65007915f71e45d703e86"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/modular_fire_escape/textures/modular_fire_escape_02_arm_2k.jpg",
+          "bytes": 2874079,
+          "sha256": "ec1916947900e19706fa06935b9f4ce8f837cf392e01e758b28a60ba1c586770"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "gaming_console",
+      "name": "Gaming Console",
+      "query": "market shopping center",
+      "source_url": "https://polyhaven.com/a/gaming_console",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Sean Buckley": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "2bc93033e6ed9de4fbe5d61b18a0952f9cb4b4800ea1224c2983a852c77fb0c9",
+      "downloaded_bytes": 7039773,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/gaming_console/model.gltf",
+          "bytes": 4943,
+          "sha256": "2bc93033e6ed9de4fbe5d61b18a0952f9cb4b4800ea1224c2983a852c77fb0c9"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/gaming_console/textures/gaming_console_arm_2k.jpg",
+          "bytes": 2523141,
+          "sha256": "36206cbb1e5b28edab946829ef167164b2dda233b0f6095649d7b471604f8f81"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/gaming_console/textures/gaming_console_emissive_2k.jpg",
+          "bytes": 73297,
+          "sha256": "9bcbc5fd79e39a5d7372dab9cc7ec9f814fb9d1597af79331dc9a9a062bbaf6f"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/gaming_console/gaming_console.bin",
+          "bytes": 1407028,
+          "sha256": "7118be3268cac74fd6f4d4e0f678599b34b94d9c9853f8a0b23dac54b311cbfc"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/gaming_console/textures/gaming_console_nor_gl_2k.jpg",
+          "bytes": 1311585,
+          "sha256": "b4ff8e69baaa88f3f302db95e8afaed223d416e33454e5d04f3d657180c30ec1"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/gaming_console/textures/gaming_console_diff_2k.jpg",
+          "bytes": 1719779,
+          "sha256": "1df4889314cf22b40a0999d0161c8721db96ec25d17985887cbab6ada2f87645"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "american_football",
+      "name": "American Football",
+      "query": "stadium sports arena",
+      "source_url": "https://polyhaven.com/a/american_football",
+      "license": "CC0 1.0",
+      "license_evidence": "Official Poly Haven API README and Terms state assets are CC0, including commercial use.",
+      "authors": {
+        "Riley Queen": "All"
+      },
+      "resolution": "2k",
+      "model_sha256": "33c37ca5c4cecfc12b7a930b7f9d620d1f164db3e5503f07adbce6d1943c0b64",
+      "downloaded_bytes": 9837667,
+      "files": [
+        {
+          "path": "godot/assets/polyhaven_candidates/american_football/model.gltf",
+          "bytes": 2816,
+          "sha256": "33c37ca5c4cecfc12b7a930b7f9d620d1f164db3e5503f07adbce6d1943c0b64"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/american_football/textures/american_football_diff_2k.jpg",
+          "bytes": 2388905,
+          "sha256": "87e3af05d787ddb6737ad3f446c7f115c789c7bc300ff5356b013380060185a6"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/american_football/textures/american_football_arm_2k.jpg",
+          "bytes": 2043504,
+          "sha256": "19a6a494bec9b74eb6595bbd6d900ffe7ffae7af1ebe4b18e8db939e9aa7ff98"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/american_football/textures/american_football_nor_gl_2k.jpg",
+          "bytes": 5262250,
+          "sha256": "51914b7f835faa772774ebd61fa0c128904582e0969c9f60c6714fac47ed6baa"
+        },
+        {
+          "path": "godot/assets/polyhaven_candidates/american_football/american_football.bin",
+          "bytes": 140192,
+          "sha256": "1c1cade78cbb0c857fb8bae9a5d773c6c868a72b36af9f65ffc5c80aa9b9606a"
+        }
+      ],
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class.",
+      "glb_status": "REJECTED_NOT_CONVERTED"
+    },
+    {
+      "asset_id": "parking_garage_kenney",
+      "name": "parking garage building",
+      "query": "parking garage building",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-garage.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-garage.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 19204,
+      "source_sha256": "7373b558fc9b1e27e60b60ca1ce53000af7e132d7304eeb6d49b47528a3b6806",
+      "source_glb_path": "godot/assets/polyhaven_candidates/parking_garage_kenney/source.glb",
+      "review_status": "UNREVIEWED_NOT_ASSIGNED",
+      "glb_status": "CONVERTED_UNREVIEWED",
+      "thumbnail_status": "RENDERED_FROM_EXACT_GLB_UNREVIEWED",
+      "glb_path": "godot/assets/polyhaven_candidates/parking_garage_kenney/parking_garage_kenney_review.glb",
+      "glb_sha256": "3f43c776f36b1d9202b2110cec433be654937ea2bacce4093848ad9fb839ff85",
+      "glb_bytes": 13116,
+      "glb_mesh_count": 1,
+      "thumbnail_path": "godot/assets/polyhaven_candidates/parking_garage_kenney/parking_garage_kenney_preview.png",
+      "thumbnail_sha256": "afd66ef6f7a2e9aeea6465fa92791ec6997cfdf12eeda1e023d8a88dc820e491"
+    },
+    {
+      "asset_id": "small_building_a_kenney",
+      "name": "generic small city building A",
+      "query": "generic small city building A",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-a.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-a.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 39660,
+      "source_sha256": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_a_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "small_building_b_kenney",
+      "name": "generic small city building B",
+      "query": "generic small city building B",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-b.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-b.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 49764,
+      "source_sha256": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_b_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "small_building_c_kenney",
+      "name": "generic small city building C",
+      "query": "generic small city building C",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-c.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-c.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 70088,
+      "source_sha256": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_c_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "small_building_d_kenney",
+      "name": "generic small city building D",
+      "query": "generic small city building D",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/building-small-d.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-d.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 39348,
+      "source_sha256": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0",
+      "source_glb_path": "godot/assets/polyhaven_candidates/small_building_d_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "road_corner_kenney",
+      "name": "road corner modular piece",
+      "query": "road corner modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-corner.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-corner.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 11096,
+      "source_sha256": "85aec60d66c5084bb658274a1468139a5def1e9e9575c01286ed6c2069916789",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_corner_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "road_intersection_kenney",
+      "name": "road intersection modular piece",
+      "query": "road intersection modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-intersection.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-intersection.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 13140,
+      "source_sha256": "0212ffe9945b933535503372855c54dee20d54ddfc07e1c72963e67558a14183",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_intersection_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "road_split_kenney",
+      "name": "road split modular piece",
+      "query": "road split modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-split.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-split.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 9400,
+      "source_sha256": "31bf582953db8315edfade4ba49d81145a78bda9757b6442dc417e14cc84b5ff",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_split_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "road_straight_kenney",
+      "name": "straight road modular piece",
+      "query": "straight road modular piece",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-straight.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-straight.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 6148,
+      "source_sha256": "008a6305de778439d1a99be78a3e0945c72a9bc9cc0bade1b51a666d5db01d0b",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_straight_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "road_straight_lights_kenney",
+      "name": "straight road with light posts",
+      "query": "straight road with light posts",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-City-Builder",
+      "source_commit": "4535092b740b378b700efd9df9e27a631815b84a",
+      "source_file": "models/road-straight-lightposts.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/models/road-straight-lightposts.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: Sprites and 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md",
+      "downloaded_bytes": 18216,
+      "source_sha256": "fc5340621fefdd43ab0bbf4bdaa41de9822dc545ce787fbfd92b75ce85d51e62",
+      "source_glb_path": "godot/assets/polyhaven_candidates/road_straight_lights_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "motorcycle_kenney",
+      "name": "motorcycle vehicle",
+      "query": "motorcycle vehicle",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-motorcycle.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-motorcycle.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 97172,
+      "source_sha256": "c97911b8dbc2d5dd9d1961b46eb4d1f132b67a6c5a84f45593fea44e0595dd92",
+      "source_glb_path": "godot/assets/polyhaven_candidates/motorcycle_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "truck_green_kenney",
+      "name": "green utility truck",
+      "query": "green utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-green.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-green.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 104228,
+      "source_sha256": "df362d027a09b19395be0e96abd7cc2dc54608dfb920b592e64357b589f9fcd6",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_green_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "truck_purple_kenney",
+      "name": "purple utility truck",
+      "query": "purple utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-purple.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-purple.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 78552,
+      "source_sha256": "03e32f5abcbbd03da3591f42fdaae2cf7d27ed379df7ce0d1f233bea02998565",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_purple_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "truck_red_kenney",
+      "name": "red utility truck",
+      "query": "red utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-red.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-red.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 92436,
+      "source_sha256": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_red_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    },
+    {
+      "asset_id": "truck_yellow_kenney",
+      "name": "yellow utility truck",
+      "query": "yellow utility truck",
+      "source": "Kenney",
+      "source_repository": "KenneyNL/Starter-Kit-Racing",
+      "source_commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "source_file": "models/vehicle-truck-yellow.glb",
+      "source_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/models/vehicle-truck-yellow.glb",
+      "license": "CC0-1.0",
+      "license_evidence": "Pinned upstream README states: 3D Models (CC0 licensed); assets included in package are CC0 1.0.",
+      "license_evidence_url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md",
+      "downloaded_bytes": 93480,
+      "source_sha256": "1ebd83174eab6d2fdf69eb5d8e32bd06a23a86d9edc4fe915a4160430a7c36a5",
+      "source_glb_path": "godot/assets/polyhaven_candidates/truck_yellow_kenney/source.glb",
+      "review_status": "REJECTED_AUTOMATED_RELEVANCE_CHECK",
+      "glb_status": "REJECTED_NOT_CONVERTED",
+      "thumbnail_status": "REJECTED_NOT_RENDERED",
+      "rejection_reason": "Asset name/slug does not identify any supported building or vehicle class."
+    }
+  ],
+  "last_run": {
+    "results": [
+      {
+        "query": "city hall government building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "street_lamp_01",
+            "name": "Street Lamp 01"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "street_lamp_02",
+            "name": "Street Lamp 02"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          }
+        ]
+      },
+      {
+        "query": "industrial factory manufacturing plant building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "industrial_wall_lamp",
+            "name": "Industrial Wall Lamp"
+          },
+          {
+            "asset_id": "industrial_pipe_lamp",
+            "name": "Industrial Pipe Lamp"
+          },
+          {
+            "asset_id": "industrial_caged_sconce",
+            "name": "Industrial Caged Sconce"
+          },
+          {
+            "asset_id": "caged_hanging_light",
+            "name": "Caged Hanging Light"
+          },
+          {
+            "asset_id": "hanging_industrial_lamp",
+            "name": "Hanging Industrial Lamp"
+          },
+          {
+            "asset_id": "modular_industrial_pipes_01",
+            "name": "Modular Industrial Pipes 01"
+          },
+          {
+            "asset_id": "industrial_pastic_container",
+            "name": "Industrial Plastic Container"
+          }
+        ]
+      },
+      {
+        "query": "power plant electricity station",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "power_box_01",
+            "name": "Power Box 01"
+          },
+          {
+            "asset_id": "modular_electricity_poles",
+            "name": "Modular Electricity Poles"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "utility_box_01",
+            "name": "Utility Box 01"
+          },
+          {
+            "asset_id": "gaming_console",
+            "name": "Gaming Console"
+          },
+          {
+            "asset_id": "old_drill_press",
+            "name": "Old Drill Press"
+          },
+          {
+            "asset_id": "vintage_stapler",
+            "name": "Vintage Stapler"
+          }
+        ]
+      },
+      {
+        "query": "oil refinery petrochemical plant",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "Barrel_01",
+            "name": "Barrel_01"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "vintage_oil_lamp",
+            "name": "Vintage Oil Lamp"
+          },
+          {
+            "asset_id": "potted_plant_02",
+            "name": "Potted Plant 02"
+          },
+          {
+            "asset_id": "small_oil_can_01",
+            "name": "Small Oil Can 01"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "plastic_jerrycan",
+            "name": "Plastic Jerrycan"
+          },
+          {
+            "asset_id": "modular_pipes",
+            "name": "Modular Pipes"
+          }
+        ]
+      },
+      {
+        "query": "hospital medical center clinic building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "medical_box",
+            "name": "Medical Box"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "vintage_crutches_01",
+            "name": "Vintage Crutches 01"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "medical_tape",
+            "name": "Medical Tape"
+          },
+          {
+            "asset_id": "wheelchair_01",
+            "name": "Wheelchair 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          }
+        ]
+      },
+      {
+        "query": "school university campus building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "SchoolDesk_01",
+            "name": "School Desk 01"
+          },
+          {
+            "asset_id": "SchoolChair_01",
+            "name": "School Chair 01"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "boulder_01",
+            "name": "Boulder 01"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          }
+        ]
+      },
+      {
+        "query": "airport passenger terminal building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "korean_public_payphone_01",
+            "name": "Korean Public Payphone 01"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          }
+        ]
+      },
+      {
+        "query": "seaport harbor container terminal shipyard",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "wooden_crate_01",
+            "name": "Wooden Crate 01"
+          },
+          {
+            "asset_id": "industrial_pastic_container",
+            "name": "Industrial Plastic Container"
+          },
+          {
+            "asset_id": "wooden_crate_02",
+            "name": "Wooden Crate 02"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "plastic_container",
+            "name": "Plastic Container"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          }
+        ]
+      },
+      {
+        "query": "cargo ship container ship vessel",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "dutch_ship_large_01",
+            "name": "Dutch Ship Large 01"
+          },
+          {
+            "asset_id": "wooden_crate_01",
+            "name": "Wooden Crate 01"
+          },
+          {
+            "asset_id": "ship_pinnace",
+            "name": "Ship Pinnace"
+          },
+          {
+            "asset_id": "wooden_crate_02",
+            "name": "Wooden Crate 02"
+          },
+          {
+            "asset_id": "treasure_chest",
+            "name": "Treasure Chest"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "dutch_ship_medium",
+            "name": "Dutch Ship Medium"
+          }
+        ]
+      },
+      {
+        "query": "helicopter aircraft",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "kite_shield",
+            "name": "Kite Shield"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "quiver_tree_01",
+            "name": "Quiver Tree 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "dry_quiver_leaf",
+            "name": "Dry Quiver Leaf"
+          },
+          {
+            "asset_id": "rock_face_02",
+            "name": "Rock Face 02"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          }
+        ]
+      },
+      {
+        "query": "military tank armored vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "propane_tank",
+            "name": "Propane Tank"
+          },
+          {
+            "asset_id": "metal_jerrycan_green",
+            "name": "Metal Jerrycan Green"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "small_lpg_tank",
+            "name": "Small Lpg Tank"
+          },
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          }
+        ]
+      },
+      {
+        "query": "railway station train station building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "stationery_supplies",
+            "name": "Stationery Supplies"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "vintage_stapler",
+            "name": "Vintage Stapler"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          }
+        ]
+      },
+      {
+        "query": "warehouse logistics distribution center building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "industrial_wall_lamp",
+            "name": "Industrial Wall Lamp"
+          },
+          {
+            "asset_id": "caged_hanging_light",
+            "name": "Caged Hanging Light"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "plastic_crate_02",
+            "name": "Plastic Crate 02"
+          },
+          {
+            "asset_id": "cement_bag",
+            "name": "Cement Bag"
+          },
+          {
+            "asset_id": "hanging_industrial_lamp",
+            "name": "Hanging Industrial Lamp"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          }
+        ]
+      },
+      {
+        "query": "farm barn agricultural building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "planter_box_03",
+            "name": "Planter Box 03"
+          },
+          {
+            "asset_id": "wine_barrel_01",
+            "name": "Wine Barrel 01"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "trowel_01",
+            "name": "Trowel 01"
+          },
+          {
+            "asset_id": "garden_hose_wall_mounted_01",
+            "name": "Garden Hose Wall Mounted 01"
+          },
+          {
+            "asset_id": "garden_gnome",
+            "name": "Garden Gnome"
+          }
+        ]
+      },
+      {
+        "query": "wind turbine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "dandelion_01",
+            "name": "Dandelion 01"
+          },
+          {
+            "asset_id": "island_tree_01",
+            "name": "Island Tree 01"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "island_tree_03",
+            "name": "Island Tree 03"
+          },
+          {
+            "asset_id": "quiver_tree_01",
+            "name": "Quiver Tree 01"
+          },
+          {
+            "asset_id": "pine_tree_01",
+            "name": "Pine Tree 01"
+          },
+          {
+            "asset_id": "boulder_01",
+            "name": "Boulder 01"
+          }
+        ]
+      },
+      {
+        "query": "solar array photovoltaic panels",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "chinese_screen_panels",
+            "name": "Chinese Screen Panels"
+          },
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          },
+          {
+            "asset_id": "utility_box_02",
+            "name": "Utility Box 02"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          },
+          {
+            "asset_id": "quiver_tree_01",
+            "name": "Quiver Tree 01"
+          },
+          {
+            "asset_id": "modular_electricity_poles",
+            "name": "Modular Electricity Poles"
+          },
+          {
+            "asset_id": "moon_rock_07",
+            "name": "Moon Rock 07"
+          },
+          {
+            "asset_id": "moon_rock_04",
+            "name": "Moon Rock 04"
+          }
+        ]
+      },
+      {
+        "query": "water treatment wastewater sewage plant",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "potted_plant_02",
+            "name": "Potted Plant 02"
+          },
+          {
+            "asset_id": "potted_plant_01",
+            "name": "Potted Plant 01"
+          },
+          {
+            "asset_id": "potted_plant_04",
+            "name": "Potted Plant 04"
+          },
+          {
+            "asset_id": "garden_hose_wall_mounted_01",
+            "name": "Garden Hose Wall Mounted 01"
+          },
+          {
+            "asset_id": "garden_sprinkler_01",
+            "name": "Garden Sprinkler 01"
+          },
+          {
+            "asset_id": "weed_plant_02",
+            "name": "Weed Plant 02"
+          },
+          {
+            "asset_id": "modular_pipes_plastic_01",
+            "name": "Modular Pipes Plastic 01"
+          },
+          {
+            "asset_id": "watering_can_metal_01",
+            "name": "Watering Can Metal 01"
+          }
+        ]
+      },
+      {
+        "query": "lighthouse coastal navigation tower",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "seadogs_compass",
+            "name": "Seadogs Compass"
+          },
+          {
+            "asset_id": "coastal_cliff_01",
+            "name": "Coastal Cliff 01"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "coastal_cliff_04",
+            "name": "Coastal Cliff 04"
+          },
+          {
+            "asset_id": "coastal_cliff_02",
+            "name": "Coastal Cliff 02"
+          },
+          {
+            "asset_id": "coast_rocks_03",
+            "name": "Coast Rocks 03"
+          },
+          {
+            "asset_id": "caged_hanging_light",
+            "name": "Caged Hanging Light"
+          },
+          {
+            "asset_id": "coast_rocks_05",
+            "name": "Coast Rocks 05"
+          }
+        ]
+      },
+      {
+        "query": "apartment residential building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "rollershutter_door",
+            "name": "Rollershutter Door"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          }
+        ]
+      },
+      {
+        "query": "market shopping center supermarket building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "gaming_console",
+            "name": "Gaming Console"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "rollershutter_door",
+            "name": "Rollershutter Door"
+          },
+          {
+            "asset_id": "steel_frame_shelves_01",
+            "name": "Steel Frame Shelves 01"
+          },
+          {
+            "asset_id": "street_lamp_01",
+            "name": "Street Lamp 01"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          }
+        ]
+      },
+      {
+        "query": "stadium sports arena",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "american_football",
+            "name": "American Football"
+          },
+          {
+            "asset_id": "dirty_football",
+            "name": "Dirty Football"
+          },
+          {
+            "asset_id": "football",
+            "name": "Football"
+          },
+          {
+            "asset_id": "baseball_01",
+            "name": "Baseball 01"
+          },
+          {
+            "asset_id": "baseball_bat",
+            "name": "Baseball Bat"
+          },
+          {
+            "asset_id": "dartboard",
+            "name": "Dartboard"
+          },
+          {
+            "asset_id": "rock_09",
+            "name": "Rock 09"
+          },
+          {
+            "asset_id": "boulder_01",
+            "name": "Boulder 01"
+          }
+        ]
+      },
+      {
+        "query": "artillery self propelled howitzer cannon",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "bolt_action_rifle_7_62",
+            "name": "Bolt Action Rifle 7.62"
+          },
+          {
+            "asset_id": "service_pistol",
+            "name": "Service Pistol"
+          },
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "portable_welding_cart",
+            "name": "Portable Welding Cart"
+          },
+          {
+            "asset_id": "bolt_cutters_01",
+            "name": "Bolt Cutters 01"
+          }
+        ]
+      },
+      {
+        "query": "multiple launch rocket system MLRS",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          },
+          {
+            "asset_id": "moon_rock_01",
+            "name": "Moon Rock 01"
+          },
+          {
+            "asset_id": "moon_rock_07",
+            "name": "Moon Rock 07"
+          },
+          {
+            "asset_id": "moon_rock_03",
+            "name": "Moon Rock 03"
+          },
+          {
+            "asset_id": "moon_rock_04",
+            "name": "Moon Rock 04"
+          },
+          {
+            "asset_id": "moon_rock_06",
+            "name": "Moon Rock 06"
+          },
+          {
+            "asset_id": "moon_rock_05",
+            "name": "Moon Rock 05"
+          },
+          {
+            "asset_id": "moon_rock_02",
+            "name": "Moon Rock 02"
+          }
+        ]
+      },
+      {
+        "query": "military radar mobile radar air defense radar",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "vintage_radio_transceiver",
+            "name": "Vintage Radio Transceiver"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          },
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "modular_airduct_circular_01",
+            "name": "Modular Airduct Circular 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          }
+        ]
+      },
+      {
+        "query": "surface to air missile launcher SAM",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "bunsen_burner",
+            "name": "Bunsen Burner"
+          },
+          {
+            "asset_id": "vintage_flashlight",
+            "name": "Vintage Flashlight"
+          },
+          {
+            "asset_id": "leather_cleaner_can",
+            "name": "Leather Cleaner Can"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "american_football",
+            "name": "American Football"
+          },
+          {
+            "asset_id": "industrial_microscope",
+            "name": "Industrial Microscope"
+          }
+        ]
+      },
+      {
+        "query": "military air base air force base",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "baseball_bat",
+            "name": "Baseball Bat"
+          },
+          {
+            "asset_id": "baseball_01",
+            "name": "Baseball 01"
+          },
+          {
+            "asset_id": "ammo_box",
+            "name": "Ammo Box"
+          },
+          {
+            "asset_id": "vintage_radio_transceiver",
+            "name": "Vintage Radio Transceiver"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          }
+        ]
+      },
+      {
+        "query": "airport air traffic control tower",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "modular_airduct_rectangular_01",
+            "name": "Modular Airduct Rectangular 01"
+          },
+          {
+            "asset_id": "concrete_road_barrier_02",
+            "name": "Concrete Road Barrier 02"
+          },
+          {
+            "asset_id": "modular_airduct_circular_01",
+            "name": "Modular Airduct Circular 01"
+          },
+          {
+            "asset_id": "concrete_road_barrier",
+            "name": "Concrete Road Barrier"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          }
+        ]
+      },
+      {
+        "query": "naval base naval dockyard",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "seadogs_compass",
+            "name": "Seadogs Compass"
+          },
+          {
+            "asset_id": "coastal_cliff_02",
+            "name": "Coastal Cliff 02"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "baseball_01",
+            "name": "Baseball 01"
+          },
+          {
+            "asset_id": "coast_rocks_03",
+            "name": "Coast Rocks 03"
+          },
+          {
+            "asset_id": "coastal_cliff_01",
+            "name": "Coastal Cliff 01"
+          },
+          {
+            "asset_id": "baseball_bat",
+            "name": "Baseball Bat"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          }
+        ]
+      },
+      {
+        "query": "tugboat harbor tug",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "lateral_sea_marker",
+            "name": "Lateral Sea Marker"
+          },
+          {
+            "asset_id": "life_jacket",
+            "name": "Life Jacket"
+          },
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "lifebuoy",
+            "name": "Lifebuoy"
+          },
+          {
+            "asset_id": "dutch_ship_large_01",
+            "name": "Dutch Ship Large 01"
+          },
+          {
+            "asset_id": "dutch_ship_medium",
+            "name": "Dutch Ship Medium"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          }
+        ]
+      },
+      {
+        "query": "patrol boat coast guard vessel",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "coast_line_01",
+            "name": "Coast Line 01"
+          },
+          {
+            "asset_id": "coast_rocks_03",
+            "name": "Coast Rocks 03"
+          },
+          {
+            "asset_id": "coast_line_02",
+            "name": "Coast Line 02"
+          },
+          {
+            "asset_id": "coast_rocks_05",
+            "name": "Coast Rocks 05"
+          },
+          {
+            "asset_id": "coast_rocks_01",
+            "name": "Coast Rocks 01"
+          },
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "coastal_cliff_01",
+            "name": "Coastal Cliff 01"
+          },
+          {
+            "asset_id": "coast_land_rocks_03",
+            "name": "Coast Land Rocks 03"
+          }
+        ]
+      },
+      {
+        "query": "passenger ferry ship",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "dutch_ship_large_02",
+            "name": "Dutch Ship Large 02"
+          },
+          {
+            "asset_id": "ship_pinnace",
+            "name": "Ship Pinnace"
+          },
+          {
+            "asset_id": "dutch_ship_large_01",
+            "name": "Dutch Ship Large 01"
+          },
+          {
+            "asset_id": "dutch_ship_medium",
+            "name": "Dutch Ship Medium"
+          },
+          {
+            "asset_id": "ocean_buoy",
+            "name": "Ocean Buoy"
+          },
+          {
+            "asset_id": "cannon_01",
+            "name": "Cannon 01"
+          },
+          {
+            "asset_id": "modular_wooden_pier",
+            "name": "Modular Wooden Pier"
+          },
+          {
+            "asset_id": "life_jacket",
+            "name": "Life Jacket"
+          }
+        ]
+      },
+      {
+        "query": "container crane port gantry crane",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "wooden_crate_01",
+            "name": "Wooden Crate 01"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "wooden_crate_02",
+            "name": "Wooden Crate 02"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "plastic_crate_02",
+            "name": "Plastic Crate 02"
+          },
+          {
+            "asset_id": "old_military_crate",
+            "name": "Old Military Crate"
+          },
+          {
+            "asset_id": "portable_welding_cart",
+            "name": "Portable Welding Cart"
+          }
+        ]
+      },
+      {
+        "query": "commercial passenger airplane airliner",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "vintage_spacecraft_instrument",
+            "name": "Vintage Spacecraft Instrument"
+          },
+          {
+            "asset_id": "exterior_aircon_unit",
+            "name": "Exterior Aircon Unit"
+          },
+          {
+            "asset_id": "modern_ceiling_lamp_01",
+            "name": "Modern Ceiling Lamp 01"
+          },
+          {
+            "asset_id": "ceiling_fan",
+            "name": "Ceiling Fan"
+          },
+          {
+            "asset_id": "classic_laptop",
+            "name": "Classic Laptop"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "projector_screen",
+            "name": "Projector Screen"
+          },
+          {
+            "asset_id": "kite_shield",
+            "name": "Kite Shield"
+          }
+        ]
+      },
+      {
+        "query": "airport aircraft fuel tanker truck",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "propane_tank",
+            "name": "Propane Tank"
+          },
+          {
+            "asset_id": "metal_jerrycan_green",
+            "name": "Metal Jerrycan Green"
+          },
+          {
+            "asset_id": "metal_jerrycan",
+            "name": "Metal Jerrycan"
+          },
+          {
+            "asset_id": "plastic_jerrycan",
+            "name": "Plastic Jerrycan"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "oil_tin",
+            "name": "Oil Tin"
+          },
+          {
+            "asset_id": "Barrel_01",
+            "name": "Barrel_01"
+          }
+        ]
+      },
+      {
+        "query": "airport baggage tractor tug",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "trashbag",
+            "name": "Trashbag"
+          },
+          {
+            "asset_id": "vintage_suitcase",
+            "name": "Vintage Suitcase"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "trowel_01",
+            "name": "Trowel 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "tire_pump",
+            "name": "Tire Pump"
+          },
+          {
+            "asset_id": "tool_cart",
+            "name": "Tool Cart"
+          }
+        ]
+      },
+      {
+        "query": "airport fire rescue engine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "barrel_stove",
+            "name": "Barrel Stove"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "wooden_axe_03",
+            "name": "Wooden Axe 03"
+          }
+        ]
+      },
+      {
+        "query": "police patrol car vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          },
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "old_tyre",
+            "name": "Old Tyre"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "tool_cart",
+            "name": "Tool Cart"
+          },
+          {
+            "asset_id": "CoffeeCart_01",
+            "name": "Coffee Cart 01"
+          },
+          {
+            "asset_id": "rusted_wheel_rim_01",
+            "name": "Rusted Wheel Rim 01"
+          }
+        ]
+      },
+      {
+        "query": "ambulance emergency medical vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "medical_box",
+            "name": "Medical Box"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "wheelchair_01",
+            "name": "Wheelchair 01"
+          },
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "rusted_wheel_rim_01",
+            "name": "Rusted Wheel Rim 01"
+          },
+          {
+            "asset_id": "medical_tape",
+            "name": "Medical Tape"
+          }
+        ]
+      },
+      {
+        "query": "fire engine fire truck vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "barrel_stove",
+            "name": "Barrel Stove"
+          }
+        ]
+      },
+      {
+        "query": "garbage collection refuse truck",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "trashbag",
+            "name": "Trashbag"
+          },
+          {
+            "asset_id": "metal_trash_can",
+            "name": "Metal Trash Can"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "old_tyre",
+            "name": "Old Tyre"
+          },
+          {
+            "asset_id": "picke_dirty_01",
+            "name": "Picke Dirty 01"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "multi_cleaner_bottle",
+            "name": "Multi Cleaner Bottle"
+          },
+          {
+            "asset_id": "metal_jerrycan_green",
+            "name": "Metal Jerrycan Green"
+          }
+        ]
+      },
+      {
+        "query": "excavator construction machine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "drill_press_01",
+            "name": "Drill Press 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "crowbar_01",
+            "name": "Crowbar 01"
+          },
+          {
+            "asset_id": "sledgehammer_01",
+            "name": "Sledgehammer 01"
+          },
+          {
+            "asset_id": "wooden_ladder",
+            "name": "Wooden Ladder"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "ratchet_wrench",
+            "name": "Ratchet Wrench"
+          }
+        ]
+      },
+      {
+        "query": "bulldozer construction machine",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "drill_press_01",
+            "name": "Drill Press 01"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "sledgehammer_01",
+            "name": "Sledgehammer 01"
+          },
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "wooden_ladder",
+            "name": "Wooden Ladder"
+          },
+          {
+            "asset_id": "ratchet_wrench",
+            "name": "Ratchet Wrench"
+          },
+          {
+            "asset_id": "portable_generator",
+            "name": "Portable Generator"
+          },
+          {
+            "asset_id": "cement_bag",
+            "name": "Cement Bag"
+          }
+        ]
+      },
+      {
+        "query": "dump truck construction vehicle",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          },
+          {
+            "asset_id": "old_military_compressor",
+            "name": "Old Military Compressor"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "barrel_03",
+            "name": "Barrel 03"
+          },
+          {
+            "asset_id": "drill_press_01",
+            "name": "Drill Press 01"
+          },
+          {
+            "asset_id": "cement_bag",
+            "name": "Cement Bag"
+          },
+          {
+            "asset_id": "metal_trash_can",
+            "name": "Metal Trash Can"
+          },
+          {
+            "asset_id": "old_tyre",
+            "name": "Old Tyre"
+          }
+        ]
+      },
+      {
+        "query": "mobile construction crane",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "overhead_crane",
+            "name": "Overhead Crane"
+          },
+          {
+            "asset_id": "plastic_crate_03",
+            "name": "Plastic Crate 03"
+          },
+          {
+            "asset_id": "crowbar_01",
+            "name": "Crowbar 01"
+          },
+          {
+            "asset_id": "plastic_crate_02",
+            "name": "Plastic Crate 02"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "ratchet_wrench",
+            "name": "Ratchet Wrench"
+          },
+          {
+            "asset_id": "wooden_military_crate",
+            "name": "Wooden Military Crate"
+          },
+          {
+            "asset_id": "wooden_ladder",
+            "name": "Wooden Ladder"
+          }
+        ]
+      },
+      {
+        "query": "police station building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "security_camera_02",
+            "name": "Security Camera 02"
+          },
+          {
+            "asset_id": "security_camera_01",
+            "name": "Security Camera 01"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "stationery_supplies",
+            "name": "Stationery Supplies"
+          },
+          {
+            "asset_id": "vintage_stapler",
+            "name": "Vintage Stapler"
+          }
+        ]
+      },
+      {
+        "query": "fire station building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "korean_fire_extinguisher_01",
+            "name": "Korean Fire Extinguisher 01"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "fire_alarm",
+            "name": "Fire Alarm"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "barrel_stove",
+            "name": "Barrel Stove"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "fire_hydrant",
+            "name": "Fire Hydrant"
+          }
+        ]
+      },
+      {
+        "query": "bank building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "gate_latch_01",
+            "name": "Gate Latch 01"
+          },
+          {
+            "asset_id": "large_castle_door",
+            "name": "Large Castle Door"
+          },
+          {
+            "asset_id": "rollershutter_window_01",
+            "name": "Rollershutter Window 01"
+          }
+        ]
+      },
+      {
+        "query": "hotel building",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "modular_urban_apartments_facade",
+            "name": "Modular Urban Apartments Facade"
+          },
+          {
+            "asset_id": "modular_factory_facade",
+            "name": "Modular Factory Facade"
+          },
+          {
+            "asset_id": "modular_fire_escape",
+            "name": "Modular Fire Escape"
+          },
+          {
+            "asset_id": "stone_fire_pit",
+            "name": "Stone Fire Pit"
+          },
+          {
+            "asset_id": "modular_chainlink_fence",
+            "name": "Modular Chainlink Fence"
+          },
+          {
+            "asset_id": "large_castle_door",
+            "name": "Large Castle Door"
+          },
+          {
+            "asset_id": "modern_ceiling_lamp_01",
+            "name": "Modern Ceiling Lamp 01"
+          },
+          {
+            "asset_id": "mountainside",
+            "name": "Mountainside"
+          }
+        ]
+      },
+      {
+        "query": "parking garage multi storey car park",
+        "status": "NO_VERIFIED_MATCH",
+        "rejected_search_hits": [
+          {
+            "asset_id": "covered_car",
+            "name": "Covered Car"
+          },
+          {
+            "asset_id": "tool_cart",
+            "name": "Tool Cart"
+          },
+          {
+            "asset_id": "hand_truck",
+            "name": "Hand Truck"
+          },
+          {
+            "asset_id": "industrial_storage_cart",
+            "name": "Industrial Storage Cart"
+          },
+          {
+            "asset_id": "rollershutter_window_03",
+            "name": "Rollershutter Window 03"
+          },
+          {
+            "asset_id": "mounted_fluorescent_lights",
+            "name": "Mounted Fluorescent Lights"
+          },
+          {
+            "asset_id": "plastic_crate_01",
+            "name": "Plastic Crate 01"
+          },
+          {
+            "asset_id": "metal_tool_chest",
+            "name": "Metal Tool Chest"
+          }
+        ]
+      }
+    ],
+    "failures": []
+  },
+  "conversion_failures": [],
+  "conversion_summary": {
+    "converted_and_rendered": 1,
+    "failures": 0
+  },
+  "sources": [
+    "Kenney official Godot Starter Kit City Builder (pinned commit; CC0 3D assets)",
+    "Kenney official Godot Starter Kit Racing (pinned commit; CC0 3D assets)",
+    "Poly Haven (CC0)",
+    "Sketchfab (CC0-filtered; downloadable API; requires token)"
+  ],
+  "sketchfab_last_run": {
+    "status": "SKIPPED_TOKEN_NOT_CONFIGURED",
+    "message": "Add repository Actions secret SKETCHFAB_API_TOKEN to enable Sketchfab downloads."
+  },
+  "kenney_last_run": {
+    "downloaded_count": 0,
+    "skipped_existing_count": 15,
+    "error_count": 0,
+    "downloaded": [],
+    "skipped_existing": [
+      "parking_garage_kenney",
+      "small_building_a_kenney",
+      "small_building_b_kenney",
+      "small_building_c_kenney",
+      "small_building_d_kenney",
+      "road_corner_kenney",
+      "road_intersection_kenney",
+      "road_split_kenney",
+      "road_straight_kenney",
+      "road_straight_lights_kenney",
+      "motorcycle_kenney",
+      "truck_green_kenney",
+      "truck_purple_kenney",
+      "truck_red_kenney",
+      "truck_yellow_kenney"
+    ],
+    "errors": []
+  },
+  "candidate_count": 35
+}
