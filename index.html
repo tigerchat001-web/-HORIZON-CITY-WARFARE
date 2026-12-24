@@ -1210,7 +1210,7 @@ function IH_openModelHangar(){
   const animate=()=>{if(modal.style.display==="none")return;IH_HANGAR_FRAME=requestAnimationFrame(animate);if(IH_HANGAR_OBJECT&&!dragging)IH_HANGAR_OBJECT.rotation.y+=.003;IH_HANGAR_RENDERER.render(IH_HANGAR_SCENE,IH_HANGAR_CAMERA);};
   animate();selectModel(0);
 }
-\nfunction rebuild(){
+function rebuild(){
  for(const m of models)scene.remove(m);
 
  models=[];
